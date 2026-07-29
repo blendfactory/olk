@@ -25,6 +25,10 @@ A jurisdiction profile may cover:
 - Temporal, territorial, and subject-matter applicability
 - Concepts that require an extension rather than inclusion in the neutral core
 
+## Profiles
+
+- [Japan](japan.md) — Draft reference profile.
+
 Use stable, recognizable English identifiers for filenames:
 
 ```text
