@@ -1,6 +1,6 @@
 ---
 name: schema-design
-description: Design or review jurisdiction-neutral Open Legal Knowledge schemas and domain models. Use for legal materials, versions, source documents, provisions, courts, cases, citations, authority, legal effects, applicability, provenance, source adapters, or persistence representations.
+description: Design or review jurisdiction-neutral Open Legal Knowledge schemas and domain models. Use for legal materials, versions, language expressions, source documents, provisions, courts, cases, citations, authority, legal effects, applicability, provenance, source adapters, or persistence representations.
 ---
 
 # Legal Schema Design
@@ -11,6 +11,7 @@ description: Design or review jurisdiction-neutral Open Legal Knowledge schemas 
 3. Separate:
    - Source documents from normalized legal materials
    - Stable identities from versions
+   - Content versions from language expressions and serializations
    - Legal-material identity from legal role or classification
    - Provisions from provision versions
    - Cases and decisions from assessments of precedent or authority

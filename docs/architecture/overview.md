@@ -93,6 +93,25 @@ time remains separate from the time at which OLK knew the supporting
 information. See
 [ADR 0003](../adr/0003-derive-legal-state-from-sourced-effects.md).
 
+Language is another independent axis:
+
+```text
+LegalMaterialVersion
+        |
+LanguageExpression
+        |
+SourceDocument representations
+```
+
+A material version may have multiple equally authentic expressions and does not
+assume one original language. Expression authority is a sourced assertion, not
+a boolean inferred from the publisher. Revisions to non-authentic translations
+create immutable successor expressions without changing the material version;
+an official correction to authentic content may create a new material version.
+Cross-language alignments are derived relationships with provenance and
+uncertainty. See
+[ADR 0004](../adr/0004-separate-language-expressions-from-content-versions.md).
+
 The core does not use `LegalDocument` as a model concept because the term is
 ambiguous between identity, version, representation, and retrieved artifact.
 See [ADR 0001](../adr/0001-separate-legal-materials-from-source-documents.md).
@@ -102,7 +121,8 @@ See [ADR 0001](../adr/0001-separate-legal-materials-from-source-documents.md).
 - The precise boundary of the jurisdiction-neutral core.
 - The common schema and its relationship to existing standards.
 - Original-material storage and persistence.
-- Language-expression and consolidation models.
+- Consolidation model.
+- Language-tag and source-language-label standards.
 - Detailed applicability-scope representation and jurisdiction extensions.
 - Adapter input and output contracts.
 - API and data-pack versioning.

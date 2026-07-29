@@ -16,6 +16,8 @@ decisions, their context, considered alternatives, and consequences.
   — Accepted.
 - [ADR 0003: Derive Legal State from Sourced Effects](0003-derive-legal-state-from-sourced-effects.md)
   — Accepted.
+- [ADR 0004: Separate Language Expressions from Content Versions](0004-separate-language-expressions-from-content-versions.md)
+  — Accepted.
 
 ## Statuses
 

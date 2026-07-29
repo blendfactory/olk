@@ -382,6 +382,60 @@ that a publisher update has legal effect.
 
 See [ADR 0002](adr/0002-define-legal-material-version-semantics.md).
 
+### Language expression
+
+**Category:** Core concept
+**Status:** Active
+
+An immutable linguistic realization of one `LegalMaterialVersion` in one or
+more identified languages.
+
+A language expression:
+
+- Is distinct from the material version and from source documents.
+- May be evidenced by XML, HTML, PDF, or other source documents.
+- Does not assume that one original or primary language exists.
+- May be one of several equally authoritative expressions.
+- Preserves source-native language labels in addition to normalized language
+  identifiers.
+- Does not become authoritative merely because a public body publishes it.
+
+A revision to a non-authentic translation creates a new language expression
+linked through `supersedes`; it does not create a new material version. An
+official correction to authentic text may establish a new
+`LegalMaterialVersion` when it changes the legally recognized content state.
+
+### Language expression authority
+
+**Category:** Sourced assertion
+**Status:** Active
+
+A provenance-backed assertion describing the legal status of a language
+expression for a jurisdiction and scope.
+
+Possible classifications include `authentic`, `equally-authentic`,
+`official-non-authentic`, `authorized-translation`,
+`unofficial-translation`, `unknown`, and `disputed`. These labels are
+extensible and are not a closed universal enumeration.
+
+Authority is independent from production method. A human or machine translation
+may still be unofficial, and parallel authentic texts need not have one
+translation source.
+
+### Expression alignment
+
+**Category:** Derived relationship
+**Status:** Draft
+
+A mapping between identifiable portions of two language expressions.
+Alignments may be one-to-one, one-to-many, many-to-one, or absent.
+
+Every alignment records its method, provenance, and uncertainty. Machine- or
+AI-derived alignment is not treated as an official correspondence without
+separate evidence.
+
+See [ADR 0004](adr/0004-separate-language-expressions-from-content-versions.md).
+
 ### Legal instrument
 
 **Category:** Candidate core concept
@@ -705,8 +759,7 @@ The next review should address:
 1. Whether `Country` and `Legal system` belong in the core model or contextual
    metadata.
 2. Whether `Jurisdiction` requires typed dimensions.
-3. How to model language expressions and consolidations independently from
-   `LegalMaterialVersion`.
+3. How to model consolidations independently from `LegalMaterialVersion`.
 4. Whether `LegalInstrument` should be a role, a type, or both.
 5. How and when a future `SecondaryMaterial` concept should relate to
    `LegalMaterial`.
@@ -714,4 +767,6 @@ The next review should address:
    and administrative material.
 7. Which structured scope fields are safe across jurisdictions and which
    applicability conditions must remain source text.
-8. How to name source assertions, normalized assertions, and derived assertions.
+8. Which language-tag standard and source-label preservation rules OLK should
+   adopt.
+9. How to name source assertions, normalized assertions, and derived assertions.
