@@ -8,6 +8,11 @@ last-reviewed: 2026-07-29
 This directory contains assessments of authorities, publishers, APIs,
 repositories, and datasets from which OLK may obtain legal information.
 
+## Assessments
+
+- [e-Gov Laws API Version 2](egov-laws-api-v2.md) — Draft; adopt with
+  conditions.
+
 A source assessment should record:
 
 - Publisher and responsible authority
