@@ -87,6 +87,12 @@ OLK is in its documentation and architecture phase. Domain types, source
 adapters, persistence, APIs, tests, and CI have not been implemented yet. The
 MSRV will be selected after the dependency and CI policies are documented.
 
+## Documentation
+
+Project terminology, architecture, decision records, source assessments,
+jurisdiction profiles, research, and the roadmap are indexed in
+[`docs/README.md`](docs/README.md).
+
 ## MVP roadmap
 
 1. Fetch and preserve original source bytes.

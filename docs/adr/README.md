@@ -1,0 +1,48 @@
+---
+status: active
+last-reviewed: 2026-07-29
+---
+
+# Architecture Decision Records
+
+Architecture decision records (ADRs) capture durable technical and domain
+decisions, their context, considered alternatives, and consequences.
+
+## Statuses
+
+- `proposed`: under discussion and not yet binding.
+- `accepted`: explicitly approved and currently applicable.
+- `rejected`: considered but not adopted.
+- `superseded`: replaced by a later ADR.
+
+Only a maintainer or explicit user decision can move an ADR to `accepted`.
+
+## Naming
+
+Use a four-digit sequence and an English kebab-case title:
+
+```text
+0001-jurisdiction-neutral-core.md
+0002-source-document-boundary.md
+```
+
+Numbers are never reused. A superseding ADR links to the earlier record, and the
+earlier record links back to its replacement.
+
+## Required sections
+
+Every ADR contains:
+
+- Title
+- Status
+- Date
+- Context
+- Decision
+- Alternatives considered
+- Consequences
+- Legal-data and provenance implications
+- Reversibility and migration notes
+
+An ADR should describe one durable decision. Exploratory comparisons belong in
+[`docs/research/`](../research/README.md) until a decision is ready to be
+proposed.
