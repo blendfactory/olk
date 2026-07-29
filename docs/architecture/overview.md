@@ -31,7 +31,7 @@ source adapter
       |
 source document + provenance
       |
-normalized legal document and versions
+normalized legal material and versions
       |
 read APIs or versioned data packs
 ```
@@ -46,12 +46,39 @@ This is a direction, not an accepted detailed schema.
 - Persistence preserves original material and normalized representations.
 - Read interfaces expose verifiable records to independent consumers.
 
+## Legal-material boundary
+
+OLK separates three independent axes:
+
+```text
+identity:    LegalMaterial -> LegalMaterialVersion
+legal role:  instrument / decision / guidance / other
+evidence:    SourceDocument -> Provenance -> LegalMaterialVersion
+```
+
+`LegalMaterial` is the stable identity for primary or quasi-primary material
+produced by a public authority or legal process. During the initial scope, it
+does not include scholarship, commentary, journalism, or general explanatory
+works. A future `SecondaryMaterial` concept may represent those resources
+without weakening the primary-material boundary.
+
+`LegalInstrument` describes a legal role or classification of a
+`LegalMaterial`; it is not a synonym for every legal material.
+`SourceDocument` represents retrieved source evidence and may contain multiple
+materials. A material version may also be evidenced by multiple source
+documents.
+
+The core does not use `LegalDocument` as a model concept because the term is
+ambiguous between identity, version, representation, and retrieved artifact.
+See [ADR 0001](../adr/0001-separate-legal-materials-from-source-documents.md).
+
 ## Open architecture questions
 
 - The precise boundary of the jurisdiction-neutral core.
 - The common schema and its relationship to existing standards.
 - Original-material storage and persistence.
-- Identity and version semantics.
+- Detailed identity and version semantics within the accepted legal-material
+  boundary.
 - Effective-time representation, including partial commencement and
   retrospective effect.
 - Adapter input and output contracts.

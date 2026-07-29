@@ -8,6 +8,11 @@ last-reviewed: 2026-07-29
 Architecture decision records (ADRs) capture durable technical and domain
 decisions, their context, considered alternatives, and consequences.
 
+## Records
+
+- [ADR 0001: Separate Legal Materials from Source Documents](0001-separate-legal-materials-from-source-documents.md)
+  — Accepted.
+
 ## Statuses
 
 - `proposed`: under discussion and not yet binding.

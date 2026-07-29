@@ -269,35 +269,112 @@ or normalized material without replacing the original.
 
 ### Legal material
 
-**Category:** Candidate core concept
-**Status:** Placeholder
+**Category:** Core concept
+**Status:** Draft
 
-A broad candidate term for material with legal relevance collected or described
-by OLK. Its boundary is not yet defined.
+**Definition**
+
+A stable OLK identity for primary or quasi-primary material produced by a
+public authority or through a legal process. A legal material can have multiple
+versions, representations, languages, classifications, and source documents.
+
+**Invariants**
+
+- Legal identity is distinct from source representation and retrieved bytes.
+- Legal material does not imply binding legal authority.
+- One legal material may have multiple versions and source documents.
+- One source document may contain or evidence multiple legal materials.
+- Classification as an instrument, decision, guidance, or another legal role is
+  distinct from identity.
+- During the initial scope, scholarship, commentary, journalism, and general
+  explanatory works are excluded.
+
+**Not equivalent to**
+
+- Legal instrument
+- Legal material version
+- Source document
+- Publication file
+- Secondary material
+
+**Jurisdiction-specific notes**
+
+Jurisdiction profiles define which public authorities, legal processes, and
+material kinds are recognized. A jurisdiction-specific label must not be
+treated as an exact mapping without evidence.
+
+**Open questions**
+
+- How to identify material assembled from several legally distinct acts.
+- How to represent a material whose identity is disputed or changes between
+  sources.
+
+### Legal material version
+
+**Category:** Core concept
+**Status:** Draft
+
+A temporally or otherwise identified state of a legal material. Version
+identity is distinct from the source documents that evidence or represent it.
+
+The detailed treatment of language, official variants, consolidations, partial
+commencement, corrections, and competing source versions remains unresolved.
 
 ### Legal instrument
 
 **Category:** Candidate core concept
-**Status:** Placeholder
+**Status:** Draft
 
-A candidate term for a formally issued legal or normative instrument. Its
-cross-jurisdiction scope requires research.
+**Definition**
+
+A legal role or classification for material formally made, issued, adopted,
+concluded, or recognized through legal authority or process and intended to
+create, modify, repeal, record, or otherwise carry legal effect.
+
+**Invariants**
+
+- Not every legal material is a legal instrument.
+- Instrument classification does not determine binding effect by itself.
+- Instrument kinds are extensible and may be jurisdiction-specific.
+- Labels such as `Act`, `Regulation`, `Decree`, `Order`, or `Treaty` must not be
+  fixed as a universal closed core enumeration.
+
+**Not equivalent to**
+
+- Legal material
+- Decision
+- Administrative guidance
+- Source document
+- Publication
+
+**Jurisdiction-specific notes**
+
+Jurisdiction profiles define instrument kinds, issuing authority, legal effect,
+and relationships to other materials.
+
+**Open questions**
+
+- Whether `LegalInstrument` should be a role, a type with shared invariants, or
+  both.
+- How to classify material that combines normative, administrative, and
+  adjudicative functions.
 
 ### Legal document
 
-**Category:** Candidate core concept
-**Status:** Draft
+**Category:** Discouraged term
+**Status:** Active
 
-A normalized OLK identity for a legal instrument, decision, guidance document,
-or other legal material. It is distinct from both its source representation and
-its individual versions.
+Do not use `LegalDocument` as a core model concept. It is ambiguous between a
+stable legal identity, a version, a human-readable representation, and a
+retrieved source artifact.
 
-### Legal document version
+Use a more precise term:
 
-**Category:** Candidate core concept
-**Status:** Draft
-
-A particular version or temporal state of a legal document.
+- `LegalMaterial` for stable legal identity.
+- `LegalMaterialVersion` for an identified state of that material.
+- `SourceDocument` for material retrieved from a source.
+- `LegalInstrument`, `Decision`, or `Guidance` for a legal role or
+  classification.
 
 ### Provision
 
@@ -475,8 +552,9 @@ The next review should address:
 1. Whether `Country` and `Legal system` belong in the core model or contextual
    metadata.
 2. Whether `Jurisdiction` requires typed dimensions.
-3. Whether `Legal material`, `Legal instrument`, and `Legal document` are three
-   distinct concepts.
-4. Whether `Provision` is sufficiently neutral across legislative, judicial,
+3. Whether `LegalInstrument` should be a role, a type, or both.
+4. How and when a future `SecondaryMaterial` concept should relate to
+   `LegalMaterial`.
+5. Whether `Provision` is sufficiently neutral across legislative, judicial,
    and administrative material.
-5. How to name source assertions, normalized assertions, and derived assertions.
+6. How to name source assertions, normalized assertions, and derived assertions.
