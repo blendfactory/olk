@@ -21,7 +21,8 @@ Japan.
 - Preserve source material without silently rewriting it.
 - Trace every derived record to its source URL, retrieval time, content hash,
   parser version, jurisdiction, and reuse policy.
-- Represent legal-material and provision versions and their effective periods.
+- Represent legal-material and provision versions, sourced legal effects, and
+  applicability.
 - Support reproducible imports and point-in-time queries.
 - Separate a jurisdiction-neutral core from jurisdiction and publisher-specific
   adapters.
@@ -99,7 +100,8 @@ jurisdiction profiles, research, and the roadmap are indexed in
 2. Record source identity, URLs, timestamps, reuse policy, and content hashes.
 3. Normalize source documents into legal-material, provision, and version
    records.
-4. Model amendments and effective periods, including partial commencement.
+4. Model amendments, provision-level legal effects, partial commencement, and
+   applicability.
 5. Detect source changes and retrieve the version effective at a given time.
 6. Validate the pipeline with deterministic fixtures.
 7. Add a stable read API or versioned data-pack interface.

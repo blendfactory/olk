@@ -481,30 +481,121 @@ channel. Publication does not necessarily make a rule effective.
 The event or condition through which all or part of an instrument begins to
 operate. Jurisdiction profiles must describe the applicable legal meaning.
 
+### Legal effect event
+
+**Category:** Core concept
+**Status:** Active
+
+A sourced event or legally recognized condition that establishes or changes an
+effect associated with a legal material, material version, provision version,
+or other addressable subject.
+
+Event types may include commencement, suspension, resumption, repeal,
+expiration, annulment, or revival. The list is extensible because the meaning
+and legal operation of each event are jurisdiction-specific.
+
+An event records its subject, type, occurrence time, legal-effect time, scope,
+basis, and provenance. Its occurrence time and legal-effect time must remain
+distinct.
+
+### Effect period
+
+**Category:** Core concept
+**Status:** Active
+
+A half-open interval `[from, until)` during which a specified legal effect is
+asserted for a particular subject and scope.
+
+An effect period:
+
+- May apply to a `LegalMaterialVersion`, `ProvisionVersion`, or another
+  addressable subject.
+- Identifies the kind of effect; it is not an unqualified date range.
+- Records scope and provenance.
+- Does not imply universal applicability.
+- May have an unknown or open end.
+
+Do not attach one universal effect period to a material when its provisions
+commence, expire, or are suspended at different times.
+
 ### Effective period
 
-**Category:** Candidate core concept
-**Status:** Draft
+**Category:** Discouraged term
+**Status:** Active
 
-The period during which a legal rule or version has legal effect. It must not be
-confused with enactment, promulgation, publication, source-update, retrieval, or
-query dates.
+Avoid an unqualified `EffectivePeriod` core concept because it can conflate the
+effect type, subject, scope, and applicability. Use `EffectPeriod` with an
+explicit effect and scope.
 
 ### Applicability
 
 **Category:** Candidate core concept
-**Status:** Placeholder
+**Status:** Draft
 
 The conditions under which legal material applies to a place, person, subject,
 event, or period. Applicability is not assumed to be identical to effectiveness.
 
+### Applicability rule
+
+**Category:** Core concept
+**Status:** Draft
+
+A sourced rule describing the temporal, territorial, personal,
+subject-matter, or conditional scope in which a legal material or provision
+applies.
+
+Applicability rules are independent from content versions and effect periods.
+Initially, OLK may combine structured scope fields with preserved source text
+rather than claiming every condition is machine-executable.
+
+### Legal state
+
+**Category:** Derived concept
+**Status:** Active
+
+A context-dependent assessment of legal effect and applicability. Do not store
+one mutable `LegalState` value as authoritative source data.
+
+Legal state is derived for a subject, legal-time reference, knowledge-time
+reference, and scope from sourced events, effect periods, applicability rules,
+and provenance.
+
+### Legal state snapshot
+
+**Category:** Query result
+**Status:** Active
+
+A derived, point-in-time summary of legal state for a specified subject and
+scope. It includes its query parameters, supporting events and periods,
+provenance, and any uncertainty or dispute.
+
+Possible summary labels include `not_yet_effective`, `in_effect`,
+`partially_in_effect`, `suspended`, `expired`, `repealed`, `unknown`, and
+`disputed`. These labels are derived conveniences rather than universal source
+facts or a closed jurisdiction-neutral enumeration.
+
 ### As-of date
 
 **Category:** Query concept
-**Status:** Placeholder
+**Status:** Active
 
-The reference date or time for a query or assessment. It is not an intrinsic
-date of the underlying legal material.
+The legal-time reference for a query or assessment: when the asserted legal
+effect or applicability is evaluated. It is not an intrinsic date of the
+underlying legal material.
+
+### Known-as-of time
+
+**Category:** Query concept
+**Status:** Active
+
+The knowledge-time boundary for a query: which information and provenance OLK
+is permitted to use when deriving an answer.
+
+`KnownAsOf` must remain distinct from `AsOf` and `RetrievedAt`. A retrospective
+effect may have an earlier legal time than the time at which OLK could know
+about it.
+
+See [ADR 0003](adr/0003-derive-legal-state-from-sourced-effects.md).
 
 ## 5. Adjudication
 
@@ -614,11 +705,13 @@ The next review should address:
 1. Whether `Country` and `Legal system` belong in the core model or contextual
    metadata.
 2. Whether `Jurisdiction` requires typed dimensions.
-3. How to model language expressions, consolidations, and legal-state changes
-   independently from `LegalMaterialVersion`.
+3. How to model language expressions and consolidations independently from
+   `LegalMaterialVersion`.
 4. Whether `LegalInstrument` should be a role, a type, or both.
 5. How and when a future `SecondaryMaterial` concept should relate to
    `LegalMaterial`.
 6. Whether `Provision` is sufficiently neutral across legislative, judicial,
    and administrative material.
-7. How to name source assertions, normalized assertions, and derived assertions.
+7. Which structured scope fields are safe across jurisdictions and which
+   applicability conditions must remain source text.
+8. How to name source assertions, normalized assertions, and derived assertions.

@@ -14,6 +14,8 @@ decisions, their context, considered alternatives, and consequences.
   — Accepted.
 - [ADR 0002: Define Legal Material Version Semantics](0002-define-legal-material-version-semantics.md)
   — Accepted.
+- [ADR 0003: Derive Legal State from Sourced Effects](0003-derive-legal-state-from-sourced-effects.md)
+  — Accepted.
 
 ## Statuses
 

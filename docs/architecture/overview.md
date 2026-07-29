@@ -73,6 +73,26 @@ the same material. It is independent from language, serialization, retrieval,
 and changes in effectiveness or applicability that do not change content. See
 [ADR 0002](../adr/0002-define-legal-material-version-semantics.md).
 
+Legal state is derived rather than stored as one authoritative mutable value:
+
+```text
+LegalEffectEvent
+        +
+EffectPeriod
+        +
+ApplicabilityRule
+        +
+as_of + known_as_of + scope
+        |
+LegalStateSnapshot
+```
+
+Events and periods may target an entire material version or an individual
+provision version. Legal effect and applicability remain separate, and legal
+time remains separate from the time at which OLK knew the supporting
+information. See
+[ADR 0003](../adr/0003-derive-legal-state-from-sourced-effects.md).
+
 The core does not use `LegalDocument` as a model concept because the term is
 ambiguous between identity, version, representation, and retrieved artifact.
 See [ADR 0001](../adr/0001-separate-legal-materials-from-source-documents.md).
@@ -83,8 +103,7 @@ See [ADR 0001](../adr/0001-separate-legal-materials-from-source-documents.md).
 - The common schema and its relationship to existing standards.
 - Original-material storage and persistence.
 - Language-expression and consolidation models.
-- Effective-time representation, including partial commencement and
-  retrospective effect.
+- Detailed applicability-scope representation and jurisdiction extensions.
 - Adapter input and output contracts.
 - API and data-pack versioning.
 - Machine-readable licensing and reuse metadata.

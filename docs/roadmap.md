@@ -28,7 +28,8 @@ release dates.
 ## Phase 3: Architecture
 
 - Define source-document and normalized-document boundaries.
-- Define identities, versions, effective periods, and provenance.
+- Define identities, versions, legal-effect events, applicability, and
+  provenance.
 - Define the source-adapter contract.
 - Decide original-material storage and persistence.
 - Document API and versioned data-pack boundaries.
@@ -38,7 +39,7 @@ release dates.
 - Fetch and preserve original source material.
 - Record provenance and integrity metadata.
 - Parse documents and provisions using deterministic fixtures.
-- Manage versions and effective periods.
+- Manage versions, legal effects, and applicability.
 - Detect source changes.
 - Retrieve the version effective at a specified time.
 
