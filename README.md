@@ -1,2 +1,115 @@
-# olk
-Open Legal Knowledge — versioned legal knowledge infrastructure
+# Open Legal Knowledge
+
+> Open law. Verifiable knowledge.
+
+Open Legal Knowledge (OLK) is open, verifiable, and versioned legal knowledge
+infrastructure built in Rust. It is intended to give search systems, analysis
+tools, and AI agents access to legal materials that remain traceable to their
+original sources.
+
+Legal information is commonly published across incompatible systems, without a
+shared representation for provenance, revisions, or the period in which a rule
+was effective. OLK provides a jurisdiction-neutral core for representing those
+facts while keeping source-specific collection and parsing in adapters.
+
+Japan is the first reference jurisdiction, and the e-Gov Laws API Version 2 is
+the first planned source. Neither the model nor the project scope is limited to
+Japan.
+
+## Goals
+
+- Preserve source material without silently rewriting it.
+- Trace every derived record to its source URL, retrieval time, content hash,
+  parser version, jurisdiction, and reuse policy.
+- Represent document and provision versions and their effective periods.
+- Support reproducible imports and point-in-time queries.
+- Separate a jurisdiction-neutral core from jurisdiction and publisher-specific
+  adapters.
+- Make legal data usable through stable APIs and versioned data or rule packs.
+
+## Non-goals
+
+- Providing legal advice or making final determinations of legality.
+- Treating AI output, embeddings, or vector search results as authoritative.
+- Scraping or redistributing materials without confirmed permission.
+- Modelling every jurisdiction in the first release.
+- Building a large web interface as part of the initial MVP.
+
+## Design principles
+
+**Provenance first.** Normalized data must always lead back to the retrieved
+bytes and their source. Publication, effective, source-update, retrieval, and
+query-as-of dates are distinct concepts.
+
+**Jurisdiction-neutral core.** Courts, citation systems, binding authority,
+commencement rules, and languages vary. The core represents these differences
+instead of embedding one country's assumptions.
+
+**Adapters at the boundary.** e-Gov, EUR-Lex, legislation.gov.uk, and other
+publishers have different protocols and formats. Their transport and parsing
+logic belongs outside the core:
+
+```text
+jurisdiction-neutral core
+            ^
+     source adapter API
+            ^
+ e-Gov / EUR-Lex / other adapters
+```
+
+**Cases are not automatically precedents.** A decision and claims about its
+precedential status, authority, or citation relationships are separate records.
+
+**Code and data rights are separate.** Each source carries its own license,
+reuse, and redistribution metadata. The repository's code license and the
+rights attached to imported datasets must not be conflated.
+
+## Proposed architecture
+
+```text
+crates/
+├── olk-core/         jurisdiction-neutral domain model and adapter contracts
+├── olk-source-egov/  e-Gov source adapter
+└── olk-cli/          command-line interface
+```
+
+This is a candidate rather than a committed workspace layout. Source parsing
+changes for reasons unrelated to the core model, and applications should not
+depend on an e-Gov-specific schema. Crates will only be introduced after their
+responsibilities and boundaries are documented.
+
+Production code will be written in Rust. Python and a Python runtime will not be
+required.
+
+## Current status
+
+OLK is in its documentation and architecture phase. Domain types, source
+adapters, persistence, APIs, tests, and CI have not been implemented yet. The
+MSRV will be selected after the dependency and CI policies are documented.
+
+## MVP roadmap
+
+1. Fetch and preserve original source bytes.
+2. Record source identity, URLs, timestamps, reuse policy, and content hashes.
+3. Parse documents into document, provision, and version records.
+4. Model amendments and effective periods, including partial commencement.
+5. Detect source changes and retrieve the version effective at a given time.
+6. Validate the pipeline with deterministic fixtures.
+7. Add a stable read API or versioned data-pack interface.
+
+## Open decisions
+
+- Code license (MIT, Apache-2.0, dual license, or another option).
+- A machine-readable vocabulary for dataset licenses and reuse restrictions.
+- Original-material storage and persistence (files, SQLite, PostgreSQL, etc.).
+- The common interchange schema and relationship to standards such as
+  Akoma Ntoso.
+
+Until a code license is selected, no license grant should be inferred from the
+repository being publicly visible.
+
+## Disclaimer
+
+OLK is infrastructure for organizing and verifying legal information. It does
+not provide legal advice, and its outputs are not a substitute for consulting
+official sources or qualified professionals.
