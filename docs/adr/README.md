@@ -23,6 +23,9 @@ decisions, their context, considered alternatives, and consequences.
 - [ADR 0006: Separate Legal Context from Geographic and Applicability
   Scope](0006-separate-legal-context-from-geographic-and-applicability-scope.md)
   — Accepted.
+- [ADR 0007: Use Source-Role Evidence Chains for Japanese
+  Legislation](0007-use-source-role-evidence-chains-for-japanese-legislation.md)
+  — Accepted.
 
 ## Statuses
 

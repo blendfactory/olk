@@ -150,6 +150,26 @@ territory:
 - Relationships among these concepts are provenance-backed, time-scoped
   assertions rather than a universal containment hierarchy.
 
+## Source-role evidence chains
+
+Official status alone does not make source representations interchangeable.
+For Japanese legislation,
+[ADR 0007](../adr/0007-use-source-role-evidence-chains-for-japanese-legislation.md)
+assigns different evidence responsibilities:
+
+```text
+Official Gazette       publication evidence
+e-Gov Laws             operational structured text
+National Archives      archival original evidence
+Japanese Law Index     legislative-history index
+```
+
+Source selection is question-specific rather than one fixed priority ranking.
+Every normalized or derived record retains the source document, evidence role,
+scope, time, provenance, and unresolved conflicts. These Japanese sources and
+role labels remain in the Japan profile and source adapters; the neutral core
+provides only extensible evidence-role and provenance structures.
+
 ## Open architecture questions
 
 - The common schema and its relationship to existing standards.

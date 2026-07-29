@@ -32,6 +32,9 @@ Adoption is conditional on OLK:
 - Using an initial bulk snapshot, daily update capture, and periodic
   reconciliation because update packages are available for only a limited
   recent window
+- Operating e-Gov within the question-specific source-role evidence chain
+  established by
+  [ADR 0007](../adr/0007-use-source-role-evidence-chains-for-japanese-legislation.md)
 
 This assessment authorizes design work, fixtures from clearly covered content,
 and a controlled technical proof of concept. It does not yet recommend
@@ -568,6 +571,8 @@ All sources were checked on 2026-07-29.
 ## Related OLK documents
 
 - [Japan jurisdiction profile](../jurisdictions/japan.md)
+- [ADR 0007: Use Source-Role Evidence Chains for Japanese
+  Legislation](../adr/0007-use-source-role-evidence-chains-for-japanese-legislation.md)
 - [ADR 0001: Separate Legal Materials from Source
   Documents](../adr/0001-separate-legal-materials-from-source-documents.md)
 - [ADR 0002: Define Legal Material Version

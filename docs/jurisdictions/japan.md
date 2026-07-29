@@ -182,6 +182,17 @@ e-Gov is a source, not the jurisdiction and not the authority for every legal
 claim in this profile. Its API, coverage, formats, update behavior, and reuse
 conditions belong in a separate source assessment.
 
+Japan uses the source-role evidence chain accepted in
+[ADR 0007](../adr/0007-use-source-role-evidence-chains-for-japanese-legislation.md):
+
+- The Official Gazette provides publication evidence.
+- e-Gov Laws provides operational structured text and source revisions.
+- The National Archives of Japan provides archival original evidence.
+- The Japanese Law Index provides legislative-history discovery and links.
+
+These roles are question-specific and do not make the sources equivalent.
+Conflicts and missing links must remain visible.
+
 ## Legal-material kinds
 
 The following mappings are initial and deliberately conservative:
@@ -352,6 +363,9 @@ All sources below were checked on 2026-07-29.
 | [e-Gov registered law counts and categories](https://laws.e-gov.go.jp/registdb/) | Digital Agency e-Gov Laws | Source-native law kinds and coverage | Dynamic source page; classifications may include historical normalization |
 | [Law kinds and law IDs](https://laws.e-gov.go.jp/docs/law-data-basic/607318a-lawtypes-and-lawid/) | e-Gov Laws documentation | Source-native identifiers, kinds, and numbering | Alpha documentation; site warns that content may change and may not represent an official government view |
 | [Japanese Law Translation Database System](https://www.japaneselawtranslation.go.jp/en/laws/) | Ministry of Justice | Translation authority and finality notices | Translations are stated to be non-official reference material |
+| [Official Gazette](https://www.kanpo.go.jp/) | Government of Japan; publication by the Prime Minister under the governing Act | Publication and promulgation evidence | Acquisition and reuse require a separate source assessment |
+| [National Archives of Japan Digital Archive](https://www.digital.archives.go.jp/fonds/3602556) | National Archives of Japan | Signed originals and archival records | Record-level coverage and reuse require assessment |
+| [Japanese Law Index](https://hourei.ndl.go.jp/) | National Diet Library | Amendment history, bills, deliberation history, and source links | Index assertions do not replace underlying source documents |
 
 Source assessments must separately record canonical URLs, retrieval times,
 content hashes, parser versions, coverage, API stability, and reuse terms
@@ -367,9 +381,10 @@ before acquisition or redistribution.
   that it may change and may not state the Government's official view.
 - e-Gov classification can normalize historical instruments into modern
   categories; legal status must be supported independently.
-- The relationship among promulgated Official Gazette text, e-Gov text,
-  official corrections, amendments, and consolidated representations requires
-  a dedicated source assessment.
+- Source roles for the Official Gazette, e-Gov Laws, the National Archives, and
+  the Japanese Law Index are established by ADR 0007, but acquisition,
+  licensing, record-level coverage, and conflict-resolution procedures remain
+  incomplete.
 - Local legal contexts, local enactment kinds, and their territorial and
   institutional relationships are incomplete.
 - Court hierarchy, case identifiers, appeal relations, and authority
