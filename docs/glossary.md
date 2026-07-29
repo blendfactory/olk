@@ -101,9 +101,9 @@ reviewed.
 
 **Definition**
 
-A political and geographic entity commonly treated as a country in the context
-of a source or jurisdiction profile. OLK does not assume that country status can
-be derived from one universal legal test.
+A political and geographic entity treated as a country by an identified source
+or jurisdiction profile for a documented purpose. OLK does not determine
+country status through one universal legal test.
 
 **Invariants**
 
@@ -111,6 +111,9 @@ be derived from one universal legal test.
 - One country may contain multiple jurisdictions or legal systems.
 - A legal framework may extend beyond or operate across country boundaries.
 - Country identifiers must not replace jurisdiction identifiers.
+- A country does not determine legal applicability or territorial extent.
+- `Country` is contextual metadata, not a first-class legal-domain identity in
+  the neutral core.
 
 **Not equivalent to**
 
@@ -129,19 +132,16 @@ explicit sources and policies. They are not determined by the neutral core.
 
 - Which external identifier systems, if any, OLK should use for countries and
   territories.
-- Whether `Country` belongs in the core domain model or only in contextual
-  metadata.
 
 ### Jurisdiction
 
-**Category:** Core concept
+**Category:** Context reference
 **Status:** Draft
 
 **Definition**
 
-A defined scope within which legal authority is exercised or a body of law is
-applicable. The scope may be territorial, institutional, personal,
-subject-matter based, or a documented combination of these.
+A named legal context used to organize and interpret legal materials,
+institutions, authority assertions, and jurisdiction-specific rules.
 
 **Invariants**
 
@@ -149,10 +149,14 @@ subject-matter based, or a documented combination of these.
 - Jurisdictions may overlap, contain other jurisdictions, or participate in
   supranational or shared legal frameworks.
 - A source may publish material for multiple jurisdictions.
-- A jurisdiction does not by itself determine a single court hierarchy,
-  language, citation system, or body of law.
+- A jurisdiction does not by itself determine territorial, personal,
+  institutional, or subject-matter applicability.
+- A jurisdiction does not by itself determine a country, territory, court
+  hierarchy, language, citation system, legal system, or body of law.
 - Jurisdictional scope must be sourced rather than inferred from a publisher's
   location.
+- The neutral core may carry an opaque, extensible `JurisdictionRef`, but the
+  referenced legal meaning belongs in a jurisdiction profile.
 
 **Not equivalent to**
 
@@ -166,14 +170,16 @@ subject-matter based, or a documented combination of these.
 **Jurisdiction-specific notes**
 
 Profiles should explain how a jurisdiction is constituted, its relationship to
-other jurisdictions, and which dimensions of authority the profile covers.
+countries, territories, legal systems, and other jurisdictions, and which
+dimensions of authority the profile covers. Relationships must be
+provenance-backed and time-scoped when they can change.
 
 **Open questions**
 
-- Whether territorial, institutional, personal, and subject-matter jurisdiction
-  require separate concepts or typed dimensions.
-- How OLK should represent disputed, historical, overlapping, or changing
-  jurisdictional scope.
+- Which identifier namespaces and profile-resolution mechanism should be used
+  by `JurisdictionRef`.
+- Which explicit extension concepts are needed for adjudicative competence and
+  institutional authority.
 
 ### Legal system
 
@@ -184,7 +190,7 @@ other jurisdictions, and which dimensions of authority the profile covers.
 
 A set of institutions, recognized sources of law, procedures, interpretive
 practices, and legal traditions through which law is created, administered,
-interpreted, and enforced.
+interpreted, and enforced for a stated scope and time.
 
 **Invariants**
 
@@ -194,6 +200,9 @@ interpreted, and enforced.
 - One legal system may operate across multiple jurisdictions.
 - Labels such as `civil law`, `common law`, `religious law`, or `mixed system`
   are descriptive classifications and must not substitute for sourced detail.
+- `LegalSystem` is not a first-class legal-domain identity in the neutral core.
+- Legal-system classifications must identify their provenance, scope, time,
+  classifier, and uncertainty.
 
 **Not equivalent to**
 
@@ -210,17 +219,54 @@ applying broad legal-family classifications.
 
 **Open questions**
 
-- Whether `LegalSystem` needs a first-class identity in the core model.
 - How to represent interaction between multiple systems without forcing a
   single hierarchy.
 
 ### Territory
 
 **Category:** Context concept
-**Status:** Placeholder
+**Status:** Draft
 
-A geographic area relevant to legal authority or applicability. Its relationship
-to countries and jurisdictions requires further definition.
+**Definition**
+
+A geographic area referenced by an assertion about legal authority or
+applicability.
+
+**Invariants**
+
+- A territory does not by itself assert sovereignty, ownership, country status,
+  jurisdiction, or legal effect.
+- Territorial identity, names, boundaries, and external identifiers may be
+  time-dependent, overlapping, disputed, or uncertain.
+- Territorial applicability is represented through a sourced
+  `ApplicabilityRule`, `EffectPeriod`, or query scope rather than inferred from
+  a country or jurisdiction.
+- The neutral core may carry an opaque spatial-scope reference. Concrete
+  territory records and boundary representations belong in profiles or
+  referenced geographic datasets.
+
+**Not equivalent to**
+
+- Country
+- Jurisdiction
+- Administrative subdivision
+- Applicability
+- Sovereignty
+
+**Jurisdiction-specific notes**
+
+Profiles should document how territorial references relate to local
+administrative units, legal authority, and applicability. Relationships must
+retain their temporal scope, provenance, and disputed or uncertain status.
+
+**Open questions**
+
+- Which spatial identifier and geometry standards, if any, OLK should support.
+- How spatial-scope references should represent historical or indeterminate
+  boundaries without claiming false precision.
+
+The boundary among these four concepts is proposed in
+[ADR 0006](adr/0006-separate-legal-context-from-geographic-and-applicability-scope.md).
 
 ## 2. Sources and provenance
 
@@ -796,9 +842,10 @@ from another through a documented transformation.
 
 The next review should address:
 
-1. Whether `Country` and `Legal system` belong in the core model or contextual
-   metadata.
-2. Whether `Jurisdiction` requires typed dimensions.
+1. Which identifier namespaces and resolution mechanisms should be used for
+   jurisdiction and spatial-scope references.
+2. Which explicit extension concepts are needed for adjudicative competence
+   and institutional authority.
 3. Whether `LegalInstrument` should be a role, a type, or both.
 4. How and when a future `SecondaryMaterial` concept should relate to
    `LegalMaterial`.

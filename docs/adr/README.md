@@ -20,6 +20,9 @@ decisions, their context, considered alternatives, and consequences.
   — Accepted.
 - [ADR 0005: Model Consolidation as a Derived Expression](0005-model-consolidation-as-a-derived-expression.md)
   — Accepted.
+- [ADR 0006: Separate Legal Context from Geographic and Applicability
+  Scope](0006-separate-legal-context-from-geographic-and-applicability-scope.md)
+  — Proposed.
 
 ## Statuses
 
