@@ -1,5 +1,5 @@
 ---
-status: proposed
+status: accepted
 date: 2026-07-29
 last-reviewed: 2026-07-29
 ---
@@ -8,7 +8,7 @@ last-reviewed: 2026-07-29
 
 ## Status
 
-Proposed.
+Accepted.
 
 ## Date
 

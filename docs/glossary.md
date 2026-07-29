@@ -265,7 +265,7 @@ retain their temporal scope, provenance, and disputed or uncertain status.
 - How spatial-scope references should represent historical or indeterminate
   boundaries without claiming false precision.
 
-The boundary among these four concepts is proposed in
+The boundary among these four concepts is established by
 [ADR 0006](adr/0006-separate-legal-context-from-geographic-and-applicability-scope.md).
 
 ## 2. Sources and provenance

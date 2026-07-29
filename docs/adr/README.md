@@ -22,7 +22,7 @@ decisions, their context, considered alternatives, and consequences.
   — Accepted.
 - [ADR 0006: Separate Legal Context from Geographic and Applicability
   Scope](0006-separate-legal-context-from-geographic-and-applicability-scope.md)
-  — Proposed.
+  — Accepted.
 
 ## Statuses
 

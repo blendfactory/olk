@@ -134,10 +134,10 @@ The core does not use `LegalDocument` as a model concept because the term is
 ambiguous between identity, version, representation, and retrieved artifact.
 See [ADR 0001](../adr/0001-separate-legal-materials-from-source-documents.md).
 
-## Proposed scope vocabulary
+## Scope vocabulary
 
 [ADR 0006](../adr/0006-separate-legal-context-from-geographic-and-applicability-scope.md)
-proposes separate responsibilities for country, jurisdiction, legal system, and
+defines separate responsibilities for country, jurisdiction, legal system, and
 territory:
 
 - Country and legal-system descriptions remain contextual metadata outside the
@@ -150,12 +150,8 @@ territory:
 - Relationships among these concepts are provenance-backed, time-scoped
   assertions rather than a universal containment hierarchy.
 
-This boundary remains proposed until ADR 0006 is accepted.
-
 ## Open architecture questions
 
-- The precise boundary of the jurisdiction-neutral core while ADR 0006 remains
-  proposed.
 - The common schema and its relationship to existing standards.
 - Original-material storage and persistence.
 - Language-tag and source-language-label standards.
