@@ -312,13 +312,75 @@ treated as an exact mapping without evidence.
 ### Legal material version
 
 **Category:** Core concept
-**Status:** Draft
+**Status:** Active
 
-A temporally or otherwise identified state of a legal material. Version
-identity is distinct from the source documents that evidence or represent it.
+**Definition**
 
-The detailed treatment of language, official variants, consolidations, partial
-commencement, corrections, and competing source versions remains unresolved.
+An officially recognizable content state of the same legal material. A version
+records substantive content identity and is independent from language,
+serialization format, retrieval event, and legal effectiveness.
+
+**A new version is created when**
+
+- An amendment changes the content of the affected legal material.
+- An official correction or corrigendum establishes corrected content.
+- A court or tribunal issues a corrected, amended, revised, or superseding form
+  of the same decision or order.
+- Administrative guidance or similar material is formally revised while
+  retaining the same legal-material identity.
+- An authoritative republication establishes a distinct official content state
+  of the same material.
+
+An amending, correcting, or repealing instrument is itself a separate
+`LegalMaterial`. Its legal effect may also produce a new version of the material
+that it changes.
+
+**A new version is not created solely because**
+
+- XML, HTML, PDF, or another serialization is added or changed.
+- The same content is retrieved again.
+- A website layout, URL, or non-substantive source metadata changes.
+- The content appears in another language.
+- An already-defined commencement date arrives.
+- Effectiveness, applicability, or expiration changes without a content change.
+
+**Invariants**
+
+- A version belongs to exactly one stable `LegalMaterial` identity.
+- Version identity is distinct from source-document identity.
+- Multiple source documents may evidence one version.
+- One source document may evidence or contain multiple versions or materials.
+- Chronological sequence alone does not prove that two records are different
+  versions.
+- A new version requires provenance for the event or authority that established
+  the distinct content state.
+
+**Not equivalent to**
+
+- Legal material
+- Source document
+- Retrieval
+- Serialization
+- Language expression
+- Consolidated representation
+- Effective period
+- Legal status
+
+**Jurisdiction-specific notes**
+
+Jurisdiction profiles determine which acts, corrections, republications, or
+procedures officially establish a distinct content state. OLK must not infer
+that a publisher update has legal effect.
+
+**Open questions**
+
+- How to model official and unofficial consolidations.
+- How to represent simultaneous authoritative language expressions.
+- How to identify competing official versions when sources disagree.
+- Whether metadata corrections can establish a new version when the corrected
+  metadata is legally significant.
+
+See [ADR 0002](adr/0002-define-legal-material-version-semantics.md).
 
 ### Legal instrument
 
@@ -552,9 +614,11 @@ The next review should address:
 1. Whether `Country` and `Legal system` belong in the core model or contextual
    metadata.
 2. Whether `Jurisdiction` requires typed dimensions.
-3. Whether `LegalInstrument` should be a role, a type, or both.
-4. How and when a future `SecondaryMaterial` concept should relate to
+3. How to model language expressions, consolidations, and legal-state changes
+   independently from `LegalMaterialVersion`.
+4. Whether `LegalInstrument` should be a role, a type, or both.
+5. How and when a future `SecondaryMaterial` concept should relate to
    `LegalMaterial`.
-5. Whether `Provision` is sufficiently neutral across legislative, judicial,
+6. Whether `Provision` is sufficiently neutral across legislative, judicial,
    and administrative material.
-6. How to name source assertions, normalized assertions, and derived assertions.
+7. How to name source assertions, normalized assertions, and derived assertions.

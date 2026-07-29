@@ -50,8 +50,9 @@ evidence:    SourceDocument -> Provenance -> LegalMaterialVersion
 `LegalMaterial` is the stable identity for primary or quasi-primary material
 produced by a public authority or through a legal process.
 
-`LegalMaterialVersion` is an identified temporal or other state of a legal
-material.
+`LegalMaterialVersion` is an identified content state of a legal material. Its
+semantics are refined by
+[ADR 0002](0002-define-legal-material-version-semantics.md).
 
 `LegalInstrument` is a legal role or classification and is not the universal
 identity for all legal material. Decisions and guidance may use other roles.

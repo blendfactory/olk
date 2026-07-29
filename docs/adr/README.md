@@ -12,6 +12,8 @@ decisions, their context, considered alternatives, and consequences.
 
 - [ADR 0001: Separate Legal Materials from Source Documents](0001-separate-legal-materials-from-source-documents.md)
   — Accepted.
+- [ADR 0002: Define Legal Material Version Semantics](0002-define-legal-material-version-semantics.md)
+  — Accepted.
 
 ## Statuses
 

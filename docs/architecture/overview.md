@@ -68,6 +68,11 @@ without weakening the primary-material boundary.
 materials. A material version may also be evidenced by multiple source
 documents.
 
+`LegalMaterialVersion` represents an officially recognizable content state of
+the same material. It is independent from language, serialization, retrieval,
+and changes in effectiveness or applicability that do not change content. See
+[ADR 0002](../adr/0002-define-legal-material-version-semantics.md).
+
 The core does not use `LegalDocument` as a model concept because the term is
 ambiguous between identity, version, representation, and retrieved artifact.
 See [ADR 0001](../adr/0001-separate-legal-materials-from-source-documents.md).
@@ -77,8 +82,7 @@ See [ADR 0001](../adr/0001-separate-legal-materials-from-source-documents.md).
 - The precise boundary of the jurisdiction-neutral core.
 - The common schema and its relationship to existing standards.
 - Original-material storage and persistence.
-- Detailed identity and version semantics within the accepted legal-material
-  boundary.
+- Language-expression and consolidation models.
 - Effective-time representation, including partial commencement and
   retrospective effect.
 - Adapter input and output contracts.
