@@ -374,7 +374,6 @@ that a publisher update has legal effect.
 
 **Open questions**
 
-- How to model official and unofficial consolidations.
 - How to represent simultaneous authoritative language expressions.
 - How to identify competing official versions when sources disagree.
 - Whether metadata corrections can establish a new version when the corrected
@@ -435,6 +434,47 @@ AI-derived alignment is not treated as an official correspondence without
 separate evidence.
 
 See [ADR 0004](adr/0004-separate-language-expressions-from-content-versions.md).
+
+### Consolidation
+
+**Category:** Derived transformation
+**Status:** Active
+
+A provenance-backed transformation that combines an identified base expression
+with sourced changes for a defined legal time, knowledge cutoff, applicability
+scope, and policy.
+
+A consolidation records:
+
+- Its subject and base expression.
+- Applied, pending, unapplied, and conflicting changes.
+- `as_of` and `known_as_of`.
+- Applicability scope and consolidation policy.
+- Producer, method, tool version, and complete provenance.
+
+Consolidation does not by itself establish a new `LegalMaterialVersion`.
+Jurisdiction profiles and source adapters define the legal and editorial rules
+used by a `ConsolidationPolicy`.
+
+### Consolidated expression
+
+**Category:** Derived representation
+**Status:** Active
+
+An immutable linguistic and structured output of one consolidation.
+
+A consolidated expression records its language, content hash, completeness,
+warnings, authority assertions, and supporting source documents. It remains
+traceable to the base expression and every applied or unresolved change.
+Official publication does not by itself make the expression authentic or
+legally effective.
+
+Source-provided and OLK-generated consolidated expressions use the same model,
+but retain distinct producer, method, and authority assertions. AI-generated
+content must remain identified as derived and must not silently resolve missing
+or ambiguous changes.
+
+See [ADR 0005](adr/0005-model-consolidation-as-a-derived-expression.md).
 
 ### Legal instrument
 
@@ -759,14 +799,13 @@ The next review should address:
 1. Whether `Country` and `Legal system` belong in the core model or contextual
    metadata.
 2. Whether `Jurisdiction` requires typed dimensions.
-3. How to model consolidations independently from `LegalMaterialVersion`.
-4. Whether `LegalInstrument` should be a role, a type, or both.
-5. How and when a future `SecondaryMaterial` concept should relate to
+3. Whether `LegalInstrument` should be a role, a type, or both.
+4. How and when a future `SecondaryMaterial` concept should relate to
    `LegalMaterial`.
-6. Whether `Provision` is sufficiently neutral across legislative, judicial,
+5. Whether `Provision` is sufficiently neutral across legislative, judicial,
    and administrative material.
-7. Which structured scope fields are safe across jurisdictions and which
+6. Which structured scope fields are safe across jurisdictions and which
    applicability conditions must remain source text.
-8. Which language-tag standard and source-label preservation rules OLK should
+7. Which language-tag standard and source-label preservation rules OLK should
    adopt.
-9. How to name source assertions, normalized assertions, and derived assertions.
+8. How to name source assertions, normalized assertions, and derived assertions.

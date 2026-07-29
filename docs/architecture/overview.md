@@ -112,6 +112,24 @@ Cross-language alignments are derived relationships with provenance and
 uncertainty. See
 [ADR 0004](../adr/0004-separate-language-expressions-from-content-versions.md).
 
+Consolidation is a derived transformation, not another material-version axis:
+
+```text
+LanguageExpression + sourced changes + ConsolidationPolicy
+                         |
+       as_of + known_as_of + applicability scope
+                         |
+             ConsolidatedExpression
+```
+
+Each immutable consolidated expression records its producer, policy, applied
+and unresolved changes, completeness, warnings, authority assertions, and
+provenance. Official-source and OLK-generated outputs use the same model without
+an assumed common legal authority. A codification, recast, correction, or
+republication that legally establishes new content remains a
+`LegalMaterial` or `LegalMaterialVersion`, not merely a consolidation. See
+[ADR 0005](../adr/0005-model-consolidation-as-a-derived-expression.md).
+
 The core does not use `LegalDocument` as a model concept because the term is
 ambiguous between identity, version, representation, and retrieved artifact.
 See [ADR 0001](../adr/0001-separate-legal-materials-from-source-documents.md).
@@ -121,7 +139,6 @@ See [ADR 0001](../adr/0001-separate-legal-materials-from-source-documents.md).
 - The precise boundary of the jurisdiction-neutral core.
 - The common schema and its relationship to existing standards.
 - Original-material storage and persistence.
-- Consolidation model.
 - Language-tag and source-language-label standards.
 - Detailed applicability-scope representation and jurisdiction extensions.
 - Adapter input and output contracts.

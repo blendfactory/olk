@@ -18,6 +18,8 @@ decisions, their context, considered alternatives, and consequences.
   — Accepted.
 - [ADR 0004: Separate Language Expressions from Content Versions](0004-separate-language-expressions-from-content-versions.md)
   — Accepted.
+- [ADR 0005: Model Consolidation as a Derived Expression](0005-model-consolidation-as-a-derived-expression.md)
+  — Accepted.
 
 ## Statuses
 
