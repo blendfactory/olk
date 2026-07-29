@@ -1,0 +1,4 @@
+interface:
+  display_name: "Legal Schema Design"
+  short_description: "Design jurisdiction-neutral OLK schemas"
+  default_prompt: "Use $schema-design to review this OLK schema proposal."

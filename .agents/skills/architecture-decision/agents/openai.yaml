@@ -1,0 +1,4 @@
+interface:
+  display_name: "Architecture Decision"
+  short_description: "Create and review OLK architecture decisions"
+  default_prompt: "Use $architecture-decision to document this architectural choice as an ADR."

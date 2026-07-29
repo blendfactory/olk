@@ -1,0 +1,4 @@
+interface:
+  display_name: "Legal Source Assessment"
+  short_description: "Assess legal data sources for OLK adoption"
+  default_prompt: "Use $source-assessment to assess this legal data source for OLK."
