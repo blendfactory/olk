@@ -1,0 +1,18 @@
+id: keihyo-price-double
+title: 二重価格表示（過去の販売価格）
+summary: 過去の販売価格を比較対照価格にする場合、最近相当期間にわたって販売されていた価格でなければ、不当表示となるおそれがある。
+triggers:
+- 「通常価格〇〇円のところ△△円」と並べて表示する
+- セール前の値段に取り消し線を引いて安さを示す
+- 販売した実績の少ない商品に元の値段を付ける
+provisions:
+- law_id: 337AC0000000134
+  path: art5/para1/item2
+  role: primary
+sources:
+- kind: guideline
+  title: 不当な価格表示についての景品表示法上の考え方
+  url: https://www.caa.go.jp/policies/policy/representation/fair_labeling/guideline/pdf/100121premiums_35.pdf
+  page: 6
+  section: 第4の2
+parent: keihyo-price

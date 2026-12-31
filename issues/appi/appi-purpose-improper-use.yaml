@@ -1,0 +1,17 @@
+id: appi-purpose-improper-use
+title: 不適正な利用の禁止
+summary: 違法又は不当な行為を助長し、又は誘発するおそれがある方法で個人情報を使ってはならない。
+triggers:
+- 差別的な扱いにつながるおそれのある情報を使って配信対象を絞る
+- 違法な名簿業者に情報を渡す
+- 本人が予測しにくい方法で情報を組み合わせて使う
+provisions:
+- law_id: 415AC0000000057
+  path: art19/para1
+  role: primary
+sources:
+- kind: guideline
+  title: 個人情報の保護に関する法律についてのガイドライン（通則編）
+  url: https://www.ppc.go.jp/files/pdf/260614_guidelines01.pdf
+  page: 40
+parent: appi-purpose

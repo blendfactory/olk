@@ -1,0 +1,25 @@
+id: appi-purpose-change
+title: 利用目的の変更
+summary: 利用目的を変えるときは、変更前と関連性がある範囲にとどめ、変更後の目的を本人に知らせる必要がある。
+triggers:
+- サービスの方針転換で、保存済みの情報の使い道を変える
+- 新しい事業を始めるので、以前の会員情報をそこに使う
+- 使い道を変えたことを会員に知らせる
+provisions:
+- law_id: 415AC0000000057
+  path: art17/para2
+  role: primary
+- law_id: 415AC0000000057
+  path: art21/para3
+  role: related
+sources:
+- kind: guideline
+  title: 個人情報の保護に関する法律についてのガイドライン（通則編）
+  url: https://www.ppc.go.jp/files/pdf/260614_guidelines01.pdf
+  page: 33
+- kind: qa
+  title: 「個人情報の保護に関する法律についてのガイドライン」に関するQ&A
+  url: https://www.ppc.go.jp/files/pdf/261030_appi_qa.pdf
+  page: 21
+  section: Q2-8
+parent: appi-purpose

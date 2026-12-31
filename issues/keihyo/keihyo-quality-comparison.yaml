@@ -1,0 +1,20 @@
+id: keihyo-quality-comparison
+title: 比較広告
+summary: 競争事業者の商品等と比較する広告は、内容が客観的に実証され、実証された事実を正確に引用し、比較の方法が公正でなければ不当表示となるおそれがある。
+triggers:
+- 他社の商品と並べて自社の方が優れていると示す
+- 他社より安い、速いなどと比べる
+- 比較の根拠となる調査結果を引用する
+provisions:
+- law_id: 337AC0000000134
+  path: art5/para1/item1
+  role: related
+- law_id: 337AC0000000134
+  path: art5/para1/item2
+  role: related
+sources:
+- kind: guideline
+  title: 比較広告に関する景品表示法上の考え方
+  url: https://www.caa.go.jp/policies/policy/representation/fair_labeling/guideline/pdf/100121premiums_37.pdf
+  page: 2
+parent: keihyo-quality

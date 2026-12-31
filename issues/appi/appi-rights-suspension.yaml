@@ -1,0 +1,36 @@
+id: appi-rights-suspension
+title: 保有個人データの利用停止等・消去
+summary: 利用目的外の利用や不正取得などの場合、又は利用する必要がなくなった場合等に、本人は利用停止等や第三者提供の停止を請求でき、理由があれば事業者は応じる。
+triggers:
+- 利用者から自分のデータを削除してほしいと求められる
+- 宣伝の連絡をやめてほしい、情報も消してほしいと言われる
+- 退会後も残しているデータを消すかどうか判断する
+provisions:
+- law_id: 415AC0000000057
+  path: art35/para5
+  role: primary
+- law_id: 415AC0000000057
+  path: art35/para6
+  role: primary
+- law_id: 415AC0000000057
+  path: art35/para1
+  role: related
+- law_id: 415AC0000000057
+  path: art22/para1
+  role: related
+sources:
+- kind: guideline
+  title: 個人情報の保護に関する法律についてのガイドライン（通則編）
+  url: https://www.ppc.go.jp/files/pdf/260614_guidelines01.pdf
+  page: 137
+- kind: qa
+  title: 「個人情報の保護に関する法律についてのガイドライン」に関するQ&A
+  url: https://www.ppc.go.jp/files/pdf/261030_appi_qa.pdf
+  page: 78
+  section: Q9-21
+- kind: qa
+  title: 「個人情報の保護に関する法律についてのガイドライン」に関するQ&A
+  url: https://www.ppc.go.jp/files/pdf/261030_appi_qa.pdf
+  page: 79
+  section: Q9-22
+parent: appi-rights

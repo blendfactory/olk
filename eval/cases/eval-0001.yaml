@@ -11,7 +11,9 @@ expected:
       path: art5/para1/item1
       level: must
   issues:
-    - 表示した提供割合と実際の抽選方法の相違
+    - keihyo-quality-content
+  # issues_text:
+  #   - 表示した提供割合と実際の抽選方法の相違
 source:
   kind: case
   url: https://www.caa.go.jp/notice/entry/024759/

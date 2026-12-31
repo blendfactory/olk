@@ -1,0 +1,18 @@
+id: keihyo-stealth-repost
+title: 第三者の投稿を自社サイト等に掲載する表示
+summary: 事業者自身のサイトでも、依頼した第三者の意見のように見せる場合は、事業者の表示であることを明瞭に示さなければならない。
+triggers:
+- 依頼して書いてもらった感想を自社の商品ページに載せる
+- 専門家のコメントとして紹介するが、実際は依頼して書いてもらったもの
+- お客様の声として掲載する内容を事業者が選んで編集する
+provisions:
+- law_id: 337AC0000000134
+  path: art5/para1/item3
+  role: primary
+sources:
+- kind: guideline
+  title: 「一般消費者が事業者の表示であることを判別することが困難である表示」の運用基準
+  url: https://www.caa.go.jp/policies/policy/representation/fair_labeling/guideline/assets/representation_cms216_230328_03.pdf
+  page: 9
+  section: 第3の2⑵オ
+parent: keihyo-stealth

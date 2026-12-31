@@ -1,0 +1,18 @@
+id: tokusho-multilevel-luring
+title: 目的を告げずに誘い出した相手への勧誘
+summary: 勧誘目的であることを告げずに営業所等以外の場所に誘い出した相手に、公衆の出入りしない場所で勧誘してはならない。
+triggers:
+- 用件を告げずに喫茶店や事務所に呼び出す
+- 別の目的だと言って誘い出す
+- 人目のない事務所の中で勧誘する
+provisions:
+- law_id: 351AC0000000057
+  path: art34/para4
+  role: primary
+sources:
+- kind: guideline
+  title: 特定商取引に関する法律等の施行について（通達）
+  url: https://www.caa.go.jp/policies/policy/consumer_transaction/specified_commercial_transactions/assets/consumer_transaction_cms101_2401119_01.pdf
+  page: 68
+  section: 第34条関係
+parent: tokusho-multilevel

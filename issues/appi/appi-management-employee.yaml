@@ -1,0 +1,22 @@
+id: appi-management-employee
+title: 従業者の監督
+summary: 従業者に個人データを扱わせるときは、安全管理が図られるよう必要かつ適切な監督を行う。
+triggers:
+- スタッフや派遣社員が顧客データを見られる
+- 社内の人向けにデータの扱い方の研修をする
+- 退職者のアカウントを止める
+provisions:
+- law_id: 415AC0000000057
+  path: art24/para1
+  role: primary
+sources:
+- kind: guideline
+  title: 個人情報の保護に関する法律についてのガイドライン（通則編）
+  url: https://www.ppc.go.jp/files/pdf/260614_guidelines01.pdf
+  page: 53
+- kind: qa
+  title: 「個人情報の保護に関する法律についてのガイドライン」に関するQ&A
+  url: https://www.ppc.go.jp/files/pdf/261030_appi_qa.pdf
+  page: 33
+  section: Q5-5
+parent: appi-management

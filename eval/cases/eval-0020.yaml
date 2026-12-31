@@ -18,9 +18,13 @@ expected:
       path: art38/para1/item3
       level: must
   issues:
-    - 勧誘前の事業者名・勧誘目的・商品種類の明示
-    - 目的を告げずに誘い出した相手への公衆の出入りしない場所での勧誘
-    - 契約しない意思を示した相手への長時間の勧誘
+    - tokusho-multilevel-identity
+    - tokusho-multilevel-luring
+    - tokusho-multilevel-nuisance
+  # issues_text:
+  #   - 勧誘前の事業者名・勧誘目的・商品種類の明示
+  #   - 目的を告げずに誘い出した相手への公衆の出入りしない場所での勧誘
+  #   - 契約しない意思を示した相手への長時間の勧誘
 source:
   kind: case
   url: https://www.caa.go.jp/notice/entry/041314/

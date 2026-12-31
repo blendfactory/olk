@@ -1,0 +1,23 @@
+id: keihyo-stealth-requested-post
+title: 依頼・報酬による第三者の投稿
+summary: 事業者が依頼したり対価を払ったりして第三者に投稿させた表示は事業者の表示となり、事業者の表示であることが分かりにくいと不当表示になる。
+triggers:
+- インフルエンサーに報酬を払って商品を紹介してもらう
+- 購入者に謝礼を渡してレビューを書いてもらう
+- 投稿の依頼を受けた人が感想として書く
+provisions:
+- law_id: 337AC0000000134
+  path: art5/para1/item3
+  role: primary
+sources:
+- kind: guideline
+  title: 「一般消費者が事業者の表示であることを判別することが困難である表示」の運用基準
+  url: https://www.caa.go.jp/policies/policy/representation/fair_labeling/guideline/assets/representation_cms216_230328_03.pdf
+  page: 3
+  section: 第2の1⑵
+- kind: guideline
+  title: 「一般消費者が事業者の表示であることを判別することが困難である表示」の運用基準
+  url: https://www.caa.go.jp/policies/policy/representation/fair_labeling/guideline/assets/representation_cms216_230328_03.pdf
+  page: 8
+  section: 第3の1
+parent: keihyo-stealth

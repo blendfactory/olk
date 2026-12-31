@@ -1,0 +1,25 @@
+id: appi-third-party-consent
+title: 第三者提供の制限（本人の同意）
+summary: 原則として、あらかじめ本人の同意を得ずに個人データを第三者に提供してはならない。
+triggers:
+- 提携企業に会員の連絡先を渡す
+- グループ会社と顧客リストを共有する
+- データ提供について会員から同意を取る画面を作る
+provisions:
+- law_id: 415AC0000000057
+  path: art27/para1
+  role: primary
+- law_id: 415AC0000000057
+  path: art27/para1/item1
+  role: exception
+sources:
+- kind: guideline
+  title: 個人情報の保護に関する法律についてのガイドライン（通則編）
+  url: https://www.ppc.go.jp/files/pdf/260614_guidelines01.pdf
+  page: 71
+- kind: qa
+  title: 「個人情報の保護に関する法律についてのガイドライン」に関するQ&A
+  url: https://www.ppc.go.jp/files/pdf/261030_appi_qa.pdf
+  page: 48
+  section: Q7-8
+parent: appi-third-party

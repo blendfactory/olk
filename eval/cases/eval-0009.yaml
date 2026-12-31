@@ -10,7 +10,9 @@ expected:
       path: art5/para1/item2
       level: must
   issues:
-    - 期間限定の割引表示と期間後の割引条件
+    - keihyo-price-limited-period
+  # issues_text:
+  #   - 期間限定の割引表示と期間後の割引条件
 source:
   kind: case
   url: https://www.caa.go.jp/notice/entry/047990/

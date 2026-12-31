@@ -1,0 +1,18 @@
+id: tokusho-mail-dark-pattern
+title: 意に反して申込みをさせる表示
+summary: 申込みの内容を容易に確認・訂正できないようにするなど、顧客の意に反して申込みをさせようとする行為は禁止される。
+triggers:
+- 注文内容を確認・修正する画面がない
+- 定期購入が初期設定で選ばれている
+- 申込みボタンの近くに条件が書かれていない
+provisions:
+- law_id: 351AC0000000057
+  path: art14/para1/item2
+  role: related
+sources:
+- kind: guideline
+  title: 通信販売の申込み段階における表示についてのガイドライン（通達 別添9）
+  url: https://www.caa.go.jp/policies/policy/consumer_transaction/specified_commercial_transactions/assets/consumer_transaction_cms101_2401119_03.pdf
+  page: 9
+  section: '4'
+parent: tokusho-mail-order

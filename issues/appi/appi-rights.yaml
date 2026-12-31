@@ -1,0 +1,12 @@
+id: appi-rights
+title: 保有個人データに関する本人の権利
+summary: 本人が自分の情報について公表・開示・訂正・利用停止等を求めることに関する論点。
+triggers:
+- 会員から自分の情報について問い合わせが来る
+- プライバシーポリシーに問い合わせ窓口を書く
+provisions: []
+sources:
+- kind: guideline
+  title: 個人情報の保護に関する法律についてのガイドライン（通則編）
+  url: https://www.ppc.go.jp/files/pdf/260614_guidelines01.pdf
+  page: 121

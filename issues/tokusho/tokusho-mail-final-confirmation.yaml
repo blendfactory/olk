@@ -1,0 +1,28 @@
+id: tokusho-mail-final-confirmation
+title: 申込みの最終確認画面等における表示事項
+summary: 通信販売の申込みボタンがある画面等には、分量、価格、支払時期・方法、引渡時期、申込み期間、撤回・解除に関する事項を表示しなければならない。
+triggers:
+- 注文を確定するボタンの直前の画面に合計金額を出す
+- 定期購入の回数や総額を確認画面に載せる
+- 確認画面に送料や解約の条件を載せる
+provisions:
+- law_id: 351AC0000000057
+  path: art12_6/para1
+  role: primary
+sources:
+- kind: guideline
+  title: 通信販売の申込み段階における表示についてのガイドライン（通達 別添9）
+  url: https://www.caa.go.jp/policies/policy/consumer_transaction/specified_commercial_transactions/assets/consumer_transaction_cms101_2401119_03.pdf
+  page: 3
+  section: '2'
+- kind: guideline
+  title: 通信販売の申込み段階における表示についてのガイドライン（通達 別添9）
+  url: https://www.caa.go.jp/policies/policy/consumer_transaction/specified_commercial_transactions/assets/consumer_transaction_cms101_2401119_03.pdf
+  page: 4
+  section: 2（2）
+- kind: guideline
+  title: 特定商取引に関する法律等の施行について（通達）
+  url: https://www.caa.go.jp/policies/policy/consumer_transaction/specified_commercial_transactions/assets/consumer_transaction_cms101_2401119_01.pdf
+  page: 40
+  section: 第12条の6関係
+parent: tokusho-mail-order

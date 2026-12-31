@@ -14,8 +14,11 @@ expected:
       path: art17/para1
       level: should
   issues:
-    - 登録画面で本人から直接取得する情報の使い道の明示
-    - 保存した情報を何に使うかの具体的な特定
+    - appi-acquisition-direct
+    - appi-purpose-specification
+  # issues_text:
+  #   - 登録画面で本人から直接取得する情報の使い道の明示
+  #   - 保存した情報を何に使うかの具体的な特定
 source:
   kind: manual
   url: https://www.ppc.go.jp/personalinfo/legal/guidelines_tsusoku/

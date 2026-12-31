@@ -17,8 +17,11 @@ expected:
       path: art22/para1
       level: should
   issues:
-    - 退会後に保持する情報について、本人から消去を求められた場合の対応
-    - 使わなくなったデータの消去
+    - appi-rights-suspension
+    - appi-management-accuracy
+  # issues_text:
+  #   - 退会後に保持する情報について、本人から消去を求められた場合の対応
+  #   - 使わなくなったデータの消去
 source:
   kind: manual
   url: https://www.ppc.go.jp/personalinfo/legal/guidelines_tsusoku/

@@ -12,7 +12,9 @@ expected:
       level: must
       # 根拠は一般消費者が事業者の表示であることを判別することが困難である表示（令和5年内閣府告示第19号、いわゆるステマ告示）。e-Gov法令APIに告示が見当たらないため法律本体を記載。
   issues:
-    - 依頼した第三者の投稿を自社サイトに転載する際の広告であることの明示
+    - keihyo-stealth-repost
+  # issues_text:
+  #   - 依頼した第三者の投稿を自社サイトに転載する際の広告であることの明示
 source:
   kind: case
   url: https://www.caa.go.jp/notice/entry/039990/

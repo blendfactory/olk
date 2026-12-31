@@ -1,0 +1,26 @@
+id: keihyo-stealth-incentive-review
+title: 特典を条件にした口コミ投稿
+summary: 割引などの特典と引き換えに投稿させた口コミは事業者の表示となりうる。また、依頼して書かせた口コミで評価を実際より高く見せる表示も問題になる。
+triggers:
+- 口コミを書いてくれた人に割引やポイントを付ける
+- 投稿を条件に特典を配る
+- 口コミ代行に頼んで評価を上げる
+provisions:
+- law_id: 337AC0000000134
+  path: art5/para1/item3
+  role: primary
+- law_id: 337AC0000000134
+  path: art5/para1/item1
+  role: related
+sources:
+- kind: guideline
+  title: 「一般消費者が事業者の表示であることを判別することが困難である表示」の運用基準
+  url: https://www.caa.go.jp/policies/policy/representation/fair_labeling/guideline/assets/representation_cms216_230328_03.pdf
+  page: 3
+  section: 第2の1⑵
+- kind: guideline
+  title: インターネット消費者取引に係る広告表示に関する景品表示法上の問題点及び留意事項
+  url: https://www.caa.go.jp/policies/policy/representation/fair_labeling/guideline/assets/representation_cms216_220629_07.pdf
+  page: 5
+  section: 2 口コミサイト
+parent: keihyo-stealth

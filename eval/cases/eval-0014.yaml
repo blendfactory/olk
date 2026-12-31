@@ -18,9 +18,13 @@ expected:
       path: art11/para1
       level: must
   issues:
-    - 根拠のない効果の広告表示
-    - 申込みの最終確認画面における必要事項の表示漏れ
-    - 追加販売の広告における定期購入条件の表示漏れ
+    - tokusho-mail-exaggeration
+    - tokusho-mail-final-confirmation
+    - tokusho-mail-ad-items
+  # issues_text:
+  #   - 根拠のない効果の広告表示
+  #   - 申込みの最終確認画面における必要事項の表示漏れ
+  #   - 追加販売の広告における定期購入条件の表示漏れ
 source:
   kind: case
   url: https://www.caa.go.jp/notice/entry/048541/

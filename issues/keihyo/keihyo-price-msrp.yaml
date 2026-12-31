@@ -1,0 +1,18 @@
+id: keihyo-price-msrp
+title: 希望小売価格を比較対照価格とする表示
+summary: メーカー等が設定し公表した希望小売価格でない価格（小売業者が自ら設定した価格など）を希望小売価格として比較対照価格に用いると、不当表示となるおそれがある。
+triggers:
+- 参考価格として高い値段を併記して安く見せる
+- 自社ブランド商品に希望小売価格を付けて安さを示す
+- メーカーが希望小売価格を決めていない商品に参考価格を付ける
+provisions:
+- law_id: 337AC0000000134
+  path: art5/para1/item2
+  role: primary
+sources:
+- kind: guideline
+  title: 不当な価格表示についての景品表示法上の考え方
+  url: https://www.caa.go.jp/policies/policy/representation/fair_labeling/guideline/pdf/100121premiums_35.pdf
+  page: 10
+  section: 第4の3
+parent: keihyo-price

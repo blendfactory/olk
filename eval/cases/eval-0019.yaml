@@ -22,10 +22,15 @@ expected:
       level: must
       # 処分書の記載は「特定商取引法第7条第1項第5号の規定に基づく施行規則第18条第6号ロ」。
   issues:
-    - 契約書面の記載事項の不足
-    - 撤回できる契約について撤回できないと告げる行為
-    - 撤回後の返金の一部拒否
-    - 支払いのための意に反する連れ出し
+    - tokusho-door-documents
+    - tokusho-door-misrepresentation
+    - tokusho-door-refund
+    - tokusho-door-prohibited-acts
+  # issues_text:
+  #   - 契約書面の記載事項の不足
+  #   - 撤回できる契約について撤回できないと告げる行為
+  #   - 撤回後の返金の一部拒否
+  #   - 支払いのための意に反する連れ出し
 source:
   kind: case
   url: https://www.caa.go.jp/notice/entry/047504/

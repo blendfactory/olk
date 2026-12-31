@@ -10,8 +10,11 @@ expected:
       path: art5/para1/item2
       level: must
   issues:
-    - 販売実績のない比較対照価格の表示
-    - 期限を示したキャンペーン価格の継続
+    - keihyo-price-double
+    - keihyo-price-limited-period
+  # issues_text:
+  #   - 販売実績のない比較対照価格の表示
+  #   - 期限を示したキャンペーン価格の継続
 source:
   kind: case
   url: https://www.caa.go.jp/notice/entry/033742/

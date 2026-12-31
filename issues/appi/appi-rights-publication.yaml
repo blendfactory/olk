@@ -1,0 +1,28 @@
+id: appi-rights-publication
+title: 保有個人データに関する事項の公表等
+summary: 保有個人データについて、事業者名、利用目的、開示等の請求手続などを本人の知り得る状態に置く。外国で保存する場合はその外国名等も含む。
+triggers:
+- プライバシーポリシーに問い合わせ先や請求の方法を載せる
+- データが保存されている国を本人が知れるようにする
+- 本人から使い道を聞かれたら答える
+provisions:
+- law_id: 415AC0000000057
+  path: art32/para1
+  role: primary
+- law_id: 415AC0000000057
+  path: art32/para1/item4
+  role: related
+- law_id: 415AC0000000057
+  path: art32/para2
+  role: related
+sources:
+- kind: guideline
+  title: 個人情報の保護に関する法律についてのガイドライン（通則編）
+  url: https://www.ppc.go.jp/files/pdf/260614_guidelines01.pdf
+  page: 121
+- kind: qa
+  title: 「個人情報の保護に関する法律についてのガイドライン」に関するQ&A
+  url: https://www.ppc.go.jp/files/pdf/261030_appi_qa.pdf
+  page: 96
+  section: Q12-3
+parent: appi-rights

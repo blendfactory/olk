@@ -1,0 +1,28 @@
+id: keihyo-stealth-affiliate
+title: アフィリエイト広告
+summary: アフィリエイターに委託して表示させる場合は事業者の表示となり、事業者の表示であることが記載されていなければ明瞭とはいえない。
+triggers:
+- 成果報酬型の紹介サイトに商品を載せてもらう
+- 紹介記事に広告であることを書いてもらう
+- 比較サイトに商品を掲載する
+provisions:
+- law_id: 337AC0000000134
+  path: art5/para1/item3
+  role: primary
+sources:
+- kind: guideline
+  title: 「一般消費者が事業者の表示であることを判別することが困難である表示」の運用基準
+  url: https://www.caa.go.jp/policies/policy/representation/fair_labeling/guideline/assets/representation_cms216_230328_03.pdf
+  page: 3
+  section: 第2の1⑵
+- kind: guideline
+  title: 「一般消費者が事業者の表示であることを判別することが困難である表示」の運用基準
+  url: https://www.caa.go.jp/policies/policy/representation/fair_labeling/guideline/assets/representation_cms216_230328_03.pdf
+  page: 8
+  section: 第3の1⑴イ
+- kind: guideline
+  title: インターネット消費者取引に係る広告表示に関する景品表示法上の問題点及び留意事項
+  url: https://www.caa.go.jp/policies/policy/representation/fair_labeling/guideline/assets/representation_cms216_220629_07.pdf
+  page: 8
+  section: 4 アフィリエイト
+parent: keihyo-stealth

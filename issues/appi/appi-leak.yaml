@@ -1,0 +1,12 @@
+id: appi-leak
+title: 漏えい等への対応
+summary: 個人データの漏えい等が生じたときの報告・通知に関する論点。
+triggers:
+- 情報漏えいが起きたときの対応手順を決める
+- 不正アクセスを検知する
+provisions: []
+sources:
+- kind: guideline
+  title: 個人情報の保護に関する法律についてのガイドライン（通則編）
+  url: https://www.ppc.go.jp/files/pdf/260614_guidelines01.pdf
+  page: 56

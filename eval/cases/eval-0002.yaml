@@ -10,8 +10,10 @@ expected:
       path: art5/para1/item1
       level: must
   issues:
-    - No.1表示の根拠となる調査の客観性
-    - 調査結果の引用方法
+    - keihyo-quality-no1
+  # issues_text:
+  #   - No.1表示の根拠となる調査の客観性
+  #   - 調査結果の引用方法
 source:
   kind: case
   url: https://www.caa.go.jp/notice/entry/036514/

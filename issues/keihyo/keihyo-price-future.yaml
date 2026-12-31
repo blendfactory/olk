@@ -1,0 +1,22 @@
+id: keihyo-price-future
+title: 将来の販売価格を比較対照価格とする表示
+summary: 将来の販売価格を比較対照価格にする場合、その価格で販売する確実な予定がなければ、不当表示となるおそれがある。
+triggers:
+- 「〇月〇日以降は〇〇円になります」と表示する
+- 発売記念価格として、あとで上がる予定の値段と比べる
+- 期間が終わったら元の値段に戻すと示す
+provisions:
+- law_id: 337AC0000000134
+  path: art5/para1/item2
+  role: primary
+sources:
+- kind: guideline
+  title: 将来の販売価格を比較対照価格とする二重価格表示に対する執行方針
+  url: https://www.caa.go.jp/policies/policy/representation/fair_labeling/guideline/assets/representation_cms216_201225_01.pdf
+  page: 2
+  section: 第2
+- kind: guideline
+  title: 不当な価格表示についての景品表示法上の考え方
+  url: https://www.caa.go.jp/policies/policy/representation/fair_labeling/guideline/pdf/100121premiums_35.pdf
+  page: 8
+parent: keihyo-price

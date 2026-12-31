@@ -1,0 +1,18 @@
+id: tokusho-multilevel-nuisance
+title: 契約しない意思を示した相手への迷惑な勧誘
+summary: 連鎖販売契約を結ばない意思を示している相手に、迷惑を覚えさせるような仕方で勧誘してはならない。
+triggers:
+- 断っているのに長時間説明を続ける
+- 何度も連絡して勧誘する
+- 帰りたいと言っている相手を引き留める
+provisions:
+- law_id: 351AC0000000057
+  path: art38/para1/item3
+  role: primary
+sources:
+- kind: guideline
+  title: 特定商取引に関する法律等の施行について（通達）
+  url: https://www.caa.go.jp/policies/policy/consumer_transaction/specified_commercial_transactions/assets/consumer_transaction_cms101_2401119_01.pdf
+  page: 74
+  section: 第38条関係
+parent: tokusho-multilevel

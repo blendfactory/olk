@@ -1,0 +1,18 @@
+id: tokusho-mail-email-ads
+title: 承諾のない電子メール広告
+summary: あらかじめ承諾を得ていない相手に、通信販売の電子メール広告を送ってはならない。
+triggers:
+- 会員登録した人に広告メールを送る
+- メール配信の同意を取るチェック欄を置く
+- 配信停止の方法をメールに書く
+provisions:
+- law_id: 351AC0000000057
+  path: art12_3/para1
+  role: primary
+sources:
+- kind: guideline
+  title: 特定商取引に関する法律等の施行について（通達）
+  url: https://www.caa.go.jp/policies/policy/consumer_transaction/specified_commercial_transactions/assets/consumer_transaction_cms101_2401119_01.pdf
+  page: 33
+  section: 第12条の3関係
+parent: tokusho-mail-order

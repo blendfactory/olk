@@ -1,0 +1,27 @@
+id: keihyo-quality-no1
+title: No.1表示・高評価表示
+summary: No.1表示や高評価の割合の表示は、比較対象・調査対象者・調査方法が適切で、表示内容と調査結果が対応していなければ、不当表示となるおそれがある。
+triggers:
+- アンケートで1位になったとうたう
+- アンケートで1位だったことを宣伝に使う
+- 「〇%が高評価」と表示する
+- 調査会社に頼んでランキングを作る
+provisions:
+- law_id: 337AC0000000134
+  path: art5/para1/item1
+  role: primary
+- law_id: 337AC0000000134
+  path: art7/para2
+  role: related
+sources:
+- kind: guideline
+  title: No.1表示に関する実態調査報告書
+  url: https://www.caa.go.jp/policies/policy/representation/fair_labeling/survey/assets/representation_cms216_240926_02.pdf
+  page: 17
+  section: 第3
+- kind: guideline
+  title: No.1表示に関する実態調査報告書
+  url: https://www.caa.go.jp/policies/policy/representation/fair_labeling/survey/assets/representation_cms216_240926_02.pdf
+  page: 22
+  section: 第4
+parent: keihyo-quality

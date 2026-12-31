@@ -14,8 +14,11 @@ expected:
       path: art13_2/para1
       level: must
   issues:
-    - 最終確認画面における定期購入条件の表示方法
-    - 解約できる場合に解約できないと伝える対応
+    - tokusho-mail-final-misleading
+    - tokusho-mail-cancellation-misrepresentation
+  # issues_text:
+  #   - 最終確認画面における定期購入条件の表示方法
+  #   - 解約できる場合に解約できないと伝える対応
 source:
   kind: case
   url: https://www.caa.go.jp/notice/entry/033813/

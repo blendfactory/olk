@@ -1,0 +1,17 @@
+id: appi-leak-notice
+title: 本人への通知
+summary: 報告対象となる漏えい等が生じたときは、原則として本人にその旨を通知する。
+triggers:
+- 漏えいしたことを対象の会員に知らせる
+- 本人に連絡できないときの代わりの方法を決める
+- 漏えいのお知らせに載せる内容を決める
+provisions:
+- law_id: 415AC0000000057
+  path: art26/para2
+  role: primary
+sources:
+- kind: guideline
+  title: 個人情報の保護に関する法律についてのガイドライン（通則編）
+  url: https://www.ppc.go.jp/files/pdf/260614_guidelines01.pdf
+  page: 68
+parent: appi-leak

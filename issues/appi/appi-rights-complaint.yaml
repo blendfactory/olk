@@ -1,0 +1,17 @@
+id: appi-rights-complaint
+title: 苦情の処理
+summary: 個人情報の取扱いに関する苦情を適切かつ迅速に処理するよう努め、そのための体制整備に努める。
+triggers:
+- 個人情報についての苦情を受け付ける窓口を作る
+- 苦情への対応手順を決める
+- 個人情報の扱いに不満があるという連絡を受ける
+provisions:
+- law_id: 415AC0000000057
+  path: art40/para1
+  role: primary
+sources:
+- kind: guideline
+  title: 個人情報の保護に関する法律についてのガイドライン（通則編）
+  url: https://www.ppc.go.jp/files/pdf/260614_guidelines01.pdf
+  page: 148
+parent: appi-rights

@@ -1,0 +1,12 @@
+id: appi-acquisition
+title: 個人情報の取得
+summary: 個人情報を集めるときの方法と、集めるときに本人へ使い道を知らせることに関する論点。
+triggers:
+- 会員登録や問い合わせで情報を受け取る
+- 入力フォームを作る
+provisions: []
+sources:
+- kind: guideline
+  title: 個人情報の保護に関する法律についてのガイドライン（通則編）
+  url: https://www.ppc.go.jp/files/pdf/260614_guidelines01.pdf
+  page: 41

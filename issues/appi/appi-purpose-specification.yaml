@@ -1,0 +1,23 @@
+id: appi-purpose-specification
+title: 利用目的の特定
+summary: 利用目的は、本人が何に使われるか予測できる程度に具体的に定める必要がある。
+triggers:
+- プライバシーポリシーの使い道が「サービス向上のため」だけになっている
+- 行動履歴を分析しておすすめを出す機能を追加する
+- 集めた情報を広告配信にも使う予定がある
+- 社内で情報を使う部署や機能が増える
+provisions:
+- law_id: 415AC0000000057
+  path: art17/para1
+  role: primary
+sources:
+- kind: guideline
+  title: 個人情報の保護に関する法律についてのガイドライン（通則編）
+  url: https://www.ppc.go.jp/files/pdf/260614_guidelines01.pdf
+  page: 32
+- kind: qa
+  title: 「個人情報の保護に関する法律についてのガイドライン」に関するQ&A
+  url: https://www.ppc.go.jp/files/pdf/261030_appi_qa.pdf
+  page: 19
+  section: Q2-1
+parent: appi-purpose

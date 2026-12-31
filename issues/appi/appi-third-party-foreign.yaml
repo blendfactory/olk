@@ -1,0 +1,38 @@
+id: appi-third-party-foreign
+title: 外国にある第三者への提供
+summary: 外国にある第三者に個人データを提供するときは、原則として外国への提供を認める旨の本人の同意を得て、その際に必要な情報を提供する。
+triggers:
+- 海外の提携先に会員データを渡す
+- 海外にある関連会社の担当者が保守のためにデータに触れる
+- 海外のサーバーにデータを保存する
+- 海外への提供について同意を取るときに相手国の制度を説明する
+provisions:
+- law_id: 415AC0000000057
+  path: art28/para1
+  role: primary
+- law_id: 415AC0000000057
+  path: art28/para2
+  role: related
+- law_id: 415AC0000000057
+  path: art28/para3
+  role: related
+- law_id: 415AC0000000057
+  path: art32/para1/item4
+  role: related
+sources:
+- kind: guideline
+  title: 個人情報の保護に関する法律についてのガイドライン（外国にある第三者への提供編）
+  url: https://www.ppc.go.jp/files/pdf/251212_guidelines02.pdf
+  page: 2
+  section: 2 総論
+- kind: guideline
+  title: 個人情報の保護に関する法律についてのガイドライン（外国にある第三者への提供編）
+  url: https://www.ppc.go.jp/files/pdf/251212_guidelines02.pdf
+  page: 39
+  section: 5 同意取得時の情報提供
+- kind: qa
+  title: 「個人情報の保護に関する法律についてのガイドライン」に関するQ&A
+  url: https://www.ppc.go.jp/files/pdf/261030_appi_qa.pdf
+  page: 96
+  section: Q12-3
+parent: appi-third-party

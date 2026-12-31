@@ -1,0 +1,22 @@
+id: appi-acquisition-sensitive
+title: 要配慮個人情報の取得
+summary: 病歴など要配慮個人情報は、原則としてあらかじめ本人の同意を得なければ取得できない。
+triggers:
+- 健康状態や病歴を入力する項目を設ける
+- 信条や犯罪歴に関わる情報を集める
+- 本人が自由記入欄に書いた健康情報が届く
+provisions:
+- law_id: 415AC0000000057
+  path: art20/para2
+  role: primary
+sources:
+- kind: guideline
+  title: 個人情報の保護に関する法律についてのガイドライン（通則編）
+  url: https://www.ppc.go.jp/files/pdf/260614_guidelines01.pdf
+  page: 42
+- kind: qa
+  title: 「個人情報の保護に関する法律についてのガイドライン」に関するQ&A
+  url: https://www.ppc.go.jp/files/pdf/261030_appi_qa.pdf
+  page: 29
+  section: Q4-8
+parent: appi-acquisition

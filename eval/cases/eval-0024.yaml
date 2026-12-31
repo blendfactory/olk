@@ -17,9 +17,13 @@ expected:
       path: art32/para1/item4
       level: should
   issues:
-    - 外国に置いたサーバーでデータを扱う場合の安全管理措置
-    - クラウド事業者が保存データを取り扱うかどうかによる外国にある第三者への提供の該当性
-    - サーバー所在国と講じた措置の本人への周知
+    - appi-management-security
+    - appi-management-cloud
+    - appi-rights-publication
+  # issues_text:
+  #   - 外国に置いたサーバーでデータを扱う場合の安全管理措置
+  #   - クラウド事業者が保存データを取り扱うかどうかによる外国にある第三者への提供の該当性
+  #   - サーバー所在国と講じた措置の本人への周知
 source:
   kind: manual
   url: https://www.ppc.go.jp/personalinfo/faq/APPI_QA/

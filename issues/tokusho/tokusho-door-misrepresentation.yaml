@@ -1,0 +1,21 @@
+id: tokusho-door-misrepresentation
+title: 訪問販売における不実告知等
+summary: 訪問販売の勧誘等で、商品の内容、価格、撤回・解除に関する事項などについて事実と違うことを告げてはならない。
+triggers:
+- やめられる契約なのに「やめられない」と伝える
+- 実際と違う性能や必要性を説明する
+- 契約をやめると損をすると事実と違う説明をする
+provisions:
+- law_id: 351AC0000000057
+  path: art6/para1
+  role: primary
+- law_id: 351AC0000000057
+  path: art6/para1/item5
+  role: related
+sources:
+- kind: guideline
+  title: 特定商取引に関する法律等の施行について（通達）
+  url: https://www.caa.go.jp/policies/policy/consumer_transaction/specified_commercial_transactions/assets/consumer_transaction_cms101_2401119_01.pdf
+  page: 11
+  section: 第6条関係
+parent: tokusho-door-to-door

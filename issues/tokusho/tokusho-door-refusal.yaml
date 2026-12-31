@@ -1,0 +1,25 @@
+id: tokusho-door-refusal
+title: 契約しない意思を示した相手への勧誘の禁止
+summary: 訪問販売で契約しない意思を示した相手に、その契約の勧誘をしてはならない。勧誘を受ける意思の確認にも努める。
+triggers:
+- 「いりません」と言われた後も説明を続ける
+- 断られた相手に日を改めて訪問する
+- 訪問前に話を聞く意思があるか確かめる
+provisions:
+- law_id: 351AC0000000057
+  path: art3_2/para2
+  role: primary
+- law_id: 351AC0000000057
+  path: art3_2/para1
+  role: related
+sources:
+- kind: guideline
+  title: 特定商取引に関する法律等の施行について（通達）
+  url: https://www.caa.go.jp/policies/policy/consumer_transaction/specified_commercial_transactions/assets/consumer_transaction_cms101_2401119_01.pdf
+  page: 9
+  section: 第3条の2関係
+- kind: guideline
+  title: 再勧誘禁止規定に関する指針（通達 別添3）
+  url: https://www.caa.go.jp/policies/policy/consumer_transaction/specified_commercial_transactions/assets/consumer_transaction_cms101_230421_3.pdf
+  page: 2
+parent: tokusho-door-to-door

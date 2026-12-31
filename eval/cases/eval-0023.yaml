@@ -14,8 +14,10 @@ expected:
       path: art31/para3
       level: should
   issues:
-    - Cookie IDと閲覧履歴を受け取る事業者が会員情報と結び付けて使う場合の取扱い
-    - 送信する情報の受け渡しに関する確認と記録
+    - appi-related-info-provision
+  # issues_text:
+  #   - Cookie IDと閲覧履歴を受け取る事業者が会員情報と結び付けて使う場合の取扱い
+  #   - 送信する情報の受け渡しに関する確認と記録
 source:
   kind: manual
   url: https://www.ppc.go.jp/personalinfo/legal/guidelines_tsusoku/

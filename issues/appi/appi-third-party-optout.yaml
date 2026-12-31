@@ -1,0 +1,23 @@
+id: appi-third-party-optout
+title: オプトアウトによる第三者提供
+summary: 必要な事項を本人に通知・公表し委員会に届け出れば、本人の求めで停止することを条件に同意なく第三者提供できるが、要配慮個人情報等は対象外。
+triggers:
+- 本人が止めない限り提携先にデータを渡す仕組みにする
+- データ提供を止める申出の窓口を用意する
+- 提供するデータの項目をサイトで知らせる
+provisions:
+- law_id: 415AC0000000057
+  path: art27/para2
+  role: primary
+- law_id: 415AC0000000057
+  path: art27/para3
+  role: related
+- law_id: 415AC0000000057
+  path: art27/para4
+  role: related
+sources:
+- kind: guideline
+  title: 個人情報の保護に関する法律についてのガイドライン（通則編）
+  url: https://www.ppc.go.jp/files/pdf/260614_guidelines01.pdf
+  page: 74
+parent: appi-third-party

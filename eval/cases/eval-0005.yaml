@@ -14,8 +14,11 @@ expected:
       path: art5/para1/item2
       level: must
   issues:
-    - 「なんでも買い取る」という表示と実際の買取可否の相違
-    - 期間限定の買取価格アップ表示と実際の運用の相違
+    - keihyo-quality-content
+    - keihyo-price-limited-period
+  # issues_text:
+  #   - 「なんでも買い取る」という表示と実際の買取可否の相違
+  #   - 期間限定の買取価格アップ表示と実際の運用の相違
 source:
   kind: case
   url: https://www.caa.go.jp/notice/entry/048138/

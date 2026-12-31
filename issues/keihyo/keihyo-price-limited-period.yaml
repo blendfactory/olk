@@ -1,0 +1,21 @@
+id: keihyo-price-limited-period
+title: 期間限定の価格・特典の表示
+summary: 期間を限った値下げや特典を表示しながら、期間後も同じ条件で続けるなど、表示と実際の運用が異なる場合は不当表示となるおそれがある。
+triggers:
+- 「今月末まで〇円アップ」と期限を付けて宣伝する
+- 期限を過ぎても同じ割引や上乗せを続ける
+- 期間限定のセールを繰り返し延長する
+provisions:
+- law_id: 337AC0000000134
+  path: art5/para1/item2
+  role: primary
+sources:
+- kind: guideline
+  title: 不当な価格表示についての景品表示法上の考え方
+  url: https://www.caa.go.jp/policies/policy/representation/fair_labeling/guideline/pdf/100121premiums_35.pdf
+  page: 10
+- kind: guideline
+  title: 消費者向け電子商取引における表示についての景品表示法上の問題点と留意事項
+  url: https://www.caa.go.jp/policies/policy/representation/fair_labeling/guideline/pdf/100121premiums_38.pdf
+  page: 9
+parent: keihyo-price

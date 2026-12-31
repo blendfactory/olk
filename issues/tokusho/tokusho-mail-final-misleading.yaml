@@ -1,0 +1,23 @@
+id: tokusho-mail-final-misleading
+title: 最終確認画面等における誤認させる表示
+summary: 最終確認画面等で、申込みになることが分かりにくい表示や、表示事項について人を誤認させる表示をしてはならない。
+triggers:
+- 確定ボタンの文言が申込みだと分かりにくい
+- 初回の安い値段だけを目立たせて総額を分かりにくくする
+- 定期購入の条件を確認画面の目立たない場所に書く
+provisions:
+- law_id: 351AC0000000057
+  path: art12_6/para2
+  role: primary
+sources:
+- kind: guideline
+  title: 通信販売の申込み段階における表示についてのガイドライン（通達 別添9）
+  url: https://www.caa.go.jp/policies/policy/consumer_transaction/specified_commercial_transactions/assets/consumer_transaction_cms101_2401119_03.pdf
+  page: 8
+  section: '3'
+- kind: guideline
+  title: 特定商取引に関する法律等の施行について（通達）
+  url: https://www.caa.go.jp/policies/policy/consumer_transaction/specified_commercial_transactions/assets/consumer_transaction_cms101_2401119_01.pdf
+  page: 40
+  section: 第12条の6関係
+parent: tokusho-mail-order

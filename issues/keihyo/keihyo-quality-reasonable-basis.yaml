@@ -1,0 +1,22 @@
+id: keihyo-quality-reasonable-basis
+title: 効果・性能表示の合理的な根拠
+summary: 効果や性能をうたう表示について、裏付けとなる合理的な根拠を示す資料がない場合、その表示は不当表示とみなされる。
+triggers:
+- 「〇日で効果が出る」と宣伝する
+- 健康や美容の効果をうたう商品を売る
+- 体験談や実験結果を根拠に効果を示す
+- 根拠となる資料を用意しているか確認する
+provisions:
+- law_id: 337AC0000000134
+  path: art5/para1/item1
+  role: primary
+- law_id: 337AC0000000134
+  path: art7/para2
+  role: related
+sources:
+- kind: guideline
+  title: 不当景品類及び不当表示防止法第7条第2項の運用指針―不実証広告規制に関する指針―
+  url: https://www.caa.go.jp/policies/policy/representation/fair_labeling/guideline/pdf/100121premiums_34.pdf
+  page: 4
+  section: 第3
+parent: keihyo-quality

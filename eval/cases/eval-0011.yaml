@@ -11,7 +11,9 @@ expected:
       level: must
       # 根拠は一般消費者が事業者の表示であることを判別することが困難である表示（令和5年内閣府告示第19号、いわゆるステマ告示）。e-Gov法令APIに告示が見当たらないため法律本体を記載。
   issues:
-    - 報酬を払って依頼した第三者のSNS投稿における広告であることの明示
+    - keihyo-stealth-requested-post
+  # issues_text:
+  #   - 報酬を払って依頼した第三者のSNS投稿における広告であることの明示
 source:
   kind: case
   url: https://www.caa.go.jp/notice/entry/047140/

@@ -1,0 +1,22 @@
+id: keihyo-price-discount-rate
+title: 割引率・割引額の表示
+summary: 割引率や割引額の表示は、算出の基礎となる価格が実際と異なる場合など、不当表示となるおそれがある。
+triggers:
+- 「〇%OFF」と割引率を大きく表示する
+- 「最大〇%OFF」とまとめて表示する
+- クーポンの割引額を表示する
+provisions:
+- law_id: 337AC0000000134
+  path: art5/para1/item2
+  role: primary
+sources:
+- kind: guideline
+  title: 不当な価格表示についての景品表示法上の考え方
+  url: https://www.caa.go.jp/policies/policy/representation/fair_labeling/guideline/pdf/100121premiums_35.pdf
+  page: 15
+  section: 第5
+- kind: guideline
+  title: インターネット消費者取引に係る広告表示に関する景品表示法上の問題点及び留意事項
+  url: https://www.caa.go.jp/policies/policy/representation/fair_labeling/guideline/assets/representation_cms216_220629_07.pdf
+  page: 7
+parent: keihyo-price

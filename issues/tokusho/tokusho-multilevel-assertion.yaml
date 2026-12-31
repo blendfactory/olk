@@ -1,0 +1,18 @@
+id: tokusho-multilevel-assertion
+title: 利益が確実であるとの断定的判断の提供
+summary: 連鎖販売取引で、利益が確実に得られると誤解させるような断定的な説明をして勧誘してはならない。
+triggers:
+- 「必ず稼げる」と説明する
+- 収入の見込みを確実なものとして示す
+- 成功例だけを示して誰でも儲かると言う
+provisions:
+- law_id: 351AC0000000057
+  path: art38/para1/item2
+  role: primary
+sources:
+- kind: guideline
+  title: 特定商取引に関する法律等の施行について（通達）
+  url: https://www.caa.go.jp/policies/policy/consumer_transaction/specified_commercial_transactions/assets/consumer_transaction_cms101_2401119_01.pdf
+  page: 74
+  section: 第38条関係
+parent: tokusho-multilevel

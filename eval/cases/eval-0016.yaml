@@ -15,8 +15,11 @@ expected:
       path: art12_6/para1
       level: must
   issues:
-    - 自社で設定したメーカー希望小売価格を比較対照価格とする表示
-    - 最終確認画面における定期購入条件の表示漏れ
+    - keihyo-price-msrp
+    - tokusho-mail-final-confirmation
+  # issues_text:
+  #   - 自社で設定したメーカー希望小売価格を比較対照価格とする表示
+  #   - 最終確認画面における定期購入条件の表示漏れ
 source:
   kind: case
   url: https://www.caa.go.jp/notice/entry/037529/

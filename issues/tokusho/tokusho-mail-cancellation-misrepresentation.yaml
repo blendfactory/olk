@@ -1,0 +1,18 @@
+id: tokusho-mail-cancellation-misrepresentation
+title: 解除等を妨げる不実の告知
+summary: 通信販売で、申込みの撤回や解除を妨げるために、解除に関する事項などについて事実と違うことを告げてはならない。
+triggers:
+- 解約できる場合に「解約できない」と問い合わせに答える
+- 返品できる条件なのに返品不可と伝える
+- 解約に高額な費用がかかると事実と違う説明をする
+provisions:
+- law_id: 351AC0000000057
+  path: art13_2/para1
+  role: primary
+sources:
+- kind: guideline
+  title: 特定商取引に関する法律等の施行について（通達）
+  url: https://www.caa.go.jp/policies/policy/consumer_transaction/specified_commercial_transactions/assets/consumer_transaction_cms101_2401119_01.pdf
+  page: 41
+  section: 第13条の2関係
+parent: tokusho-mail-order

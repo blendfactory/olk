@@ -1,0 +1,12 @@
+id: tokusho-multilevel
+title: 連鎖販売取引
+summary: 会員を勧誘して販売組織を広げる取引における明示・禁止行為に関する論点。
+triggers:
+- 紹介した人に報酬を払う会員制度を運営する
+- 会員に商品を売って組織を広げる
+provisions: []
+sources:
+- kind: guideline
+  title: 特定商取引に関する法律等の施行について（通達）
+  url: https://www.caa.go.jp/policies/policy/consumer_transaction/specified_commercial_transactions/assets/consumer_transaction_cms101_2401119_01.pdf
+  page: 62

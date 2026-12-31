@@ -1,0 +1,12 @@
+id: tokusho-mail-order
+title: 通信販売
+summary: インターネット等の通信販売における広告と申込み段階の表示に関する論点。
+triggers:
+- ネットショップで商品を売る
+- 通販サイトの注文画面を作る
+provisions: []
+sources:
+- kind: guideline
+  title: 特定商取引に関する法律等の施行について（通達）
+  url: https://www.caa.go.jp/policies/policy/consumer_transaction/specified_commercial_transactions/assets/consumer_transaction_cms101_2401119_01.pdf
+  page: 22

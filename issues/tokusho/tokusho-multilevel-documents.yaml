@@ -1,0 +1,18 @@
+id: tokusho-multilevel-documents
+title: 連鎖販売取引における書面の交付
+summary: 連鎖販売取引で契約を締結したとき等は、法定の事項を記載した書面を交付しなければならない。
+triggers:
+- 会員契約の書面を渡す
+- 契約書面にクーリング・オフのことを書く
+- 契約した会員に書面を渡す
+provisions:
+- law_id: 351AC0000000057
+  path: art37/para2
+  role: primary
+sources:
+- kind: guideline
+  title: 特定商取引に関する法律等の施行について（通達）
+  url: https://www.caa.go.jp/policies/policy/consumer_transaction/specified_commercial_transactions/assets/consumer_transaction_cms101_2401119_01.pdf
+  page: 71
+  section: 第37条関係
+parent: tokusho-multilevel

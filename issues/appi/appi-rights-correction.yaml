@@ -1,0 +1,17 @@
+id: appi-rights-correction
+title: 保有個人データの訂正等
+summary: 本人は、保有個人データの内容が事実でないときは訂正、追加又は削除を請求できる。
+triggers:
+- 会員が登録内容の間違いを直してほしいと求める
+- 古い情報が残っているので消してほしいと言われる
+- 登録した住所や名前が誤っていると指摘される
+provisions:
+- law_id: 415AC0000000057
+  path: art34/para1
+  role: primary
+sources:
+- kind: guideline
+  title: 個人情報の保護に関する法律についてのガイドライン（通則編）
+  url: https://www.ppc.go.jp/files/pdf/260614_guidelines01.pdf
+  page: 136
+parent: appi-rights

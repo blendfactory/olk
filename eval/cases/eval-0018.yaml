@@ -24,11 +24,17 @@ expected:
       level: must
       # 処分書の記載は「特定商取引法第7条第1項第5号の規定に基づく施行規則第18条第1号」。
   issues:
-    - 訪問時の事業者名の明示
-    - 契約しない意思を示した相手への勧誘継続
-    - 撤回できる契約について撤回できないと告げる行為
-    - 撤回を妨げる威迫
-    - 無断で敷地に立ち入っての勧誘
+    - tokusho-door-identity
+    - tokusho-door-refusal
+    - tokusho-door-misrepresentation
+    - tokusho-door-intimidation
+    - tokusho-door-prohibited-acts
+  # issues_text:
+  #   - 訪問時の事業者名の明示
+  #   - 契約しない意思を示した相手への勧誘継続
+  #   - 撤回できる契約について撤回できないと告げる行為
+  #   - 撤回を妨げる威迫
+  #   - 無断で敷地に立ち入っての勧誘
 source:
   kind: case
   url: https://www.caa.go.jp/notice/entry/048481/

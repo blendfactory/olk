@@ -11,8 +11,10 @@ expected:
       level: must
       # 根拠は一般消費者が事業者の表示であることを判別することが困難である表示（令和5年内閣府告示第19号、いわゆるステマ告示）。e-Gov法令APIに告示が見当たらないため法律本体を記載。
   issues:
-    - 割引を条件に投稿させた口コミの位置づけ
-    - 口コミが事業者側の表示だと分からない状態
+    - keihyo-stealth-incentive-review
+  # issues_text:
+  #   - 割引を条件に投稿させた口コミの位置づけ
+  #   - 口コミが事業者側の表示だと分からない状態
 source:
   kind: case
   url: https://www.caa.go.jp/notice/entry/038178/

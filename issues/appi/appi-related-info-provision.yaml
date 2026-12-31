@@ -1,0 +1,31 @@
+id: appi-related-info-provision
+title: 個人関連情報の第三者提供
+summary: Cookie IDなど個人関連情報を、提供先で個人データとして取得することが想定される第三者に提供するときは、本人の同意が得られていること等を確認する。
+triggers:
+- ブラウザに保存された識別用のIDを広告会社へ渡す
+- 閲覧した記録を外部の会社に渡し、向こうの会員データと突き合わせる
+- サイトに他社の広告タグを設置する
+- 受け渡しの前に本人の同意を確かめる
+provisions:
+- law_id: 415AC0000000057
+  path: art31/para1
+  role: primary
+- law_id: 415AC0000000057
+  path: art31/para3
+  role: related
+sources:
+- kind: guideline
+  title: 個人情報の保護に関する法律についてのガイドライン（通則編）
+  url: https://www.ppc.go.jp/files/pdf/260614_guidelines01.pdf
+  page: 94
+- kind: qa
+  title: 「個人情報の保護に関する法律についてのガイドライン」に関するQ&A
+  url: https://www.ppc.go.jp/files/pdf/261030_appi_qa.pdf
+  page: 67
+  section: Q8-1
+- kind: qa
+  title: 「個人情報の保護に関する法律についてのガイドライン」に関するQ&A
+  url: https://www.ppc.go.jp/files/pdf/261030_appi_qa.pdf
+  page: 69
+  section: Q8-10
+parent: appi-third-party

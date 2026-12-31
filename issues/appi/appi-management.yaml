@@ -1,0 +1,12 @@
+id: appi-management
+title: 個人データの管理
+summary: 保有する個人データの正確性、安全管理、従業者・委託先の監督に関する論点。
+triggers:
+- 顧客データを保管・運用する
+- 外部のサービスにデータの処理を任せる
+provisions: []
+sources:
+- kind: guideline
+  title: 個人情報の保護に関する法律についてのガイドライン（通則編）
+  url: https://www.ppc.go.jp/files/pdf/260614_guidelines01.pdf
+  page: 52

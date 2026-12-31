@@ -1,0 +1,17 @@
+id: appi-acquisition-proper
+title: 適正な取得
+summary: 偽りその他不正の手段で個人情報を取得してはならない。
+triggers:
+- 別の目的を装って情報を入力させる
+- 本人が気づかないうちに端末から情報を集める
+- 他社のサイトから情報を抜き出して名簿を作る
+provisions:
+- law_id: 415AC0000000057
+  path: art20/para1
+  role: primary
+sources:
+- kind: guideline
+  title: 個人情報の保護に関する法律についてのガイドライン（通則編）
+  url: https://www.ppc.go.jp/files/pdf/260614_guidelines01.pdf
+  page: 41
+parent: appi-acquisition

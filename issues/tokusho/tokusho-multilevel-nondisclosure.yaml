@@ -1,0 +1,18 @@
+id: tokusho-multilevel-nondisclosure
+title: 連鎖販売取引における重要事項の不告知
+summary: 連鎖販売取引の勧誘で、相手の判断に影響する重要な事実を故意に告げないことは禁止される。
+triggers:
+- 初期費用や必要な購入額を説明しない
+- 実際の収入の状況を伝えずに勧誘する
+- 契約をやめられることを説明しない
+provisions:
+- law_id: 351AC0000000057
+  path: art34/para1
+  role: primary
+sources:
+- kind: guideline
+  title: 特定商取引に関する法律等の施行について（通達）
+  url: https://www.caa.go.jp/policies/policy/consumer_transaction/specified_commercial_transactions/assets/consumer_transaction_cms101_2401119_01.pdf
+  page: 68
+  section: 第34条関係
+parent: tokusho-multilevel

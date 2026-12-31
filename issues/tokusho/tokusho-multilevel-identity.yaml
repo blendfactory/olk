@@ -1,0 +1,18 @@
+id: tokusho-multilevel-identity
+title: 連鎖販売取引における氏名等の明示
+summary: 連鎖販売取引をしようとするときは、勧誘に先立って事業者名、勧誘目的であること、商品等の種類を明らかにしなければならない。
+triggers:
+- 勧誘の前に会社名と目的を伝える
+- 友達を誘って喫茶店でビジネスの話をする
+- 何の商品やサービスを扱う話かを最初に告げる
+provisions:
+- law_id: 351AC0000000057
+  path: art33_2/para1
+  role: primary
+sources:
+- kind: guideline
+  title: 特定商取引に関する法律等の施行について（通達）
+  url: https://www.caa.go.jp/policies/policy/consumer_transaction/specified_commercial_transactions/assets/consumer_transaction_cms101_2401119_01.pdf
+  page: 66
+  section: 第33条の2関係
+parent: tokusho-multilevel

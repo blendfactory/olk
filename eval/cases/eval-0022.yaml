@@ -14,8 +14,11 @@ expected:
       path: art17/para1
       level: should
   issues:
-    - 登録時に示した使い道と、行動ログの分析・広告メールへの利用との関係
-    - 行動・関心の分析を行う場合の使い道の具体的な特定
+    - appi-purpose-out-of-scope
+    - appi-purpose-specification
+  # issues_text:
+  #   - 登録時に示した使い道と、行動ログの分析・広告メールへの利用との関係
+  #   - 行動・関心の分析を行う場合の使い道の具体的な特定
 source:
   kind: manual
   url: https://www.ppc.go.jp/personalinfo/legal/guidelines_tsusoku/

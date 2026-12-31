@@ -1,0 +1,21 @@
+id: appi-acquisition-direct
+title: 本人から直接書面等で取得する場合の明示
+summary: 本人が入力するフォームなど、本人から直接書面（電磁的記録を含む）で個人情報を取得するときは、あらかじめ利用目的を明示する。
+triggers:
+- 会員登録フォームの近くに使い道を書く
+- 申込書やアンケート用紙で情報を受け取る
+- アプリの入力画面で情報を受け取る
+- 入力欄の下にプライバシーポリシーへのリンクを置く
+provisions:
+- law_id: 415AC0000000057
+  path: art21/para2
+  role: primary
+- law_id: 415AC0000000057
+  path: art17/para1
+  role: related
+sources:
+- kind: guideline
+  title: 個人情報の保護に関する法律についてのガイドライン（通則編）
+  url: https://www.ppc.go.jp/files/pdf/260614_guidelines01.pdf
+  page: 48
+parent: appi-acquisition

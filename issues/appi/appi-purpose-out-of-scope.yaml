@@ -1,0 +1,29 @@
+id: appi-purpose-out-of-scope
+title: 利用目的の範囲外での利用
+summary: あらかじめ本人の同意を得ずに、特定した利用目的の範囲を超えて個人情報を使ってはならない。
+triggers:
+- 問い合わせ対応のために受け取った連絡先に宣伝メールを送る
+- 配送のために預かった住所を別のサービスの案内に使う
+- 会員登録のときに示した使い道にない分析を後から始める
+- 新しい使い道について、あとから同意を取り直す
+provisions:
+- law_id: 415AC0000000057
+  path: art18/para1
+  role: primary
+- law_id: 415AC0000000057
+  path: art18/para3
+  role: exception
+- law_id: 415AC0000000057
+  path: art17/para1
+  role: related
+sources:
+- kind: guideline
+  title: 個人情報の保護に関する法律についてのガイドライン（通則編）
+  url: https://www.ppc.go.jp/files/pdf/260614_guidelines01.pdf
+  page: 34
+- kind: qa
+  title: 「個人情報の保護に関する法律についてのガイドライン」に関するQ&A
+  url: https://www.ppc.go.jp/files/pdf/261030_appi_qa.pdf
+  page: 30
+  section: Q4-12
+parent: appi-purpose

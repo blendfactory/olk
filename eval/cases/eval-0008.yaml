@@ -10,7 +10,9 @@ expected:
       path: art5/para1/item2
       level: must
   issues:
-    - 将来の販売価格を比較対照価格とする表示の根拠
+    - keihyo-price-future
+  # issues_text:
+  #   - 将来の販売価格を比較対照価格とする表示の根拠
 source:
   kind: case
   url: https://www.caa.go.jp/notice/entry/043542/

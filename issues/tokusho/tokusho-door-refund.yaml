@@ -1,0 +1,21 @@
+id: tokusho-door-refund
+title: クーリング・オフ後の返金拒否等
+summary: 訪問販売の契約の解除によって生じる返金などの義務の履行を拒否したり、不当に遅らせたりしてはならない。
+triggers:
+- 解約の申出があっても代金を返さない
+- 返金の一部を手数料として差し引く
+- 返金を何か月も待たせる
+provisions:
+- law_id: 351AC0000000057
+  path: art7/para1/item1
+  role: primary
+- law_id: 351AC0000000057
+  path: art9/para1
+  role: related
+sources:
+- kind: guideline
+  title: 特定商取引に関する法律等の施行について（通達）
+  url: https://www.caa.go.jp/policies/policy/consumer_transaction/specified_commercial_transactions/assets/consumer_transaction_cms101_2401119_01.pdf
+  page: 14
+  section: 第7条関係
+parent: tokusho-door-to-door

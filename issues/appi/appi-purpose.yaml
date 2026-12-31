@@ -1,0 +1,12 @@
+id: appi-purpose
+title: 利用目的
+summary: 個人情報を何のために使うかを決め、その範囲内で使うことに関する論点。
+triggers:
+- 集めた情報を何に使うか決める
+- 使い道をプライバシーポリシーに書く
+provisions: []
+sources:
+- kind: guideline
+  title: 個人情報の保護に関する法律についてのガイドライン（通則編）
+  url: https://www.ppc.go.jp/files/pdf/260614_guidelines01.pdf
+  page: 32

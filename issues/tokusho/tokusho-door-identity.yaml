@@ -1,0 +1,18 @@
+id: tokusho-door-identity
+title: 訪問販売における氏名等の明示
+summary: 訪問販売をしようとするときは、勧誘に先立って事業者名、勧誘目的であること、商品等の種類を明らかにしなければならない。
+triggers:
+- 訪問の最初に会社名と用件を伝える
+- 点検やアンケートを口実に訪問する
+- 何を売りに来たのかを最初に告げる
+provisions:
+- law_id: 351AC0000000057
+  path: art3/para1
+  role: primary
+sources:
+- kind: guideline
+  title: 特定商取引に関する法律等の施行について（通達）
+  url: https://www.caa.go.jp/policies/policy/consumer_transaction/specified_commercial_transactions/assets/consumer_transaction_cms101_2401119_01.pdf
+  page: 8
+  section: 第3条関係
+parent: tokusho-door-to-door

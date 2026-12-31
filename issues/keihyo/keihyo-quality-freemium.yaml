@@ -1,0 +1,21 @@
+id: keihyo-quality-freemium
+title: 「無料」で使える範囲の表示
+summary: 一部が有料のサービスについて、無料で使える範囲を正確に示さず「完全無料」などと表示すると、不当表示となるおそれがある。
+triggers:
+- 「完全無料で使える」と宣伝する
+- 基本無料だが続きを進めるには課金が必要なアプリ
+- 無料で保存できる量に上限がある
+provisions:
+- law_id: 337AC0000000134
+  path: art5/para1/item1
+  role: primary
+- law_id: 337AC0000000134
+  path: art5/para1/item2
+  role: related
+sources:
+- kind: guideline
+  title: インターネット消費者取引に係る広告表示に関する景品表示法上の問題点及び留意事項
+  url: https://www.caa.go.jp/policies/policy/representation/fair_labeling/guideline/assets/representation_cms216_220629_07.pdf
+  page: 3
+  section: 1 フリーミアム
+parent: keihyo-quality

@@ -1,0 +1,25 @@
+id: tokusho-mail-exaggeration
+title: 通信販売の誇大広告等
+summary: 通信販売の広告で、商品の性能や解除に関する事項などについて、著しく事実に相違する、又は実際より著しく優良・有利と誤認させる表示をしてはならない。
+triggers:
+- 根拠のない効果を広告でうたう
+- 定期購入なのに1回だけの購入のように見せる
+- 解約の条件を実際より緩く見せる
+provisions:
+- law_id: 351AC0000000057
+  path: art12/para1
+  role: primary
+- law_id: 351AC0000000057
+  path: art12_2/para1
+  role: related
+sources:
+- kind: guideline
+  title: 特定商取引に関する法律等の施行について（通達）
+  url: https://www.caa.go.jp/policies/policy/consumer_transaction/specified_commercial_transactions/assets/consumer_transaction_cms101_2401119_01.pdf
+  page: 31
+  section: 第12条関係
+- kind: guideline
+  title: 不実勧誘・誇大広告等の規制に関する指針（通達 別添5）
+  url: https://www.caa.go.jp/policies/policy/consumer_transaction/specified_commercial_transactions/assets/consumer_transaction_cms101_230421_5.pdf
+  page: 2
+parent: tokusho-mail-order

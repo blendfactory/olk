@@ -11,7 +11,9 @@ expected:
       path: art5/para1/item1
       level: must
   issues:
-    - 効果表示を裏付ける合理的な根拠の有無
+    - keihyo-quality-reasonable-basis
+  # issues_text:
+  #   - 効果表示を裏付ける合理的な根拠の有無
 source:
   kind: case
   url: https://www.caa.go.jp/notice/entry/044528/

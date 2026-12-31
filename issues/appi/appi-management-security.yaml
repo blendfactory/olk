@@ -1,0 +1,28 @@
+id: appi-management-security
+title: 安全管理措置
+summary: 個人データの漏えい、滅失又は毀損を防ぐため、必要かつ適切な安全管理措置を講じる。外国のサーバー等を使う場合は、その外国の制度等も把握する。
+triggers:
+- 管理画面にログインできる人を絞る
+- データベースのアクセス権限を設定する
+- 海外のサーバーやクラウドにデータを置く
+- バックアップや暗号化の方針を決める
+provisions:
+- law_id: 415AC0000000057
+  path: art23/para1
+  role: primary
+sources:
+- kind: guideline
+  title: 個人情報の保護に関する法律についてのガイドライン（通則編）
+  url: https://www.ppc.go.jp/files/pdf/260614_guidelines01.pdf
+  page: 53
+- kind: guideline
+  title: 個人情報の保護に関する法律についてのガイドライン（通則編）
+  url: https://www.ppc.go.jp/files/pdf/260614_guidelines01.pdf
+  page: 182
+  section: 10（別添）外的環境の把握
+- kind: qa
+  title: 「個人情報の保護に関する法律についてのガイドライン」に関するQ&A
+  url: https://www.ppc.go.jp/files/pdf/261030_appi_qa.pdf
+  page: 90
+  section: Q10-25
+parent: appi-management

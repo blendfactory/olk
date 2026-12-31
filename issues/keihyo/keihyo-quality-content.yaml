@@ -1,0 +1,22 @@
+id: keihyo-quality-content
+title: 内容が表示と異なる表示
+summary: 商品・サービスの品質、規格その他の内容について、実際のものより著しく優れている、又は表示と異なる内容を示す表示。
+triggers:
+- 抽選で当たる確率を表示する
+- 「何でも対応します」と幅広く受け付けるように見せる
+- 実際には使っていない素材や産地をうたう
+- 実際と違う条件でサービスを受けられるように見せる
+provisions:
+- law_id: 337AC0000000134
+  path: art5/para1/item1
+  role: primary
+sources:
+- kind: guideline
+  title: 不当景品類及び不当表示防止法第7条第2項の運用指針―不実証広告規制に関する指針―
+  url: https://www.caa.go.jp/policies/policy/representation/fair_labeling/guideline/pdf/100121premiums_34.pdf
+  page: 2
+- kind: guideline
+  title: インターネット消費者取引に係る広告表示に関する景品表示法上の問題点及び留意事項
+  url: https://www.caa.go.jp/policies/policy/representation/fair_labeling/guideline/assets/representation_cms216_220629_07.pdf
+  page: 7
+parent: keihyo-quality

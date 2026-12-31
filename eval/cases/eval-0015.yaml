@@ -17,9 +17,13 @@ expected:
       path: art12_6/para2
       level: must
   issues:
-    - 定期購入の条件を1回限りの購入のように見せる広告
-    - 最終確認画面における価格・送料の表示漏れ
-    - 最終確認画面における初回価格のみの強調表示
+    - tokusho-mail-exaggeration
+    - tokusho-mail-final-confirmation
+    - tokusho-mail-final-misleading
+  # issues_text:
+  #   - 定期購入の条件を1回限りの購入のように見せる広告
+  #   - 最終確認画面における価格・送料の表示漏れ
+  #   - 最終確認画面における初回価格のみの強調表示
 source:
   kind: case
   url: https://www.caa.go.jp/notice/entry/045480/

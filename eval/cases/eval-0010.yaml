@@ -10,7 +10,9 @@ expected:
       path: art5/para1/item2
       level: must
   issues:
-    - 期間限定の買取金額アップ表示と期限後の運用
+    - keihyo-price-limited-period
+  # issues_text:
+  #   - 期間限定の買取金額アップ表示と期限後の運用
 source:
   kind: case
   url: https://www.caa.go.jp/notice/entry/046565/

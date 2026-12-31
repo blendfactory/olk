@@ -1,0 +1,37 @@
+id: appi-third-party-records
+title: 第三者提供に係る確認・記録義務
+summary: 個人データを第三者に提供したとき、又は第三者から提供を受けたときは、原則として確認を行い記録を作成・保存する。
+triggers:
+- 他社から顧客リストを受け取る
+- 提携先にデータを渡した記録を残す
+- データの受け渡しの記録を何年保存するか決める
+provisions:
+- law_id: 415AC0000000057
+  path: art29/para1
+  role: primary
+- law_id: 415AC0000000057
+  path: art30/para1
+  role: primary
+- law_id: 415AC0000000057
+  path: art30/para3
+  role: related
+sources:
+- kind: guideline
+  title: 個人情報の保護に関する法律についてのガイドライン（第三者提供時の確認・記録義務編）
+  url: https://www.ppc.go.jp/files/pdf/240401_guidelines03.pdf
+  page: 12
+  section: 3-1
+- kind: guideline
+  title: 個人情報の保護に関する法律についてのガイドライン（第三者提供時の確認・記録義務編）
+  url: https://www.ppc.go.jp/files/pdf/240401_guidelines03.pdf
+  page: 16
+  section: '4'
+- kind: guideline
+  title: 個人情報の保護に関する法律についてのガイドライン（通則編）
+  url: https://www.ppc.go.jp/files/pdf/260614_guidelines01.pdf
+  page: 89
+- kind: guideline
+  title: 個人情報の保護に関する法律についてのガイドライン（通則編）
+  url: https://www.ppc.go.jp/files/pdf/260614_guidelines01.pdf
+  page: 91
+parent: appi-third-party

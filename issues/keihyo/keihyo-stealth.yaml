@@ -1,0 +1,13 @@
+id: keihyo-stealth
+title: 広告であることが分かりにくい表示
+summary: 事業者の表示であるにもかかわらず、第三者の表示のように見える表示（いわゆるステルスマーケティング）に関する論点。
+triggers:
+- SNSや口コミで商品を紹介してもらう
+- 第三者の投稿を宣伝に使う
+provisions: []
+sources:
+- kind: guideline
+  title: 「一般消費者が事業者の表示であることを判別することが困難である表示」の運用基準
+  url: https://www.caa.go.jp/policies/policy/representation/fair_labeling/guideline/assets/representation_cms216_230328_03.pdf
+  page: 1
+  section: 第1

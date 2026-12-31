@@ -23,10 +23,15 @@ expected:
       path: art38/para1/item2
       level: must
   issues:
-    - 勧誘前の事業者名・勧誘目的・役務種類の明示
-    - 役務の内容についての重要な事実を告げない勧誘
-    - 目的を告げずに誘い出した相手への公衆の出入りしない場所での勧誘
-    - 利益が確実であると誤解させる説明
+    - tokusho-multilevel-identity
+    - tokusho-multilevel-nondisclosure
+    - tokusho-multilevel-luring
+    - tokusho-multilevel-assertion
+  # issues_text:
+  #   - 勧誘前の事業者名・勧誘目的・役務種類の明示
+  #   - 役務の内容についての重要な事実を告げない勧誘
+  #   - 目的を告げずに誘い出した相手への公衆の出入りしない場所での勧誘
+  #   - 利益が確実であると誤解させる説明
 source:
   kind: case
   url: https://www.caa.go.jp/notice/entry/032688/

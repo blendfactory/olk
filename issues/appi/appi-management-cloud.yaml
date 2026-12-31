@@ -1,0 +1,38 @@
+id: appi-management-cloud
+title: クラウドサービスの利用
+summary: クラウド事業者が個人データを取り扱わないこととなっている場合は提供に当たらないが、取り扱う場合は委託等として監督や外国にある第三者への提供の規律が問題になる。
+triggers:
+- 外部のクラウドにデータを保存する
+- クラウド事業者が保存データを見られる契約になっているか確認する
+- 海外の会社が提供するクラウドを利用する
+- クラウドのサーバーがどの国にあるか確認する
+provisions:
+- law_id: 415AC0000000057
+  path: art27/para5/item1
+  role: related
+- law_id: 415AC0000000057
+  path: art25/para1
+  role: related
+- law_id: 415AC0000000057
+  path: art23/para1
+  role: related
+- law_id: 415AC0000000057
+  path: art28/para1
+  role: related
+sources:
+- kind: qa
+  title: 「個人情報の保護に関する法律についてのガイドライン」に関するQ&A
+  url: https://www.ppc.go.jp/files/pdf/261030_appi_qa.pdf
+  page: 64
+  section: Q7-53
+- kind: qa
+  title: 「個人情報の保護に関する法律についてのガイドライン」に関するQ&A
+  url: https://www.ppc.go.jp/files/pdf/261030_appi_qa.pdf
+  page: 65
+  section: Q7-54
+- kind: qa
+  title: 「個人情報の保護に関する法律についてのガイドライン」に関するQ&A
+  url: https://www.ppc.go.jp/files/pdf/261030_appi_qa.pdf
+  page: 96
+  section: Q12-3
+parent: appi-management

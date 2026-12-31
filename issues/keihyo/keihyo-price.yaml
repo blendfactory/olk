@@ -1,0 +1,13 @@
+id: keihyo-price
+title: 価格その他の取引条件についての表示
+summary: 価格や取引条件について、実際より著しく得であると誤認させる表示に関する論点。
+triggers:
+- 値段や割引を表示する
+- キャンペーンの条件を表示する
+provisions: []
+sources:
+- kind: guideline
+  title: 不当な価格表示についての景品表示法上の考え方
+  url: https://www.caa.go.jp/policies/policy/representation/fair_labeling/guideline/pdf/100121premiums_35.pdf
+  page: 3
+  section: 第2

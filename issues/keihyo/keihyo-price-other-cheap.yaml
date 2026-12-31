@@ -1,0 +1,22 @@
+id: keihyo-price-other-cheap
+title: 安さを強調するその他の表示
+summary: 「大幅値下げ」「最低価格」など安さを強調する表示で、安さの程度や条件が実際と異なる場合は不当表示となるおそれがある。
+triggers:
+- 「大幅値下げ」「最安値」とうたう
+- 「送料無料」とうたうが条件がある
+- 安くなる条件を小さくしか書かない
+provisions:
+- law_id: 337AC0000000134
+  path: art5/para1/item2
+  role: primary
+sources:
+- kind: guideline
+  title: 不当な価格表示についての景品表示法上の考え方
+  url: https://www.caa.go.jp/policies/policy/representation/fair_labeling/guideline/pdf/100121premiums_35.pdf
+  page: 17
+  section: 第6
+- kind: guideline
+  title: 消費者向け電子商取引における表示についての景品表示法上の問題点と留意事項
+  url: https://www.caa.go.jp/policies/policy/representation/fair_labeling/guideline/pdf/100121premiums_38.pdf
+  page: 9
+parent: keihyo-price

@@ -1,0 +1,24 @@
+id: appi-rights-disclosure
+title: 保有個人データの開示
+summary: 本人は、自分の保有個人データの開示を請求でき、事業者は原則として開示する。第三者提供記録の開示も含む。
+triggers:
+- 会員が自分のデータを見せてほしいと求める
+- 開示請求を受け付ける窓口と本人確認の方法を決める
+- データを誰に渡したかの記録を見せてほしいと言われる
+provisions:
+- law_id: 415AC0000000057
+  path: art33/para1
+  role: primary
+- law_id: 415AC0000000057
+  path: art33/para5
+  role: related
+sources:
+- kind: guideline
+  title: 個人情報の保護に関する法律についてのガイドライン（通則編）
+  url: https://www.ppc.go.jp/files/pdf/260614_guidelines01.pdf
+  page: 128
+- kind: guideline
+  title: 個人情報の保護に関する法律についてのガイドライン（通則編）
+  url: https://www.ppc.go.jp/files/pdf/260614_guidelines01.pdf
+  page: 131
+parent: appi-rights

@@ -1,0 +1,12 @@
+id: keihyo-quality
+title: 商品・サービスの内容についての表示
+summary: 品質、性能、効果など商品・サービスの内容について、実際より著しく優れていると誤認させる表示に関する論点。
+triggers:
+- 商品の性能や効果をうたう
+- サービスの内容を紹介する
+provisions: []
+sources:
+- kind: guideline
+  title: 不当景品類及び不当表示防止法第7条第2項の運用指針―不実証広告規制に関する指針―
+  url: https://www.caa.go.jp/policies/policy/representation/fair_labeling/guideline/pdf/100121premiums_34.pdf
+  page: 2

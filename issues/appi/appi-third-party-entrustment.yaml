@@ -1,0 +1,24 @@
+id: appi-third-party-entrustment
+title: 委託・事業承継・共同利用
+summary: 委託、事業承継、共同利用に伴う提供は第三者提供に当たらないが、共同利用では必要な事項をあらかじめ本人に知らせる必要がある。
+triggers:
+- 業務を外部の会社に任せてデータを渡す
+- 合併や事業譲渡で顧客データを引き継ぐ
+- グループ会社で顧客データを一緒に使う
+- 共同利用についてプライバシーポリシーに書く
+provisions:
+- law_id: 415AC0000000057
+  path: art27/para5
+  role: primary
+- law_id: 415AC0000000057
+  path: art27/para5/item1
+  role: related
+- law_id: 415AC0000000057
+  path: art27/para5/item3
+  role: related
+sources:
+- kind: guideline
+  title: 個人情報の保護に関する法律についてのガイドライン（通則編）
+  url: https://www.ppc.go.jp/files/pdf/260614_guidelines01.pdf
+  page: 82
+parent: appi-third-party

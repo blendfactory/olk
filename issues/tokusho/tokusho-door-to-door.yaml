@@ -1,0 +1,12 @@
+id: tokusho-door-to-door
+title: 訪問販売
+summary: 自宅など営業所以外の場所での販売における勧誘・書面・禁止行為に関する論点。
+triggers:
+- 自宅を訪問して販売する
+- 訪問して契約を勧める
+provisions: []
+sources:
+- kind: guideline
+  title: 特定商取引に関する法律等の施行について（通達）
+  url: https://www.caa.go.jp/policies/policy/consumer_transaction/specified_commercial_transactions/assets/consumer_transaction_cms101_2401119_01.pdf
+  page: 8

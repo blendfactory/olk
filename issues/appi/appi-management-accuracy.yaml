@@ -1,0 +1,23 @@
+id: appi-management-accuracy
+title: データ内容の正確性の確保等
+summary: 利用目的の達成に必要な範囲で個人データを正確かつ最新に保ち、利用する必要がなくなったときは遅滞なく消去するよう努める。
+triggers:
+- 退会した人のデータをいつまで残すか決める
+- 使わなくなった古いデータを消す運用を決める
+- 住所変更を反映してデータを新しく保つ
+- 保存期間を決めて期限が来たら削除する
+provisions:
+- law_id: 415AC0000000057
+  path: art22/para1
+  role: primary
+sources:
+- kind: guideline
+  title: 個人情報の保護に関する法律についてのガイドライン（通則編）
+  url: https://www.ppc.go.jp/files/pdf/260614_guidelines01.pdf
+  page: 52
+- kind: qa
+  title: 「個人情報の保護に関する法律についてのガイドライン」に関するQ&A
+  url: https://www.ppc.go.jp/files/pdf/261030_appi_qa.pdf
+  page: 33
+  section: Q5-2
+parent: appi-management

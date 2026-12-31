@@ -1,0 +1,20 @@
+id: tokusho-mail-return-policy
+title: 返品特約の表示
+summary: 通信販売で返品を制限する場合は、返品の可否や条件を広告に分かりやすく表示する必要がある。
+triggers:
+- 「返品不可」とする条件を広告に書く
+- 返品できる期間や送料の負担を示す
+- 返品の条件を商品ページに書く
+provisions:
+- law_id: 351AC0000000057
+  path: art11/para1
+  role: related
+- law_id: 351AC0000000057
+  path: art15_3/para1
+  role: related
+sources:
+- kind: guideline
+  title: 通信販売における返品特約の表示についてのガイドライン（通達 別添7）
+  url: https://www.caa.go.jp/policies/policy/consumer_transaction/specified_commercial_transactions/assets/consumer_transaction_cms101_230421_7.pdf
+  page: 1
+parent: tokusho-mail-order

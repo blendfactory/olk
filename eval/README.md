@@ -21,7 +21,7 @@ OLKの検索が、仕様書からどれだけ根拠条文を見落とさずに�
 | `scenario` | 仕様書の文体で書いた施策 |
 | `as_of` | 判定時点 |
 | `expected.provisions` | 返すべき条文の一覧。各要素は `law_id`（e-Gov法令ID）、`path`、`level` |
-| `expected.issues` | 論点。論点層ができたらIDに置き換え予定 |
+| `expected.issues` | `issues/` の論点ID。元の文言は `# issues_text:` コメントに残す |
 | `source.kind` | 出典の種別。`case`（処分事例）、`exam`（試験問題等）、`manual`（ガイドライン・Q&A等に基づく自作） |
 | `source.url` | 出典のURL |
 

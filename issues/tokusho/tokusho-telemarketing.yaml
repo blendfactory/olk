@@ -1,0 +1,12 @@
+id: tokusho-telemarketing
+title: 電話勧誘販売
+summary: 電話での勧誘による販売における明示・勧誘の禁止に関する論点。
+triggers:
+- 電話で商品やサービスを勧める
+- 電話で契約を受ける
+provisions: []
+sources:
+- kind: guideline
+  title: 特定商取引に関する法律等の施行について（通達）
+  url: https://www.caa.go.jp/policies/policy/consumer_transaction/specified_commercial_transactions/assets/consumer_transaction_cms101_2401119_01.pdf
+  page: 45

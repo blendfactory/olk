@@ -1,0 +1,23 @@
+id: tokusho-mail-ad-items
+title: 通信販売の広告の表示事項
+summary: 通信販売の広告には、価格、送料、支払方法、返品特約など省令で定める事項を表示しなければならない。
+triggers:
+- 商品ページに値段と送料を載せる
+- 定期購入の条件を広告に書く
+- 返品できるかどうかと条件を広告に書く
+- 追加で勧める商品のページに購入条件を載せる
+provisions:
+- law_id: 351AC0000000057
+  path: art11/para1
+  role: primary
+sources:
+- kind: guideline
+  title: 特定商取引に関する法律等の施行について（通達）
+  url: https://www.caa.go.jp/policies/policy/consumer_transaction/specified_commercial_transactions/assets/consumer_transaction_cms101_2401119_01.pdf
+  page: 22
+  section: 第11条関係
+- kind: guideline
+  title: 通信販売における返品特約の表示についてのガイドライン（通達 別添7）
+  url: https://www.caa.go.jp/policies/policy/consumer_transaction/specified_commercial_transactions/assets/consumer_transaction_cms101_230421_7.pdf
+  page: 1
+parent: tokusho-mail-order

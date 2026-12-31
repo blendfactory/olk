@@ -1,0 +1,18 @@
+id: tokusho-telemarketing-identity
+title: 電話勧誘販売における氏名等の明示
+summary: 電話勧誘販売をしようとするときは、勧誘に先立って事業者名、勧誘目的であること、商品等の種類を告げなければならない。
+triggers:
+- 電話の最初に会社名と用件を伝える
+- アンケートと称して電話をかける
+- 電話をかけた側の名前と用件を最初に名乗る
+provisions:
+- law_id: 351AC0000000057
+  path: art16/para1
+  role: primary
+sources:
+- kind: guideline
+  title: 特定商取引に関する法律等の施行について（通達）
+  url: https://www.caa.go.jp/policies/policy/consumer_transaction/specified_commercial_transactions/assets/consumer_transaction_cms101_2401119_01.pdf
+  page: 45
+  section: 第16条関係
+parent: tokusho-telemarketing

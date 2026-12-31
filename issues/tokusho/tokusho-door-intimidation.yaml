@@ -1,0 +1,18 @@
+id: tokusho-door-intimidation
+title: 訪問販売における威迫・困惑
+summary: 契約させたり、撤回・解除を妨げたりするために、相手を脅して困らせてはならない。
+triggers:
+- 帰るそぶりを見せても帰らない
+- 大声で責め立てて契約させる
+- 解約を申し出た相手を脅す
+provisions:
+- law_id: 351AC0000000057
+  path: art6/para3
+  role: primary
+sources:
+- kind: guideline
+  title: 特定商取引に関する法律等の施行について（通達）
+  url: https://www.caa.go.jp/policies/policy/consumer_transaction/specified_commercial_transactions/assets/consumer_transaction_cms101_2401119_01.pdf
+  page: 11
+  section: 第6条関係
+parent: tokusho-door-to-door
