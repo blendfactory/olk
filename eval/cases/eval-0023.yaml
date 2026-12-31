@@ -1,0 +1,23 @@
+id: eval-0023
+scenario: |
+  【広告配信事業者とのデータ連携 仕様】
+  ・自社サイトで発行したCookie IDと、そのIDに紐づく商品ページの閲覧履歴を日次バッチで広告配信事業者に送信する。
+  ・広告配信事業者は、受け取ったCookie IDを自社が保有する会員情報と照合し、会員ごとに興味に合わせた広告を配信する。
+  ・連携するデータ項目は、Cookie ID、閲覧した商品ページのURL、閲覧日時とする。
+as_of: 2026-12-31
+expected:
+  provisions:
+    - law_id: 415AC0000000057
+      path: art31/para1
+      level: must
+    - law_id: 415AC0000000057
+      path: art31/para3
+      level: should
+  issues:
+    - Cookie IDと閲覧履歴を受け取る事業者が会員情報と結び付けて使う場合の取扱い
+    - 送信する情報の受け渡しに関する確認と記録
+source:
+  kind: manual
+  url: https://www.ppc.go.jp/personalinfo/legal/guidelines_tsusoku/
+  # ガイドライン（通則編）3-7 個人関連情報の第三者提供の制限等（法第31条関係）PDF p.94-99。Q&A Q8-1（Cookie等の端末識別子は個人関連情報に該当）PDF p.67。ガイドラインPDF: https://www.ppc.go.jp/files/pdf/260614_guidelines01.pdf 、Q&A: https://www.ppc.go.jp/personalinfo/faq/APPI_QA/
+# rationale: art31/para1 — Cookie IDと閲覧履歴は通常個人関連情報に当たり、送信先が自社の会員情報と照合して個人データとして取得することが想定されるため、本人の求めに応じた確認が必要になる。

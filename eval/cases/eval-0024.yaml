@@ -1,0 +1,27 @@
+id: eval-0024
+scenario: |
+  【インフラ構成 仕様】
+  ・会員情報、注文履歴、行動ログを保存するデータベースを、海外事業者が運営するクラウドサービスの海外リージョンに配置する。
+  ・アプリケーションサーバーも同じ海外リージョンに配置し、障害時は別の海外リージョンのバックアップから復旧する。
+  ・運用監視は海外のグループ会社の運用チームが担当する。
+as_of: 2026-12-31
+expected:
+  provisions:
+    - law_id: 415AC0000000057
+      path: art23/para1
+      level: must
+    - law_id: 415AC0000000057
+      path: art28/para1
+      level: should
+    - law_id: 415AC0000000057
+      path: art32/para1/item4
+      level: should
+  issues:
+    - 外国に置いたサーバーでデータを扱う場合の安全管理措置
+    - クラウド事業者が保存データを取り扱うかどうかによる外国にある第三者への提供の該当性
+    - サーバー所在国と講じた措置の本人への周知
+source:
+  kind: manual
+  url: https://www.ppc.go.jp/personalinfo/faq/APPI_QA/
+  # Q&A Q12-3（外国にあるサーバーへの保存と法第28条・第23条・第32条）PDF p.96、Q10-25（外国のクラウドサービスと外的環境の把握）PDF p.90-91、Q7-53（クラウドサービスと提供・委託）PDF p.64-65。ガイドライン（通則編）10（別添）外的環境の把握 PDF p.182。ガイドライン: https://www.ppc.go.jp/personalinfo/legal/guidelines_tsusoku/
+# rationale: art23/para1 — 外国のサーバーで個人データを扱うため、その外国の制度等を把握したうえで安全管理のために必要かつ適切な措置を講じる必要がある（Q12-3、Q10-25）。

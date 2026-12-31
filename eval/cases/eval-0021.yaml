@@ -1,0 +1,23 @@
+id: eval-0021
+scenario: |
+  【会員登録機能 仕様】
+  ・登録画面で、氏名、メールアドレス、電話番号、生年月日、パスワードを入力してもらう。
+  ・入力内容は会員データベースに保存し、注文確認メールの送信と配送先の確認に使う。
+  ・登録完了後、登録したメールアドレス宛てに登録完了メールを送る。
+as_of: 2026-12-31
+expected:
+  provisions:
+    - law_id: 415AC0000000057
+      path: art21/para2
+      level: must
+    - law_id: 415AC0000000057
+      path: art17/para1
+      level: should
+  issues:
+    - 登録画面で本人から直接取得する情報の使い道の明示
+    - 保存した情報を何に使うかの具体的な特定
+source:
+  kind: manual
+  url: https://www.ppc.go.jp/personalinfo/legal/guidelines_tsusoku/
+  # ガイドライン（通則編）3-3-2 直接書面等による取得（法第21条第2項関係）PDF p.48-49、3-1-1 利用目的の特定（法第17条第1項関係）PDF p.32-33。PDF: https://www.ppc.go.jp/files/pdf/260614_guidelines01.pdf
+# rationale: art21/para2 — 登録画面（電磁的記録）で本人から直接個人情報を取得するため、あらかじめ本人に利用目的を明示する必要がある。
