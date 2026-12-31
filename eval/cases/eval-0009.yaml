@@ -1,0 +1,18 @@
+id: eval-0009
+scenario: |
+  【春旅応援キャンペーン サイト表示 仕様】
+  ・海外用モバイルWi-Fiルーターのレンタルを自社サイトで受け付ける。
+  ・サイトに「春旅応援キャンペーン Wi-Fi無制限プラン レンタル料金45%OFF 2025年2月4日〜5月8日 キャンペーン期間中のお申込み限定」と表示する。
+as_of: 2025-02-05
+expected:
+  provisions:
+    - law_id: 337AC0000000134
+      path: art5/para1/item2
+      level: must
+  issues:
+    - 期間限定の割引表示と期間後の割引条件
+source:
+  kind: case
+  url: https://www.caa.go.jp/notice/entry/047990/
+# facts: 処分で認定された事実（出典: source.url）
+#   - 表示した期間の後に申し込んだ場合、期間中に申し込んだ場合よりも高い割引率が適用される価格で提供を受けられた。

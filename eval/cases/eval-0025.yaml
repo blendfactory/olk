@@ -1,0 +1,27 @@
+id: eval-0025
+scenario: |
+  【退会機能 仕様】
+  ・マイページの退会画面から退会を受け付け、退会後はログインできないようにする。
+  ・退会後も、会員の氏名、連絡先、購入履歴、問い合わせ履歴をデータベースに保持する。
+  ・問い合わせフォームに「登録情報を消してほしい」という連絡が届いた場合は、カスタマーサポートが内容を確認して対応する。
+as_of: 2026-12-31
+expected:
+  provisions:
+    - law_id: 415AC0000000057
+      path: art35/para5
+      level: must
+    - law_id: 415AC0000000057
+      path: art35/para6
+      level: must
+    - law_id: 415AC0000000057
+      path: art22/para1
+      level: should
+  issues:
+    - 退会後に保持する情報について、本人から消去を求められた場合の対応
+    - 使わなくなったデータの消去
+source:
+  kind: manual
+  url: https://www.ppc.go.jp/personalinfo/legal/guidelines_tsusoku/
+  # ガイドライン（通則編）3-8-5 保有個人データの利用停止等（法第35条関係）PDF p.137-139。Q&A Q9-21（ダイレクトメール停止と消去の求め）PDF p.78、Q9-22（退職者からの消去請求）PDF p.79。PDF: https://www.ppc.go.jp/files/pdf/260614_guidelines01.pdf 、Q&A: https://www.ppc.go.jp/personalinfo/faq/APPI_QA/
+# rationale: art35/para5 — 退会後に保持する情報について、本人が「登録情報を消してほしい」と連絡する導線があり、利用する必要がなくなった場合等の消去請求に当たりうる。
+# rationale: art35/para6 — その請求に理由があると判明した場合、事業者は必要な限度で遅滞なく利用停止または消去を行う必要がある。

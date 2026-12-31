@@ -1,0 +1,23 @@
+id: eval-0022
+scenario: |
+  【レコメンド・メール配信機能 仕様】
+  ・会員登録時の案内には「商品の発送、注文に関するご連絡のために利用します」と記載する。
+  ・ログイン中の会員が閲覧した商品ページと購入履歴を行動ログとして保存する。
+  ・保存した行動ログを分析して会員ごとに興味のある商品を推定し、アプリ内のおすすめ表示と、おすすめ商品を紹介するメールの配信に使う。
+as_of: 2026-12-31
+expected:
+  provisions:
+    - law_id: 415AC0000000057
+      path: art18/para1
+      level: must
+    - law_id: 415AC0000000057
+      path: art17/para1
+      level: should
+  issues:
+    - 登録時に示した使い道と、行動ログの分析・広告メールへの利用との関係
+    - 行動・関心の分析を行う場合の使い道の具体的な特定
+source:
+  kind: manual
+  url: https://www.ppc.go.jp/personalinfo/legal/guidelines_tsusoku/
+  # ガイドライン（通則編）3-1-3 利用目的による制限（法第18条第1項関係）PDF p.34、3-1-1 利用目的の特定（法第17条第1項関係）PDF p.32-33（行動・関心等の情報を分析する場合）。PDF: https://www.ppc.go.jp/files/pdf/260614_guidelines01.pdf
+# rationale: art18/para1 — 登録時に示した「商品の発送、注文に関する連絡」の範囲を超えて、行動ログを分析しおすすめ表示や紹介メールに使うため、目的の範囲内かを検討する必要がある。

@@ -1,0 +1,18 @@
+id: eval-0010
+scenario: |
+  【買取キャンペーン SNS告知 企画】
+  ・スマートフォンやタブレットの買取サービスについて、公式SNSアカウントで告知する。
+  ・「スマホ・タブレット買取金額10%UPキャンペーン実施中！」「2025年6/8まで」と投稿する。
+as_of: 2025-05-12
+expected:
+  provisions:
+    - law_id: 337AC0000000134
+      path: art5/para1/item2
+      level: must
+  issues:
+    - 期間限定の買取金額アップ表示と期限後の運用
+source:
+  kind: case
+  url: https://www.caa.go.jp/notice/entry/046565/
+# facts: 処分で認定された事実（出典: source.url）
+#   - 表示した期限の後に申し込んだ場合も、期限内と同じかそれより有利な買取価格の割増率で提供を受けられた。

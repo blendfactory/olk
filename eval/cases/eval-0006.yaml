@@ -1,0 +1,20 @@
+id: eval-0006
+scenario: |
+  【自社ECサイト 価格表示 仕様】
+  ・自社ECサイトでノートパソコンを販売する。
+  ・商品ページに「WEB価格（税込）187,880円」と「キャンペーン価格（税込）148,425円 21%OFF（10/5 14時まで）」を並べて表示する。
+as_of: 2022-10-04
+expected:
+  provisions:
+    - law_id: 337AC0000000134
+      path: art5/para1/item2
+      level: must
+  issues:
+    - 販売実績のない比較対照価格の表示
+    - 期限を示したキャンペーン価格の継続
+source:
+  kind: case
+  url: https://www.caa.go.jp/notice/entry/033742/
+# facts: 処分で認定された事実（出典: source.url）
+#   - 「WEB価格」は、自社サイトで対象商品を販売した実績のない価格だった。
+#   - 表示した期限の後に購入した場合も、同じキャンペーン価格で購入できた。
