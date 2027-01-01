@@ -85,10 +85,11 @@ required.
 ## Current status
 
 OLK now includes a minimal local search path: e-Gov ingest, SQLite storage,
-provision search, local semantic retrieval, and evaluation. The broader domain
-model, public API, and MCP server are not implemented yet. See
-[ADR 0008](docs/adr/0008-use-sqlite-for-minimal-provision-search.md) and
-[ADR 0009](docs/adr/0009-add-local-semantic-retrieval.md).
+provision search, local semantic retrieval, evaluation, and a stdio MCP
+server. The broader domain model and public API are not implemented yet. See
+[ADR 0008](docs/adr/0008-use-sqlite-for-minimal-provision-search.md),
+[ADR 0009](docs/adr/0009-add-local-semantic-retrieval.md), and
+[ADR 0010](docs/adr/0010-serve-search-over-stdio-mcp.md).
 
 ## Local CI
 
