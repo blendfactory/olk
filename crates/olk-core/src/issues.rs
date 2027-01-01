@@ -10,14 +10,25 @@ const PARENT_CHILD_FACTOR: f32 = 0.85;
 /// Default child-own threshold used when parent inheritance is disabled.
 pub const CHILD_OWN_THRESHOLD: f32 = 0.36;
 
-#[derive(Clone, Debug, Deserialize)]
+#[derive(Clone, Debug, Deserialize, serde::Serialize)]
 pub struct IssueProvision {
     pub law_id: String,
     pub path: String,
     pub role: String,
 }
 
-#[derive(Clone, Debug, Deserialize)]
+#[derive(Clone, Debug, Deserialize, serde::Serialize)]
+pub struct IssueSource {
+    pub kind: String,
+    pub title: String,
+    pub url: String,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub page: Option<serde_yaml::Value>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub section: Option<String>,
+}
+
+#[derive(Clone, Debug, Deserialize, serde::Serialize)]
 pub struct IssueRecord {
     pub id: String,
     pub title: String,
@@ -27,6 +38,8 @@ pub struct IssueRecord {
     pub triggers: Vec<String>,
     #[serde(default)]
     pub provisions: Vec<IssueProvision>,
+    #[serde(default)]
+    pub sources: Vec<IssueSource>,
     pub parent: Option<String>,
 }
 
@@ -217,6 +230,7 @@ mod tests {
             summary: String::new(),
             triggers: vec!["自宅を訪問して販売する".into()],
             provisions: vec![],
+            sources: vec![],
             parent: None,
         };
         let child = IssueRecord {
@@ -225,6 +239,7 @@ mod tests {
             summary: String::new(),
             triggers: vec!["抽選で当たる確率を表示する".into()],
             provisions: vec![],
+            sources: vec![],
             parent: Some("parent".into()),
         };
         IssueCatalog {
@@ -240,6 +255,7 @@ mod tests {
             summary: String::new(),
             triggers: vec!["会員登録フォームの近くに使い道を書く".into()],
             provisions: vec![],
+            sources: vec![],
             parent: None,
         };
         let score = score_issue("画面に会員登録フォームの近くに使い道を書く欄を置く", &issue);

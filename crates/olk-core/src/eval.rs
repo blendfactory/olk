@@ -97,6 +97,7 @@ pub fn run_eval(
                 vector_enabled: options.vector_enabled,
                 issue_expand_cap: options.issue_expand_cap,
                 child_own_threshold: options.child_own_threshold,
+                law_ids: None,
             },
         )?;
         let retrieved: Vec<(String, String)> = response

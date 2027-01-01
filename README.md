@@ -105,7 +105,13 @@ cargo build --release
 ./target/release/olk search "会員登録画面で氏名と連絡先を入力してもらう" --top-k 10
 ./target/release/olk show 337AC0000000134 art5/para1/item1
 ./target/release/olk eval --cases eval/cases --top-k 10
+./target/release/olk mcp
 ```
+
+`olk mcp` serves `search`, `show`, and `get_issue` on stdio. It loads the
+embedding model once at startup. See [docs/mcp.md](docs/mcp.md) for a client
+registration example. The server returns cited evidence and does not provide
+legal advice.
 
 The default database path is `.olk/olk.db`. `olk sync` also downloads the local
 embedding model into `.olk/models/` and stores vectors in the same database.

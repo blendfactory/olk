@@ -1,3 +1,5 @@
+mod mcp;
+
 use anyhow::{Context, Result};
 use clap::{Parser, Subcommand};
 use olk_core::embed::{index_embeddings, VectorRuntime};
@@ -95,6 +97,8 @@ enum Command {
         #[arg(long)]
         child_own_threshold: Option<f32>,
     },
+    /// Serve search, show, and get_issue over MCP on stdio.
+    Mcp,
 }
 
 fn main() -> Result<()> {
@@ -161,6 +165,14 @@ fn main() -> Result<()> {
                 child_own_threshold,
             },
         ),
+        Command::Mcp => {
+            let runtime = tokio::runtime::Runtime::new()?;
+            runtime.block_on(mcp::serve(
+                cli.db.clone(),
+                resolve_dir(&cli.issues),
+                model_cache_dir(&cli),
+            ))
+        }
     }
 }
 
@@ -246,6 +258,7 @@ fn search_cmd(
             vector_enabled: flags.vector,
             issue_expand_cap: ranking.issue_expand_cap,
             child_own_threshold: ranking.child_own_threshold,
+            law_ids: None,
         },
     )?;
     if json {
