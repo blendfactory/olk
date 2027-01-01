@@ -120,6 +120,7 @@ def main():
     ap.add_argument("--issues", default="issues")
     ap.add_argument("--cases", default="eval/cases")
     ap.add_argument("--holdout", default="eval/holdout")
+    ap.add_argument("--holdout-v2", default="eval/holdout-v2")
     ap.add_argument("--law-dir", default=None, help="法令 JSON のディレクトリ。未指定なら e-Gov から取得する")
     ap.add_argument("--cache-dir", default=".cache/egov")
     ap.add_argument("--asof", default=None, help="省略時は現行本文を取得する")
@@ -128,6 +129,7 @@ def main():
     a.issues = resolve_path(a.issues)
     a.cases = resolve_path(a.cases)
     a.holdout = resolve_path(a.holdout)
+    a.holdout_v2 = resolve_path(a.holdout_v2)
     if a.law_dir:
         a.law_dir = resolve_path(a.law_dir)
     a.cache_dir = resolve_path(a.cache_dir)
@@ -226,7 +228,7 @@ def main():
             check_path(iid, str(pv.get("law_id")), str(pv.get("path")))
 
     ncases = 0
-    for cases_dir in (a.cases, a.holdout):
+    for cases_dir in (a.cases, a.holdout, a.holdout_v2):
         if not os.path.isdir(cases_dir):
             continue
         for fn in sorted(os.listdir(cases_dir)):

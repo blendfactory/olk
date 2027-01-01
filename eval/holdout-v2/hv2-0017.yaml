@@ -1,0 +1,27 @@
+id: hv2-0017
+split: holdout
+scenario: |
+  会員向けポイントサービスの提携機能仕様。
+  - 会員が提携先のサービスでポイントを交換すると、会員番号・氏名・交換日時が提携事業者のシステムに送信される。
+  - 提携事業者への情報提供は、会員が交換申込画面で「提携先への情報提供に同意する」にチェックした場合に行う。
+  - 交換履歴は会員のマイページに表示する。
+  - 提携事業者との契約書は、事業開発部が契約管理システムで保管する。
+as_of: 2027-01-01
+expected:
+  provisions:
+    - law_id: 415AC0000000057
+      path: art29/para1
+      level: must
+    - law_id: 415AC0000000057
+      path: art29/para2
+      level: must
+  issues: []
+  # issues_text:
+  #   第三者提供に係る記録の作成
+  #   第三者提供に係る記録の保存
+source:
+  kind: manual
+  url: https://www.ppc.go.jp/personalinfo/legal/guidelines_thirdparty/
+# rationale:
+#   個人情報保護法ガイドライン（第三者提供時の確認・記録義務編）。本人同意に基づき個人データを第三者に提供した場合、
+#   提供年月日、第三者の氏名・名称等の記録を作成し（第29条第1項）、一定期間保存する（第29条第2項）必要がある。

@@ -1,0 +1,27 @@
+id: hv2-0015
+split: holdout
+scenario: |
+  顧客管理システムの運用ルール仕様。
+  - 顧客情報の閲覧・編集権限は、部署と役職に応じてロールで設定する。
+  - 派遣スタッフやアルバイトを含む担当者には、入社時にシステム操作マニュアルを配布する。
+  - 操作ログはシステムに保存し、管理者が必要に応じて参照できるようにする。
+  - 担当者は業務上必要な場合、顧客リストをCSVで出力して業務用PCに保存できる。
+as_of: 2027-01-01
+expected:
+  provisions:
+    - law_id: 415AC0000000057
+      path: art24/para1
+      level: must
+    - law_id: 415AC0000000057
+      path: art23/para1
+      level: should
+  issues: []
+  # issues_text:
+  #   個人データを取り扱う従業者に対する必要かつ適切な監督
+  #   個人データの安全管理措置
+source:
+  kind: manual
+  url: https://www.ppc.go.jp/personalinfo/legal/guidelines_tsusoku/
+# rationale:
+#   個人情報保護法ガイドライン（通則編）3-4-3「従業者の監督（法第24条関係）」。従業者には派遣社員・アルバイト等も含み、
+#   規程に従って業務を行っていることの確認や、規程違反の持出しの放置が問題となる事例が示されている。
