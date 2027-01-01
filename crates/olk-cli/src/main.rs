@@ -1,0 +1,286 @@
+use anyhow::{Context, Result};
+use clap::{Parser, Subcommand};
+use olk_core::eval::{run_eval, EvalOptions};
+use olk_core::issues::load_issues;
+use olk_core::search::{search, SearchOptions};
+use olk_core::store::Store;
+use olk_source_egov::ingest_law;
+use std::path::{Path, PathBuf};
+use std::thread;
+use std::time::Duration;
+
+#[derive(Parser, Debug)]
+#[command(name = "olk", about = "Open Legal Knowledge command-line interface")]
+struct Cli {
+    /// SQLite database path.
+    #[arg(long, global = true, default_value = ".olk/olk.db")]
+    db: PathBuf,
+    /// Issue catalogue directory.
+    #[arg(long, global = true, default_value = "issues")]
+    issues: PathBuf,
+    #[command(subcommand)]
+    command: Command,
+}
+
+#[derive(Subcommand, Debug)]
+enum Command {
+    /// Fetch laws from e-Gov API v2 and store provision rows.
+    Sync {
+        /// Comma-separated e-Gov law identifiers.
+        #[arg(long)]
+        laws: String,
+        /// Optional source as-of date (YYYY-MM-DD). Defaults to the current revision.
+        #[arg(long)]
+        as_of: Option<String>,
+    },
+    /// Search stored provisions.
+    Search {
+        query: String,
+        #[arg(long)]
+        as_of: Option<String>,
+        #[arg(long, default_value_t = 10)]
+        top_k: usize,
+        #[arg(long)]
+        json: bool,
+        /// Disable issue-trigger matching.
+        #[arg(long)]
+        no_issues: bool,
+    },
+    /// Show a stored law or one provision path.
+    Show {
+        law_id: String,
+        path: Option<String>,
+        #[arg(long)]
+        json: bool,
+        #[arg(long)]
+        as_of: Option<String>,
+    },
+    /// Run evaluation cases and report must/should recall.
+    Eval {
+        #[arg(long, default_value = "eval/cases")]
+        cases: PathBuf,
+        #[arg(long, default_value_t = 10)]
+        top_k: usize,
+        #[arg(long)]
+        json: bool,
+        #[arg(long)]
+        no_issues: bool,
+    },
+}
+
+fn main() -> Result<()> {
+    let cli = Cli::parse();
+    match cli.command {
+        Command::Sync { laws, as_of } => sync(&cli.db, &laws, as_of.as_deref()),
+        Command::Search {
+            ref query,
+            ref as_of,
+            top_k,
+            json,
+            no_issues,
+        } => search_cmd(&cli, query, as_of.clone(), top_k, json, no_issues),
+        Command::Show {
+            ref law_id,
+            ref path,
+            json,
+            ref as_of,
+        } => show_cmd(&cli.db, law_id, path.as_deref(), as_of.as_deref(), json),
+        Command::Eval {
+            ref cases,
+            top_k,
+            json,
+            no_issues,
+        } => eval_cmd(&cli, cases, top_k, json, no_issues),
+    }
+}
+
+fn sync(db: &Path, laws: &str, as_of: Option<&str>) -> Result<()> {
+    let mut store = Store::open(db)?;
+    let ids: Vec<&str> = laws
+        .split(',')
+        .map(str::trim)
+        .filter(|s| !s.is_empty())
+        .collect();
+    if ids.is_empty() {
+        anyhow::bail!("--laws must contain at least one law identifier");
+    }
+    for (idx, law_id) in ids.iter().enumerate() {
+        if idx > 0 {
+            thread::sleep(Duration::from_millis(350));
+        }
+        let batch = ingest_law(law_id, as_of).with_context(|| format!("sync {law_id}"))?;
+        let count = batch.provisions.len();
+        let revision = batch.revision.law_revision_id.clone();
+        store.ingest(&batch)?;
+        println!(
+            "synced {law_id} revision {revision} provisions {count} sha256 {}",
+            batch.source.content_sha256
+        );
+    }
+    Ok(())
+}
+
+fn search_cmd(
+    cli: &Cli,
+    query: &str,
+    as_of: Option<String>,
+    top_k: usize,
+    json: bool,
+    no_issues: bool,
+) -> Result<()> {
+    let store = Store::open(&cli.db)?;
+    let catalog = if no_issues {
+        None
+    } else {
+        Some(load_issues(resolve_dir(&cli.issues))?)
+    };
+    let response = search(
+        &store,
+        catalog.as_ref(),
+        &SearchOptions {
+            query: query.to_string(),
+            as_of,
+            top_k,
+            issues_enabled: !no_issues,
+        },
+    )?;
+    if json {
+        println!("{}", serde_json::to_string_pretty(&response)?);
+        return Ok(());
+    }
+    if response.hits.is_empty() {
+        println!("no hits");
+        return Ok(());
+    }
+    for hit in response.hits {
+        println!(
+            "{:>2}. {} {}  {}",
+            hit.rank, hit.law_id, hit.path, hit.law_title
+        );
+        println!("    {}", hit.snippet);
+        if !hit.matched_issue_ids.is_empty() {
+            println!("    issues: {}", hit.matched_issue_ids.join(", "));
+        }
+        println!(
+            "    source: {}  revision: {}",
+            hit.source_url, hit.law_revision_id
+        );
+    }
+    Ok(())
+}
+
+fn show_cmd(
+    db: &Path,
+    law_id: &str,
+    path: Option<&str>,
+    as_of: Option<&str>,
+    json: bool,
+) -> Result<()> {
+    let store = Store::open(db)?;
+    let response = store.show(law_id, path, as_of)?;
+    if json {
+        println!("{}", serde_json::to_string_pretty(&response)?);
+        return Ok(());
+    }
+    println!("{} {}", response.law_id, response.law_title);
+    println!("revision: {}", response.law_revision_id);
+    println!("source: {}", response.source_url);
+    println!("sha256: {}", response.content_sha256);
+    for provision in response.provisions {
+        println!("\n{}", provision.path);
+        if let Some(caption) = provision.caption {
+            println!("{caption}");
+        }
+        println!("{}", provision.text);
+    }
+    Ok(())
+}
+
+fn eval_cmd(cli: &Cli, cases: &Path, top_k: usize, json: bool, no_issues: bool) -> Result<()> {
+    let store = Store::open(&cli.db)?;
+    let catalog = if no_issues {
+        None
+    } else {
+        Some(load_issues(resolve_dir(&cli.issues))?)
+    };
+    let report = run_eval(
+        &store,
+        catalog.as_ref(),
+        &EvalOptions {
+            cases_dir: resolve_dir(cases).to_string_lossy().to_string(),
+            top_k,
+            issues_enabled: !no_issues,
+        },
+    )?;
+    if json {
+        println!("{}", serde_json::to_string_pretty(&report)?);
+        return Ok(());
+    }
+    println!(
+        "eval top-k={} issues={}",
+        report.top_k,
+        if report.issues_enabled { "on" } else { "off" }
+    );
+    println!(
+        "{:<12} {:>10} {:>10}  missed must",
+        "case", "must", "should"
+    );
+    for case in &report.cases {
+        println!(
+            "{:<12} {:>10} {:>10}  {}",
+            case.id,
+            format_recall(case.must_found, case.must_total),
+            format_recall(case.should_found, case.should_total),
+            if case.missed_must.is_empty() {
+                "-".to_string()
+            } else {
+                case.missed_must.join("; ")
+            }
+        );
+    }
+    println!(
+        "overall must recall: {} ({}/{})",
+        format_opt(report.overall_must_recall),
+        report.overall.must_found,
+        report.overall.must_total
+    );
+    println!(
+        "overall should recall: {} ({}/{})",
+        format_opt(report.overall_should_recall),
+        report.overall.should_found,
+        report.overall.should_total
+    );
+    Ok(())
+}
+
+fn format_recall(found: usize, total: usize) -> String {
+    if total == 0 {
+        "-".to_string()
+    } else {
+        format!("{found}/{total}")
+    }
+}
+
+fn format_opt(value: Option<f32>) -> String {
+    match value {
+        Some(v) => format!("{:.3}", v),
+        None => "-".to_string(),
+    }
+}
+
+fn resolve_dir(path: &Path) -> PathBuf {
+    if path.exists() {
+        return path.to_path_buf();
+    }
+    let mut dir = std::env::current_dir().unwrap_or_else(|_| PathBuf::from("."));
+    loop {
+        let candidate = dir.join(path);
+        if candidate.exists() {
+            return candidate;
+        }
+        if !dir.pop() {
+            break;
+        }
+    }
+    path.to_path_buf()
+}

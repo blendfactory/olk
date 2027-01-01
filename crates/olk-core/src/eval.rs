@@ -1,0 +1,147 @@
+use crate::error::{Error, Result};
+use crate::issues::IssueCatalog;
+use crate::metrics::{case_recall, RecallCounts};
+use crate::search::{search, SearchOptions};
+use crate::store::Store;
+use serde::{Deserialize, Serialize};
+use std::fs;
+use std::path::Path;
+
+#[derive(Clone, Debug, Deserialize)]
+struct EvalCaseFile {
+    id: String,
+    scenario: String,
+    as_of: Option<String>,
+    expected: Expected,
+}
+
+#[derive(Clone, Debug, Deserialize)]
+struct Expected {
+    #[serde(default)]
+    provisions: Vec<ExpectedProvision>,
+}
+
+#[derive(Clone, Debug, Deserialize)]
+struct ExpectedProvision {
+    law_id: String,
+    path: String,
+    level: String,
+}
+
+#[derive(Clone, Debug)]
+pub struct EvalOptions {
+    pub cases_dir: String,
+    pub top_k: usize,
+    pub issues_enabled: bool,
+}
+
+#[derive(Clone, Debug, Serialize)]
+pub struct EvalCaseResult {
+    pub id: String,
+    pub as_of: Option<String>,
+    pub must_found: usize,
+    pub must_total: usize,
+    pub should_found: usize,
+    pub should_total: usize,
+    pub must_recall: Option<f32>,
+    pub should_recall: Option<f32>,
+    pub missed_must: Vec<String>,
+}
+
+#[derive(Clone, Debug, Serialize)]
+pub struct EvalReport {
+    pub top_k: usize,
+    pub issues_enabled: bool,
+    pub cases: Vec<EvalCaseResult>,
+    pub overall: RecallCounts,
+    pub overall_must_recall: Option<f32>,
+    pub overall_should_recall: Option<f32>,
+}
+
+pub fn run_eval(
+    store: &Store,
+    issues: Option<&IssueCatalog>,
+    options: &EvalOptions,
+) -> Result<EvalReport> {
+    let cases = load_cases(Path::new(&options.cases_dir))?;
+    let mut results = Vec::new();
+    let mut overall = RecallCounts::default();
+
+    for case in cases {
+        let response = search(
+            store,
+            issues,
+            &SearchOptions {
+                query: case.scenario.clone(),
+                as_of: case.as_of.clone(),
+                top_k: options.top_k,
+                issues_enabled: options.issues_enabled,
+            },
+        )?;
+        let retrieved: Vec<(String, String)> = response
+            .hits
+            .iter()
+            .map(|hit| (hit.law_id.clone(), hit.path.clone()))
+            .collect();
+        let gold: Vec<(String, String, String)> = case
+            .expected
+            .provisions
+            .iter()
+            .map(|p| (p.law_id.clone(), p.path.clone(), p.level.clone()))
+            .collect();
+        let counts = case_recall(&gold, &retrieved);
+        let retrieved_set: std::collections::HashSet<(String, String)> =
+            retrieved.into_iter().collect();
+        let missed_must = case
+            .expected
+            .provisions
+            .iter()
+            .filter(|p| p.level == "must")
+            .filter(|p| !retrieved_set.contains(&(p.law_id.clone(), p.path.clone())))
+            .map(|p| format!("{} {}", p.law_id, p.path))
+            .collect();
+        overall.add(&counts);
+        results.push(EvalCaseResult {
+            id: case.id,
+            as_of: case.as_of,
+            must_found: counts.must_found,
+            must_total: counts.must_total,
+            should_found: counts.should_found,
+            should_total: counts.should_total,
+            must_recall: counts.must_recall(),
+            should_recall: counts.should_recall(),
+            missed_must,
+        });
+    }
+
+    Ok(EvalReport {
+        top_k: options.top_k,
+        issues_enabled: options.issues_enabled,
+        overall_must_recall: overall.must_recall(),
+        overall_should_recall: overall.should_recall(),
+        overall,
+        cases: results,
+    })
+}
+
+fn load_cases(dir: &Path) -> Result<Vec<EvalCaseFile>> {
+    if !dir.is_dir() {
+        return Err(Error::msg(format!(
+            "eval cases directory not found: {}",
+            dir.display()
+        )));
+    }
+    let mut files: Vec<_> = fs::read_dir(dir)?
+        .filter_map(|e| e.ok())
+        .map(|e| e.path())
+        .filter(|p| p.extension().and_then(|s| s.to_str()) == Some("yaml"))
+        .collect();
+    files.sort();
+    let mut cases = Vec::new();
+    for path in files {
+        let text = fs::read_to_string(&path)?;
+        let case: EvalCaseFile = serde_yaml::from_str(&text)?;
+        cases.push(case);
+    }
+    Ok(cases)
+}

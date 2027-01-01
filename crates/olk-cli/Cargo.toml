@@ -1,0 +1,17 @@
+[package]
+name = "olk-cli"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+description = "Command-line interface for Open Legal Knowledge"
+
+[[bin]]
+name = "olk"
+path = "src/main.rs"
+
+[dependencies]
+olk-core.workspace = true
+olk-source-egov.workspace = true
+anyhow.workspace = true
+clap.workspace = true
+serde_json.workspace = true

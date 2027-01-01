@@ -84,9 +84,24 @@ required.
 
 ## Current status
 
-OLK is in its documentation and architecture phase. Domain types, source
-adapters, persistence, APIs, tests, and CI have not been implemented yet. The
-MSRV will be selected after the dependency and CI policies are documented.
+OLK now includes a minimal local search path: e-Gov ingest, SQLite storage,
+provision search, and evaluation. The broader domain model, public API, MCP
+server, and CI are not implemented yet. See
+[ADR 0008](docs/adr/0008-use-sqlite-for-minimal-provision-search.md).
+
+## Build, sync, search, and evaluate
+
+```text
+cargo build --release
+./target/release/olk sync --laws 415AC0000000057,337AC0000000134,351AC0000000057
+./target/release/olk search "会員登録画面で氏名と連絡先を入力してもらう" --top-k 10
+./target/release/olk show 337AC0000000134 art5/para1/item1
+./target/release/olk eval --cases eval/cases --top-k 10
+```
+
+The default database path is `.olk/olk.db`. Search loads issue triggers from
+`issues/` unless `--no-issues` is set. `--json` prints machine-readable output.
+Search results are cited provision candidates, not determinations of legality.
 
 ## Documentation
 
@@ -110,7 +125,8 @@ jurisdiction profiles, research, and the roadmap are indexed in
 
 - Code license (MIT, Apache-2.0, dual license, or another option).
 - A machine-readable vocabulary for dataset licenses and reuse restrictions.
-- Original-material storage and persistence (files, SQLite, PostgreSQL, etc.).
+- Long-term original-material storage and persistence. The minimal search path
+  uses SQLite; see ADR 0008.
 - The common interchange schema and relationship to standards such as
   Akoma Ntoso.
 
