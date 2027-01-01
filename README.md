@@ -90,6 +90,13 @@ model, public API, MCP server, and CI are not implemented yet. See
 [ADR 0008](docs/adr/0008-use-sqlite-for-minimal-provision-search.md) and
 [ADR 0009](docs/adr/0009-add-local-semantic-retrieval.md).
 
+## Continuous integration
+
+GitHub Actions runs `cargo fmt --check`, `cargo clippy`, `cargo test`, and
+`tools/validate.py` on push and pull request. A separate job syncs the
+reference laws, evaluates the development and holdout sets, and writes
+aggregate recall to the job summary. Evaluation numbers are reported only.
+
 ## Build, sync, search, and evaluate
 
 ```text
