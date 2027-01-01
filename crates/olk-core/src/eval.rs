@@ -44,6 +44,8 @@ pub struct EvalOptions {
     pub issues_enabled: bool,
     pub fts_enabled: bool,
     pub vector_enabled: bool,
+    pub issue_expand_cap: Option<usize>,
+    pub child_own_threshold: Option<f32>,
 }
 
 #[derive(Clone, Debug, Serialize)]
@@ -93,6 +95,8 @@ pub fn run_eval(
                 issues_enabled: options.issues_enabled,
                 fts_enabled: options.fts_enabled,
                 vector_enabled: options.vector_enabled,
+                issue_expand_cap: options.issue_expand_cap,
+                child_own_threshold: options.child_own_threshold,
             },
         )?;
         let retrieved: Vec<(String, String)> = response

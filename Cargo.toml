@@ -30,4 +30,5 @@ fastembed = { version = "8", default-features = false, features = [
     "onnx",
     "ort-download-binaries-rustls-tls",
     "hf-hub-rustls-tls",
+    "fancy-regex",
 ] }

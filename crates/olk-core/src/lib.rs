@@ -16,7 +16,7 @@ pub mod store;
 pub mod text;
 pub mod vector;
 
-pub use embed::{index_embeddings, Embedder, VectorRuntime, DEFAULT_MODEL_NAME};
+pub use embed::{index_embeddings, resolve_model, Embedder, VectorRuntime, DEFAULT_MODEL_NAME};
 pub use error::{Error, Result};
 pub use eval::{run_eval, EvalOptions, EvalReport};
 pub use issues::{load_issues, IssueCatalog};

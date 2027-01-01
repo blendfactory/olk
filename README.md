@@ -102,8 +102,12 @@ cargo build --release
 
 The default database path is `.olk/olk.db`. `olk sync` also downloads the local
 embedding model into `.olk/models/` and stores vectors in the same database.
+The default model is `cl-nagoya/ruri-v3-310m`.
 Search combines FTS, issue triggers, and vectors unless `--no-fts`,
-`--no-issues`, or `--no-vector` is set. `--json` prints machine-readable
+`--no-issues`, or `--no-vector` is set. `olk sync --model` selects the
+embedding model; search uses the model recorded in the database.
+`--issue-expand-cap` and `--child-own-threshold` are optional ranking
+controls and are off by default. `--json` prints machine-readable
 output. Search results are cited provision candidates, not determinations of
 legality.
 

@@ -473,6 +473,20 @@ impl Store {
         Ok(())
     }
 
+    pub fn current_embedding_model_name(&self) -> Result<Option<String>> {
+        self.conn
+            .query_row(
+                "SELECT m.model_name
+                 FROM provision_vectors v
+                 JOIN embedding_models m ON m.id = v.model_id
+                 LIMIT 1",
+                [],
+                |row| row.get(0),
+            )
+            .optional()
+            .map_err(Into::into)
+    }
+
     pub fn load_provision_vectors(&self) -> Result<Vec<(i64, Vec<f32>)>> {
         let mut stmt = self
             .conn

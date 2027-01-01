@@ -19,6 +19,9 @@ struct Cli {
     /// Issue catalogue directory.
     #[arg(long, global = true, default_value = "issues")]
     issues: PathBuf,
+    /// Embedding model cache directory. Defaults to `<db parent>/models`.
+    #[arg(long, global = true)]
+    model_cache: Option<PathBuf>,
     #[command(subcommand)]
     command: Command,
 }
@@ -33,6 +36,9 @@ enum Command {
         /// Optional source as-of date (YYYY-MM-DD). Defaults to the current revision.
         #[arg(long)]
         as_of: Option<String>,
+        /// Embedding model name. Search uses the model recorded in the database.
+        #[arg(long, default_value = "cl-nagoya/ruri-v3-310m")]
+        model: String,
     },
     /// Search stored provisions.
     Search {
@@ -52,6 +58,12 @@ enum Command {
         /// Disable issue-vector and provision-vector matching.
         #[arg(long)]
         no_vector: bool,
+        /// Cap provisions expanded from one matched issue. Unset means no cap.
+        #[arg(long)]
+        issue_expand_cap: Option<usize>,
+        /// Require a child issue's own trigger score. Unset keeps parent expansion.
+        #[arg(long)]
+        child_own_threshold: Option<f32>,
     },
     /// Show a stored law or one provision path.
     Show {
@@ -76,6 +88,12 @@ enum Command {
         no_fts: bool,
         #[arg(long)]
         no_vector: bool,
+        /// Cap provisions expanded from one matched issue. Unset means no cap.
+        #[arg(long)]
+        issue_expand_cap: Option<usize>,
+        /// Require a child issue's own trigger score. Unset keeps parent expansion.
+        #[arg(long)]
+        child_own_threshold: Option<f32>,
     },
 }
 
@@ -85,7 +103,8 @@ fn main() -> Result<()> {
         Command::Sync {
             ref laws,
             ref as_of,
-        } => sync(&cli, laws, as_of.as_deref()),
+            ref model,
+        } => sync(&cli, laws, as_of.as_deref(), model),
         Command::Search {
             ref query,
             ref as_of,
@@ -94,6 +113,8 @@ fn main() -> Result<()> {
             no_issues,
             no_fts,
             no_vector,
+            issue_expand_cap,
+            child_own_threshold,
         } => search_cmd(
             &cli,
             query,
@@ -104,6 +125,10 @@ fn main() -> Result<()> {
                 issues: !no_issues,
                 fts: !no_fts,
                 vector: !no_vector,
+            },
+            RankingFlags {
+                issue_expand_cap,
+                child_own_threshold,
             },
         ),
         Command::Show {
@@ -119,6 +144,8 @@ fn main() -> Result<()> {
             no_issues,
             no_fts,
             no_vector,
+            issue_expand_cap,
+            child_own_threshold,
         } => eval_cmd(
             &cli,
             cases,
@@ -128,6 +155,10 @@ fn main() -> Result<()> {
                 issues: !no_issues,
                 fts: !no_fts,
                 vector: !no_vector,
+            },
+            RankingFlags {
+                issue_expand_cap,
+                child_own_threshold,
             },
         ),
     }
@@ -140,11 +171,23 @@ struct SignalFlags {
     vector: bool,
 }
 
-fn model_cache_dir(db: &Path) -> PathBuf {
-    db.parent().unwrap_or_else(|| Path::new(".")).join("models")
+#[derive(Clone, Copy)]
+struct RankingFlags {
+    issue_expand_cap: Option<usize>,
+    child_own_threshold: Option<f32>,
 }
 
-fn sync(cli: &Cli, laws: &str, as_of: Option<&str>) -> Result<()> {
+fn model_cache_dir(cli: &Cli) -> PathBuf {
+    cli.model_cache.clone().unwrap_or_else(|| {
+        cli.db
+            .parent()
+            .unwrap_or_else(|| Path::new("."))
+            .join("models")
+    })
+}
+
+fn sync(cli: &Cli, laws: &str, as_of: Option<&str>, model: &str) -> Result<()> {
+    olk_core::resolve_model(model)?;
     let mut store = Store::open(&cli.db)?;
     let ids: Vec<&str> = laws
         .split(',')
@@ -173,11 +216,8 @@ fn sync(cli: &Cli, laws: &str, as_of: Option<&str>) -> Result<()> {
     } else {
         None
     };
-    index_embeddings(&mut store, catalog.as_ref(), model_cache_dir(&cli.db))?;
-    println!(
-        "embedded provisions and issues with {}",
-        olk_core::DEFAULT_MODEL_NAME
-    );
+    index_embeddings(&mut store, catalog.as_ref(), model_cache_dir(cli), model)?;
+    println!("embedded provisions and issues with {model}");
     Ok(())
 }
 
@@ -188,6 +228,7 @@ fn search_cmd(
     top_k: usize,
     json: bool,
     flags: SignalFlags,
+    ranking: RankingFlags,
 ) -> Result<()> {
     let store = Store::open(&cli.db)?;
     let catalog = load_catalog_if_needed(cli, flags)?;
@@ -203,6 +244,8 @@ fn search_cmd(
             issues_enabled: flags.issues,
             fts_enabled: flags.fts,
             vector_enabled: flags.vector,
+            issue_expand_cap: ranking.issue_expand_cap,
+            child_own_threshold: ranking.child_own_threshold,
         },
     )?;
     if json {
@@ -257,7 +300,14 @@ fn show_cmd(
     Ok(())
 }
 
-fn eval_cmd(cli: &Cli, cases: &Path, top_k: usize, json: bool, flags: SignalFlags) -> Result<()> {
+fn eval_cmd(
+    cli: &Cli,
+    cases: &Path,
+    top_k: usize,
+    json: bool,
+    flags: SignalFlags,
+    ranking: RankingFlags,
+) -> Result<()> {
     let store = Store::open(&cli.db)?;
     let catalog = load_catalog_if_needed(cli, flags)?;
     let vectors = load_vectors_if_needed(&store, cli, flags)?;
@@ -271,6 +321,8 @@ fn eval_cmd(cli: &Cli, cases: &Path, top_k: usize, json: bool, flags: SignalFlag
             issues_enabled: flags.issues,
             fts_enabled: flags.fts,
             vector_enabled: flags.vector,
+            issue_expand_cap: ranking.issue_expand_cap,
+            child_own_threshold: ranking.child_own_threshold,
         },
     )?;
     if json {
@@ -330,7 +382,7 @@ fn load_vectors_if_needed(
     flags: SignalFlags,
 ) -> Result<Option<VectorRuntime>> {
     if flags.vector {
-        Ok(Some(VectorRuntime::load(store, model_cache_dir(&cli.db))?))
+        Ok(Some(VectorRuntime::load(store, model_cache_dir(cli))?))
     } else {
         Ok(None)
     }

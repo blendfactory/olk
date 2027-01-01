@@ -10,7 +10,7 @@ use std::collections::{HashMap, HashSet};
 const ISSUE_VECTOR_TOP: usize = 12;
 const PROVISION_VECTOR_TOP: usize = 80;
 const FTS_TOP: usize = 80;
-/// Maximum provisions expanded from one matched issue.
+/// Optional expansion cap. The default search path leaves this unset.
 pub const ISSUE_EXPAND_CAP: usize = 2;
 
 #[derive(Clone, Debug)]
@@ -21,6 +21,11 @@ pub struct SearchOptions {
     pub issues_enabled: bool,
     pub fts_enabled: bool,
     pub vector_enabled: bool,
+    /// Maximum provisions expanded from one matched issue. `None` means no cap.
+    pub issue_expand_cap: Option<usize>,
+    /// When set, a child issue is expanded only if its own trigger score meets
+    /// this threshold. `None` restores parent-match expansion.
+    pub child_own_threshold: Option<f32>,
 }
 
 pub fn search(
@@ -42,12 +47,13 @@ pub fn search(
     if options.issues_enabled {
         if let Some(catalog) = issues {
             let mut ranked = Vec::new();
-            for m in catalog.match_query(&options.query) {
+            for m in catalog.match_query_with(&options.query, options.child_own_threshold) {
                 expand_issue(
                     catalog,
                     &m.issue_id,
                     m.score,
                     &by_key,
+                    options.issue_expand_cap,
                     &mut ranked,
                     &mut matched_issues,
                 );
@@ -95,6 +101,7 @@ pub fn search(
                     &issue_id,
                     score,
                     &by_key,
+                    options.issue_expand_cap,
                     &mut ranked,
                     &mut matched_issues,
                 );
@@ -166,6 +173,7 @@ fn expand_issue(
     issue_id: &str,
     score: f32,
     by_key: &HashMap<(String, String), &StoredProvision>,
+    cap: Option<usize>,
     ranked: &mut Vec<((String, String), f32)>,
     matched_issues: &mut HashMap<(String, String), HashSet<String>>,
 ) {
@@ -173,13 +181,16 @@ fn expand_issue(
         return;
     };
     let mut provisions: Vec<_> = issue.provisions.iter().collect();
-    provisions.sort_by(|a, b| {
-        role_weight(&b.role)
-            .partial_cmp(&role_weight(&a.role))
-            .unwrap_or(std::cmp::Ordering::Equal)
-            .then_with(|| a.path.cmp(&b.path))
-    });
-    for provision in provisions.into_iter().take(ISSUE_EXPAND_CAP) {
+    if cap.is_some() {
+        provisions.sort_by(|a, b| {
+            role_weight(&b.role)
+                .partial_cmp(&role_weight(&a.role))
+                .unwrap_or(std::cmp::Ordering::Equal)
+                .then_with(|| a.path.cmp(&b.path))
+        });
+    }
+    let limit = cap.unwrap_or(usize::MAX);
+    for provision in provisions.into_iter().take(limit) {
         let key = (provision.law_id.clone(), provision.path.clone());
         if !by_key.contains_key(&key) {
             continue;

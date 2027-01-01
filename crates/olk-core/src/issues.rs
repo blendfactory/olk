@@ -6,8 +6,8 @@ use std::fs;
 use std::path::Path;
 
 const MATCH_THRESHOLD: f32 = 0.36;
-/// A child is expanded only when its own trigger score reaches this value.
-/// A parent match alone is not enough.
+const PARENT_CHILD_FACTOR: f32 = 0.85;
+/// Default child-own threshold used when parent inheritance is disabled.
 pub const CHILD_OWN_THRESHOLD: f32 = 0.36;
 
 #[derive(Clone, Debug, Deserialize)]
@@ -43,6 +43,21 @@ pub struct IssueMatch {
 
 impl IssueCatalog {
     pub fn match_query(&self, query: &str) -> Vec<IssueMatch> {
+        self.match_query_with(query, None)
+    }
+
+    /// Match issues for a query.
+    ///
+    /// `child_own_threshold`:
+    /// - `None` (default): a parent match also expands its children, scored as
+    ///   the greater of the child's own score and `0.85` times the parent score.
+    /// - `Some(threshold)`: a child is matched only when its own trigger score
+    ///   reaches `threshold`. A parent match alone is not enough.
+    pub fn match_query_with(
+        &self,
+        query: &str,
+        child_own_threshold: Option<f32>,
+    ) -> Vec<IssueMatch> {
         let mut scores: HashMap<String, f32> = HashMap::new();
         for issue in &self.issues {
             scores.insert(issue.id.clone(), score_issue(query, issue));
@@ -53,13 +68,30 @@ impl IssueCatalog {
                 matched_ids.insert(issue.id.clone());
             }
         }
-        for issue in &self.issues {
-            if issue.parent.is_none() {
-                continue;
+        match child_own_threshold {
+            None => {
+                for issue in &self.issues {
+                    if let Some(parent) = &issue.parent {
+                        let parent_score = *scores.get(parent).unwrap_or(&0.0);
+                        if parent_score >= MATCH_THRESHOLD {
+                            let boosted = (parent_score * PARENT_CHILD_FACTOR)
+                                .max(*scores.get(&issue.id).unwrap_or(&0.0));
+                            scores.insert(issue.id.clone(), boosted);
+                            matched_ids.insert(issue.id.clone());
+                        }
+                    }
+                }
             }
-            let own = *scores.get(&issue.id).unwrap_or(&0.0);
-            if own >= CHILD_OWN_THRESHOLD {
-                matched_ids.insert(issue.id.clone());
+            Some(threshold) => {
+                for issue in &self.issues {
+                    if issue.parent.is_none() {
+                        continue;
+                    }
+                    let own = *scores.get(&issue.id).unwrap_or(&0.0);
+                    if own >= threshold {
+                        matched_ids.insert(issue.id.clone());
+                    }
+                }
             }
         }
         let mut matches: Vec<IssueMatch> = matched_ids
@@ -152,7 +184,33 @@ mod tests {
     use super::{score_issue, IssueCatalog, IssueRecord};
 
     #[test]
-    fn parent_match_does_not_expand_unrelated_child() {
+    fn parent_match_expands_child_by_default() {
+        let catalog = parent_child_catalog();
+        let matched: Vec<_> = catalog
+            .match_query("自宅を訪問して販売する営業をする")
+            .into_iter()
+            .map(|m| m.issue_id)
+            .collect();
+        assert!(matched.contains(&"parent".to_string()));
+        assert!(matched.contains(&"child".to_string()));
+    }
+
+    #[test]
+    fn child_own_threshold_blocks_parent_only_expansion() {
+        let catalog = parent_child_catalog();
+        let matched: Vec<_> = catalog
+            .match_query_with(
+                "自宅を訪問して販売する営業をする",
+                Some(super::CHILD_OWN_THRESHOLD),
+            )
+            .into_iter()
+            .map(|m| m.issue_id)
+            .collect();
+        assert!(matched.contains(&"parent".to_string()));
+        assert!(!matched.contains(&"child".to_string()));
+    }
+
+    fn parent_child_catalog() -> IssueCatalog {
         let parent = IssueRecord {
             id: "parent".into(),
             title: "parent".into(),
@@ -169,16 +227,9 @@ mod tests {
             provisions: vec![],
             parent: Some("parent".into()),
         };
-        let catalog = IssueCatalog {
+        IssueCatalog {
             issues: vec![parent, child],
-        };
-        let matched: Vec<_> = catalog
-            .match_query("自宅を訪問して販売する営業をする")
-            .into_iter()
-            .map(|m| m.issue_id)
-            .collect();
-        assert!(matched.contains(&"parent".to_string()));
-        assert!(!matched.contains(&"child".to_string()));
+        }
     }
 
     #[test]

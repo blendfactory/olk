@@ -35,21 +35,29 @@ authoritative legal text.
 
 ### Model
 
-OLK uses `intfloat/multilingual-e5-base` through `fastembed` and ONNX Runtime.
+OLK uses `cl-nagoya/ruri-v3-310m` as the default embedding model. The runtime is
+`fastembed` and ONNX Runtime. Built-in multilingual models remain selectable
+with `olk sync --model`.
 
-This model is chosen because:
+The default was changed after a local comparison on the development set and
+holdout v1. `ruri-v3-310m` raised must recall relative to
+`intfloat/multilingual-e5-base`. `intfloat/multilingual-e5-large` and
+`BAAI/bge-m3` did not. The comparison is recorded in
+`eval/results/2027-01-01-embedding-models.md`.
 
-- It is open-weight and multilingual, including Japanese.
-- `fastembed` exposes it as a local model with `query:` and `passage:` prompts.
-- The base size is a practical compromise between Japanese retrieval quality
-  and CPU indexing time for a few thousand short provisions.
-- Query-time inference needs no network after the model is cached.
+`ruri-v3-310m` is chosen as the current default because:
 
-`intfloat/multilingual-e5-small` would be faster but weaker on paraphrase.
-`intfloat/multilingual-e5-large` and `BAAI/bge-m3` are stronger candidates for a
-later comparison, but they download and run more slowly for this first
-measurement. The selected model name, dimension, and runtime crate version are
-stored in SQLite.
+- It is open-weight and Apache-2.0 licensed.
+- It can run locally from an ONNX export plus the original tokenizer.
+- Official retrieval prefixes are `検索クエリ: ` and `検索文書: `.
+- The current corpus and evaluation queries are Japanese.
+
+The model is a retrieval component, not a core schema assumption. A later
+jurisdiction can select `intfloat/multilingual-e5-base` or another recorded
+model. `fastembed` does not ship Ruri, so OLK loads the Apache-2.0 ONNX file
+from `onnx-community/ruri-v3-310m-ONNX` and the tokenizer files from
+`cl-nagoya/ruri-v3-310m`. The selected model name, dimension, and runtime crate
+version are stored in SQLite.
 
 The model files are cached under `.olk/models/`, which is gitignored. `olk sync`
 may download the model. Later `search` and `eval` runs use the cache only.
@@ -91,10 +99,10 @@ The lists are combined with reciprocal rank fusion:
 score(d) = Σ 1 / (60 + rank_i(d))
 ```
 
-Issue expansion uses the same provision links and role ordering as ADR 0008.
-A matched issue expands at most two provisions, preferring `primary` over
-`related` and `exception`. A child issue is expanded only when its own trigger
-score meets the match threshold. A parent match alone does not expand children.
+Issue expansion uses the same provision links and parent-child scoring as
+ADR 0008. By default a matched issue expands every linked provision, and a
+parent match also expands its children. `--issue-expand-cap` and
+`--child-own-threshold` remain available as optional ranking controls.
 `--no-fts`, `--no-issues`, and `--no-vector` disable each signal so ablations
 can be measured. `--no-issues` disables trigger matching only. Vector issue
 matching is part of `--no-vector`.
@@ -150,8 +158,8 @@ multilingual or language-specific model recorded in the same provenance table.
 
 ## Reversibility and migration notes
 
-Vectors can be deleted and rebuilt with `olk sync`. Replacing e5-base with
-e5-large, bge-m3, or another model requires a new embedding pass and a new
-model record. Moving from blobs to `sqlite-vec` is a storage change only.
+Vectors can be deleted and rebuilt with `olk sync`. Replacing the default
+model requires a new embedding pass and a new model record. Search loads the
+model name stored with the vectors. Moving from blobs to `sqlite-vec` is a storage change only.
 Disabling `--no-vector` restores the ADR 0008 ranking inputs, now fused by
 reciprocal rank rather than the earlier weighted sum.
