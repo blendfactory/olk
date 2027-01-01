@@ -1,12 +1,15 @@
+use crate::embed::VectorRuntime;
 use crate::error::Result;
 use crate::issues::{role_weight, IssueCatalog};
 use crate::model::{SearchHit, SearchResponse};
 use crate::store::{Store, StoredProvision};
 use crate::text::{fts_or_query, snippet};
+use crate::vector::{cosine, rrf_fuse, RRF_K};
 use std::collections::{HashMap, HashSet};
 
-const ISSUE_WEIGHT: f32 = 0.72;
-const FTS_WEIGHT: f32 = 0.28;
+const ISSUE_VECTOR_TOP: usize = 12;
+const PROVISION_VECTOR_TOP: usize = 80;
+const FTS_TOP: usize = 80;
 
 #[derive(Clone, Debug)]
 pub struct SearchOptions {
@@ -14,11 +17,14 @@ pub struct SearchOptions {
     pub as_of: Option<String>,
     pub top_k: usize,
     pub issues_enabled: bool,
+    pub fts_enabled: bool,
+    pub vector_enabled: bool,
 }
 
 pub fn search(
     store: &Store,
     issues: Option<&IssueCatalog>,
+    vectors: Option<&VectorRuntime>,
     options: &SearchOptions,
 ) -> Result<SearchResponse> {
     let corpus = store.load_search_corpus(options.as_of.as_deref())?;
@@ -28,63 +34,96 @@ pub fn search(
         .map(|p| ((p.law_id.clone(), p.path.clone()), p))
         .collect();
 
-    let mut scores: HashMap<(String, String), f32> = HashMap::new();
+    let mut lists: Vec<Vec<(String, String)>> = Vec::new();
     let mut matched_issues: HashMap<(String, String), HashSet<String>> = HashMap::new();
 
     if options.issues_enabled {
         if let Some(catalog) = issues {
+            let mut ranked = Vec::new();
             for m in catalog.match_query(&options.query) {
-                let Some(issue) = catalog.get(&m.issue_id) else {
+                expand_issue(
+                    catalog,
+                    &m.issue_id,
+                    m.score,
+                    &by_key,
+                    &mut ranked,
+                    &mut matched_issues,
+                );
+            }
+            ranked.sort_by(|a, b| b.1.partial_cmp(&a.1).unwrap_or(std::cmp::Ordering::Equal));
+            lists.push(dedup_keys(ranked.into_iter().map(|(k, _)| k).collect()));
+        }
+    }
+
+    if options.fts_enabled {
+        if let Some(match_query) = fts_or_query(&options.query, 48) {
+            let mut fts = store.fts_scores(&match_query, options.as_of.as_deref())?;
+            fts.sort_by(|a, b| b.1.partial_cmp(&a.1).unwrap_or(std::cmp::Ordering::Equal));
+            let mut keys = Vec::new();
+            for (id, _) in fts.into_iter().take(FTS_TOP) {
+                let Some(provision) = by_id.get(&id) else {
                     continue;
                 };
-                for provision in &issue.provisions {
-                    let key = (provision.law_id.clone(), provision.path.clone());
-                    if !by_key.contains_key(&key) {
-                        continue;
-                    }
-                    let add = m.score * role_weight(&provision.role);
-                    let entry = scores.entry(key.clone()).or_insert(0.0);
-                    *entry = (*entry).max(ISSUE_WEIGHT * add);
-                    matched_issues
-                        .entry(key)
-                        .or_default()
-                        .insert(m.issue_id.clone());
+                if provision.level == "article" {
+                    continue;
                 }
+                keys.push((provision.law_id.clone(), provision.path.clone()));
             }
+            lists.push(keys);
         }
     }
 
-    if let Some(match_query) = fts_or_query(&options.query, 48) {
-        let fts = store.fts_scores(&match_query, options.as_of.as_deref())?;
-        let max = fts
-            .iter()
-            .map(|(_, score)| *score)
-            .fold(0.0f32, f32::max)
-            .max(1e-6);
-        for (id, raw) in fts {
-            let Some(provision) = by_id.get(&id) else {
+    if options.vector_enabled {
+        let runtime = vectors.ok_or_else(|| {
+            crate::error::Error::msg("vector search requested but no embedding runtime was loaded")
+        })?;
+        let query_vec = runtime.embedder.embed_query(&options.query)?;
+
+        if let Some(catalog) = issues {
+            let mut issue_scores: Vec<(String, f32)> = runtime
+                .issues
+                .iter()
+                .map(|(id, vector)| (id.clone(), cosine(&query_vec, vector)))
+                .collect();
+            issue_scores.sort_by(|a, b| b.1.partial_cmp(&a.1).unwrap_or(std::cmp::Ordering::Equal));
+            let mut ranked = Vec::new();
+            for (issue_id, score) in issue_scores.into_iter().take(ISSUE_VECTOR_TOP) {
+                expand_issue(
+                    catalog,
+                    &issue_id,
+                    score,
+                    &by_key,
+                    &mut ranked,
+                    &mut matched_issues,
+                );
+            }
+            ranked.sort_by(|a, b| b.1.partial_cmp(&a.1).unwrap_or(std::cmp::Ordering::Equal));
+            lists.push(dedup_keys(ranked.into_iter().map(|(k, _)| k).collect()));
+        }
+
+        let mut provision_scores: Vec<((String, String), f32)> = Vec::new();
+        for (id, vector) in &runtime.provisions {
+            let Some(provision) = by_id.get(id) else {
                 continue;
             };
-            if provision.level == "article" {
-                continue;
-            }
-            let key = (provision.law_id.clone(), provision.path.clone());
-            let entry = scores.entry(key).or_insert(0.0);
-            *entry += FTS_WEIGHT * (raw / max);
+            provision_scores.push((
+                (provision.law_id.clone(), provision.path.clone()),
+                cosine(&query_vec, vector),
+            ));
         }
+        provision_scores.sort_by(|a, b| b.1.partial_cmp(&a.1).unwrap_or(std::cmp::Ordering::Equal));
+        lists.push(
+            provision_scores
+                .into_iter()
+                .take(PROVISION_VECTOR_TOP)
+                .map(|(k, _)| k)
+                .collect(),
+        );
     }
 
-    let mut ranked: Vec<((String, String), f32)> = scores.into_iter().collect();
-    ranked.sort_by(|a, b| {
-        b.1.partial_cmp(&a.1)
-            .unwrap_or(std::cmp::Ordering::Equal)
-            .then_with(|| a.0 .0.cmp(&b.0 .0))
-            .then_with(|| a.0 .1.cmp(&b.0 .1))
-    });
-    ranked.truncate(options.top_k.max(1));
-
+    let fused = rrf_fuse(&lists, RRF_K);
     let mut hits = Vec::new();
-    for (idx, (key, score)) in ranked.into_iter().enumerate() {
+    for (idx, (key, score)) in fused.into_iter().take(options.top_k.max(1)).enumerate() {
         let Some(provision) = by_key.get(&key) else {
             continue;
         };
@@ -114,6 +153,43 @@ pub fn search(
         as_of: options.as_of.clone(),
         top_k: options.top_k,
         issues_enabled: options.issues_enabled,
+        fts_enabled: options.fts_enabled,
+        vector_enabled: options.vector_enabled,
         hits,
     })
+}
+
+fn expand_issue(
+    catalog: &IssueCatalog,
+    issue_id: &str,
+    score: f32,
+    by_key: &HashMap<(String, String), &StoredProvision>,
+    ranked: &mut Vec<((String, String), f32)>,
+    matched_issues: &mut HashMap<(String, String), HashSet<String>>,
+) {
+    let Some(issue) = catalog.get(issue_id) else {
+        return;
+    };
+    for provision in &issue.provisions {
+        let key = (provision.law_id.clone(), provision.path.clone());
+        if !by_key.contains_key(&key) {
+            continue;
+        }
+        ranked.push((key.clone(), score * role_weight(&provision.role)));
+        matched_issues
+            .entry(key)
+            .or_default()
+            .insert(issue_id.to_string());
+    }
+}
+
+fn dedup_keys(keys: Vec<(String, String)>) -> Vec<(String, String)> {
+    let mut seen = HashSet::new();
+    let mut out = Vec::new();
+    for key in keys {
+        if seen.insert(key.clone()) {
+            out.push(key);
+        }
+    }
+    out
 }

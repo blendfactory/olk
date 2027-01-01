@@ -85,9 +85,10 @@ required.
 ## Current status
 
 OLK now includes a minimal local search path: e-Gov ingest, SQLite storage,
-provision search, and evaluation. The broader domain model, public API, MCP
-server, and CI are not implemented yet. See
-[ADR 0008](docs/adr/0008-use-sqlite-for-minimal-provision-search.md).
+provision search, local semantic retrieval, and evaluation. The broader domain
+model, public API, MCP server, and CI are not implemented yet. See
+[ADR 0008](docs/adr/0008-use-sqlite-for-minimal-provision-search.md) and
+[ADR 0009](docs/adr/0009-add-local-semantic-retrieval.md).
 
 ## Build, sync, search, and evaluate
 
@@ -99,9 +100,12 @@ cargo build --release
 ./target/release/olk eval --cases eval/cases --top-k 10
 ```
 
-The default database path is `.olk/olk.db`. Search loads issue triggers from
-`issues/` unless `--no-issues` is set. `--json` prints machine-readable output.
-Search results are cited provision candidates, not determinations of legality.
+The default database path is `.olk/olk.db`. `olk sync` also downloads the local
+embedding model into `.olk/models/` and stores vectors in the same database.
+Search combines FTS, issue triggers, and vectors unless `--no-fts`,
+`--no-issues`, or `--no-vector` is set. `--json` prints machine-readable
+output. Search results are cited provision candidates, not determinations of
+legality.
 
 ## Documentation
 

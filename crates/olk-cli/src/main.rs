@@ -1,5 +1,6 @@
 use anyhow::{Context, Result};
 use clap::{Parser, Subcommand};
+use olk_core::embed::{index_embeddings, VectorRuntime};
 use olk_core::eval::{run_eval, EvalOptions};
 use olk_core::issues::load_issues;
 use olk_core::search::{search, SearchOptions};
@@ -24,7 +25,7 @@ struct Cli {
 
 #[derive(Subcommand, Debug)]
 enum Command {
-    /// Fetch laws from e-Gov API v2 and store provision rows.
+    /// Fetch laws from e-Gov API v2, store provisions, and build embeddings.
     Sync {
         /// Comma-separated e-Gov law identifiers.
         #[arg(long)]
@@ -45,6 +46,12 @@ enum Command {
         /// Disable issue-trigger matching.
         #[arg(long)]
         no_issues: bool,
+        /// Disable FTS5 full-text matching.
+        #[arg(long)]
+        no_fts: bool,
+        /// Disable issue-vector and provision-vector matching.
+        #[arg(long)]
+        no_vector: bool,
     },
     /// Show a stored law or one provision path.
     Show {
@@ -65,20 +72,40 @@ enum Command {
         json: bool,
         #[arg(long)]
         no_issues: bool,
+        #[arg(long)]
+        no_fts: bool,
+        #[arg(long)]
+        no_vector: bool,
     },
 }
 
 fn main() -> Result<()> {
     let cli = Cli::parse();
     match cli.command {
-        Command::Sync { laws, as_of } => sync(&cli.db, &laws, as_of.as_deref()),
+        Command::Sync {
+            ref laws,
+            ref as_of,
+        } => sync(&cli, laws, as_of.as_deref()),
         Command::Search {
             ref query,
             ref as_of,
             top_k,
             json,
             no_issues,
-        } => search_cmd(&cli, query, as_of.clone(), top_k, json, no_issues),
+            no_fts,
+            no_vector,
+        } => search_cmd(
+            &cli,
+            query,
+            as_of.clone(),
+            top_k,
+            json,
+            SignalFlags {
+                issues: !no_issues,
+                fts: !no_fts,
+                vector: !no_vector,
+            },
+        ),
         Command::Show {
             ref law_id,
             ref path,
@@ -90,12 +117,35 @@ fn main() -> Result<()> {
             top_k,
             json,
             no_issues,
-        } => eval_cmd(&cli, cases, top_k, json, no_issues),
+            no_fts,
+            no_vector,
+        } => eval_cmd(
+            &cli,
+            cases,
+            top_k,
+            json,
+            SignalFlags {
+                issues: !no_issues,
+                fts: !no_fts,
+                vector: !no_vector,
+            },
+        ),
     }
 }
 
-fn sync(db: &Path, laws: &str, as_of: Option<&str>) -> Result<()> {
-    let mut store = Store::open(db)?;
+#[derive(Clone, Copy)]
+struct SignalFlags {
+    issues: bool,
+    fts: bool,
+    vector: bool,
+}
+
+fn model_cache_dir(db: &Path) -> PathBuf {
+    db.parent().unwrap_or_else(|| Path::new(".")).join("models")
+}
+
+fn sync(cli: &Cli, laws: &str, as_of: Option<&str>) -> Result<()> {
+    let mut store = Store::open(&cli.db)?;
     let ids: Vec<&str> = laws
         .split(',')
         .map(str::trim)
@@ -117,6 +167,17 @@ fn sync(db: &Path, laws: &str, as_of: Option<&str>) -> Result<()> {
             batch.source.content_sha256
         );
     }
+    let issues_dir = resolve_dir(&cli.issues);
+    let catalog = if issues_dir.is_dir() {
+        Some(load_issues(&issues_dir)?)
+    } else {
+        None
+    };
+    index_embeddings(&mut store, catalog.as_ref(), model_cache_dir(&cli.db))?;
+    println!(
+        "embedded provisions and issues with {}",
+        olk_core::DEFAULT_MODEL_NAME
+    );
     Ok(())
 }
 
@@ -126,22 +187,22 @@ fn search_cmd(
     as_of: Option<String>,
     top_k: usize,
     json: bool,
-    no_issues: bool,
+    flags: SignalFlags,
 ) -> Result<()> {
     let store = Store::open(&cli.db)?;
-    let catalog = if no_issues {
-        None
-    } else {
-        Some(load_issues(resolve_dir(&cli.issues))?)
-    };
+    let catalog = load_catalog_if_needed(cli, flags)?;
+    let vectors = load_vectors_if_needed(&store, cli, flags)?;
     let response = search(
         &store,
         catalog.as_ref(),
+        vectors.as_ref(),
         &SearchOptions {
             query: query.to_string(),
             as_of,
             top_k,
-            issues_enabled: !no_issues,
+            issues_enabled: flags.issues,
+            fts_enabled: flags.fts,
+            vector_enabled: flags.vector,
         },
     )?;
     if json {
@@ -196,20 +257,20 @@ fn show_cmd(
     Ok(())
 }
 
-fn eval_cmd(cli: &Cli, cases: &Path, top_k: usize, json: bool, no_issues: bool) -> Result<()> {
+fn eval_cmd(cli: &Cli, cases: &Path, top_k: usize, json: bool, flags: SignalFlags) -> Result<()> {
     let store = Store::open(&cli.db)?;
-    let catalog = if no_issues {
-        None
-    } else {
-        Some(load_issues(resolve_dir(&cli.issues))?)
-    };
+    let catalog = load_catalog_if_needed(cli, flags)?;
+    let vectors = load_vectors_if_needed(&store, cli, flags)?;
     let report = run_eval(
         &store,
         catalog.as_ref(),
+        vectors.as_ref(),
         &EvalOptions {
             cases_dir: resolve_dir(cases).to_string_lossy().to_string(),
             top_k,
-            issues_enabled: !no_issues,
+            issues_enabled: flags.issues,
+            fts_enabled: flags.fts,
+            vector_enabled: flags.vector,
         },
     )?;
     if json {
@@ -217,9 +278,11 @@ fn eval_cmd(cli: &Cli, cases: &Path, top_k: usize, json: bool, no_issues: bool) 
         return Ok(());
     }
     println!(
-        "eval top-k={} issues={}",
+        "eval top-k={} issues={} fts={} vector={}",
         report.top_k,
-        if report.issues_enabled { "on" } else { "off" }
+        on_off(report.issues_enabled),
+        on_off(report.fts_enabled),
+        on_off(report.vector_enabled)
     );
     println!(
         "{:<12} {:>10} {:>10}  missed must",
@@ -251,6 +314,34 @@ fn eval_cmd(cli: &Cli, cases: &Path, top_k: usize, json: bool, no_issues: bool) 
         report.overall.should_total
     );
     Ok(())
+}
+
+fn load_catalog_if_needed(cli: &Cli, flags: SignalFlags) -> Result<Option<olk_core::IssueCatalog>> {
+    if flags.issues || flags.vector {
+        Ok(Some(load_issues(resolve_dir(&cli.issues))?))
+    } else {
+        Ok(None)
+    }
+}
+
+fn load_vectors_if_needed(
+    store: &Store,
+    cli: &Cli,
+    flags: SignalFlags,
+) -> Result<Option<VectorRuntime>> {
+    if flags.vector {
+        Ok(Some(VectorRuntime::load(store, model_cache_dir(&cli.db))?))
+    } else {
+        Ok(None)
+    }
+}
+
+fn on_off(value: bool) -> &'static str {
+    if value {
+        "on"
+    } else {
+        "off"
+    }
 }
 
 fn format_recall(found: usize, total: usize) -> String {

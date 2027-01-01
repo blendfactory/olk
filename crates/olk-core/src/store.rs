@@ -100,6 +100,27 @@ impl Store {
                 law_title,
                 tokenize = 'trigram'
             );
+
+            CREATE TABLE IF NOT EXISTS embedding_models (
+                id INTEGER PRIMARY KEY,
+                model_name TEXT NOT NULL,
+                runtime_version TEXT NOT NULL,
+                dim INTEGER NOT NULL,
+                created_at TEXT NOT NULL
+            );
+
+            CREATE TABLE IF NOT EXISTS provision_vectors (
+                provision_id INTEGER PRIMARY KEY,
+                model_id INTEGER NOT NULL REFERENCES embedding_models(id),
+                embedding BLOB NOT NULL
+            );
+
+            CREATE TABLE IF NOT EXISTS issue_vectors (
+                issue_id TEXT PRIMARY KEY,
+                model_id INTEGER NOT NULL REFERENCES embedding_models(id),
+                text_sha256 TEXT NOT NULL,
+                embedding BLOB NOT NULL
+            );
             "#,
         )?;
         Ok(())
@@ -118,6 +139,12 @@ impl Store {
         let tx = self.conn.transaction()?;
         tx.execute(
             "DELETE FROM provision_fts WHERE rowid IN (
+                SELECT id FROM provisions WHERE law_id = ?1 AND law_revision_id = ?2
+            )",
+            params![batch.revision.law_id, batch.revision.law_revision_id],
+        )?;
+        tx.execute(
+            "DELETE FROM provision_vectors WHERE provision_id IN (
                 SELECT id FROM provisions WHERE law_id = ?1 AND law_revision_id = ?2
             )",
             params![batch.revision.law_id, batch.revision.law_revision_id],
@@ -373,6 +400,116 @@ impl Store {
             provisions: selected,
         })
     }
+
+    pub fn upsert_embedding_model(
+        &self,
+        model_name: &str,
+        runtime_version: &str,
+        dim: usize,
+    ) -> Result<i64> {
+        if let Some(id) = self
+            .conn
+            .query_row(
+                "SELECT id FROM embedding_models
+                 WHERE model_name = ?1 AND runtime_version = ?2 AND dim = ?3
+                 ORDER BY id DESC LIMIT 1",
+                params![model_name, runtime_version, dim as i64],
+                |row| row.get(0),
+            )
+            .optional()?
+        {
+            return Ok(id);
+        }
+        self.conn.execute(
+            "INSERT INTO embedding_models (model_name, runtime_version, dim, created_at)
+             VALUES (?1, ?2, ?3, ?4)",
+            params![model_name, runtime_version, dim as i64, chrono_like_now()],
+        )?;
+        Ok(self.conn.last_insert_rowid())
+    }
+
+    pub fn replace_provision_vectors<'a>(
+        &mut self,
+        model_id: i64,
+        rows: impl Iterator<Item = (i64, &'a [f32])>,
+    ) -> Result<()> {
+        let tx = self.conn.transaction()?;
+        tx.execute("DELETE FROM provision_vectors", [])?;
+        {
+            let mut stmt = tx.prepare(
+                "INSERT INTO provision_vectors (provision_id, model_id, embedding)
+                 VALUES (?1, ?2, ?3)",
+            )?;
+            for (id, vector) in rows {
+                stmt.execute(params![id, model_id, crate::vector::encode_f32(vector)])?;
+            }
+        }
+        tx.commit()?;
+        Ok(())
+    }
+
+    pub fn replace_issue_vectors<'a>(
+        &mut self,
+        model_id: i64,
+        rows: impl Iterator<Item = (&'a str, &'a str, &'a [f32])>,
+    ) -> Result<()> {
+        let tx = self.conn.transaction()?;
+        tx.execute("DELETE FROM issue_vectors", [])?;
+        {
+            let mut stmt = tx.prepare(
+                "INSERT INTO issue_vectors (issue_id, model_id, text_sha256, embedding)
+                 VALUES (?1, ?2, ?3, ?4)",
+            )?;
+            for (issue_id, text, vector) in rows {
+                stmt.execute(params![
+                    issue_id,
+                    model_id,
+                    hex_sha256(text.as_bytes()),
+                    crate::vector::encode_f32(vector)
+                ])?;
+            }
+        }
+        tx.commit()?;
+        Ok(())
+    }
+
+    pub fn load_provision_vectors(&self) -> Result<Vec<(i64, Vec<f32>)>> {
+        let mut stmt = self
+            .conn
+            .prepare("SELECT provision_id, embedding FROM provision_vectors")?;
+        let rows = stmt.query_map([], |row| {
+            let id: i64 = row.get(0)?;
+            let blob: Vec<u8> = row.get(1)?;
+            Ok((id, crate::vector::decode_f32(&blob)))
+        })?;
+        let mut out = Vec::new();
+        for row in rows {
+            out.push(row?);
+        }
+        Ok(out)
+    }
+
+    pub fn load_issue_vectors(&self) -> Result<Vec<(String, Vec<f32>)>> {
+        let mut stmt = self
+            .conn
+            .prepare("SELECT issue_id, embedding FROM issue_vectors")?;
+        let rows = stmt.query_map([], |row| {
+            let id: String = row.get(0)?;
+            let blob: Vec<u8> = row.get(1)?;
+            Ok((id, crate::vector::decode_f32(&blob)))
+        })?;
+        let mut out = Vec::new();
+        for row in rows {
+            out.push(row?);
+        }
+        Ok(out)
+    }
+}
+
+fn chrono_like_now() -> String {
+    // Retrieval timestamps elsewhere are RFC 3339; this local index timestamp
+    // only needs to be monotonic enough for provenance of a rebuild.
+    format!("{:?}", std::time::SystemTime::now())
 }
 
 pub fn hex_sha256(bytes: &[u8]) -> String {

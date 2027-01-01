@@ -67,6 +67,8 @@ pub struct SearchResponse {
     pub as_of: Option<String>,
     pub top_k: usize,
     pub issues_enabled: bool,
+    pub fts_enabled: bool,
+    pub vector_enabled: bool,
     pub hits: Vec<SearchHit>,
 }
 

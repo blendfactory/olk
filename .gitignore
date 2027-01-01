@@ -1,4 +1,5 @@
 .cache/egov/
 .olk/
+.fastembed_cache/
 target/
 

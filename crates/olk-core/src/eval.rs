@@ -1,3 +1,4 @@
+use crate::embed::VectorRuntime;
 use crate::error::{Error, Result};
 use crate::issues::IssueCatalog;
 use crate::metrics::{case_recall, RecallCounts};
@@ -33,6 +34,8 @@ pub struct EvalOptions {
     pub cases_dir: String,
     pub top_k: usize,
     pub issues_enabled: bool,
+    pub fts_enabled: bool,
+    pub vector_enabled: bool,
 }
 
 #[derive(Clone, Debug, Serialize)]
@@ -52,6 +55,8 @@ pub struct EvalCaseResult {
 pub struct EvalReport {
     pub top_k: usize,
     pub issues_enabled: bool,
+    pub fts_enabled: bool,
+    pub vector_enabled: bool,
     pub cases: Vec<EvalCaseResult>,
     pub overall: RecallCounts,
     pub overall_must_recall: Option<f32>,
@@ -61,6 +66,7 @@ pub struct EvalReport {
 pub fn run_eval(
     store: &Store,
     issues: Option<&IssueCatalog>,
+    vectors: Option<&VectorRuntime>,
     options: &EvalOptions,
 ) -> Result<EvalReport> {
     let cases = load_cases(Path::new(&options.cases_dir))?;
@@ -71,11 +77,14 @@ pub fn run_eval(
         let response = search(
             store,
             issues,
+            vectors,
             &SearchOptions {
                 query: case.scenario.clone(),
                 as_of: case.as_of.clone(),
                 top_k: options.top_k,
                 issues_enabled: options.issues_enabled,
+                fts_enabled: options.fts_enabled,
+                vector_enabled: options.vector_enabled,
             },
         )?;
         let retrieved: Vec<(String, String)> = response
@@ -117,6 +126,8 @@ pub fn run_eval(
     Ok(EvalReport {
         top_k: options.top_k,
         issues_enabled: options.issues_enabled,
+        fts_enabled: options.fts_enabled,
+        vector_enabled: options.vector_enabled,
         overall_must_recall: overall.must_recall(),
         overall_should_recall: overall.should_recall(),
         overall,

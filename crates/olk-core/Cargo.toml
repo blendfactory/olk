@@ -13,3 +13,4 @@ serde_yaml.workspace = true
 sha2.workspace = true
 thiserror.workspace = true
 unicode-normalization.workspace = true
+fastembed.workspace = true
