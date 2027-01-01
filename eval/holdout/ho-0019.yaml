@@ -1,0 +1,32 @@
+id: ho-0019
+split: holdout
+scenario: |
+  【セキュリティ監視・インシデント対応 運用仕様】
+  ・会員データベースと問い合わせ管理システムへのアクセスログを常時監視し、不審なアクセスを検知したらアラートを出す。
+  ・アラートが出た場合は、運用担当者が影響範囲を調査し、セキュリティ責任者に報告する。
+  ・調査結果に応じて、関係部署への連絡、システムの停止やパスワードの再設定、利用者への案内を行う手順を定める。
+  ・問い合わせ管理システムには、会員が問い合わせ時に入力した氏名、連絡先、相談内容が保存されている。
+as_of: 2026-12-31
+expected:
+  provisions:
+    - law_id: 415AC0000000057
+      path: art26/para1
+      level: must
+    - law_id: 415AC0000000057
+      path: art26/para2
+      level: must
+    - law_id: 415AC0000000057
+      path: art23/para1
+      level: should
+  issues:
+    - appi-leak-report
+    - appi-leak-notice
+  # issues_text:
+  #   - 会員情報の漏えい等が疑われる場合の個人情報保護委員会への報告
+  #   - 漏えい等が疑われる場合の本人への通知
+source:
+  kind: manual
+  url: https://www.ppc.go.jp/personalinfo/legal/guidelines_tsusoku/
+  # ガイドライン（通則編）3-5 個人データの漏えい等の報告等（法第26条関係）PDF p.56-58、3-5-3 個人情報保護委員会への報告（法第26条第1項関係）PDF p.59-66、3-5-4 本人への通知（法第26条第2項関係）PDF p.67。PDF: https://www.ppc.go.jp/files/pdf/260614_guidelines01.pdf
+# rationale: art26/para1 — 会員情報を保存するシステムへの不正アクセスを検知して対応する手順を定めるため、権利利益を害するおそれが大きい事態に当たる場合の個人情報保護委員会への報告を手順に含める必要がある。
+# rationale: art26/para2 — 同じ場合に、原則として本人への通知も必要になるため、利用者への案内の手順で通知の要否と方法を検討する必要がある。

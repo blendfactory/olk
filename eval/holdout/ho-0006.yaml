@@ -1,0 +1,23 @@
+id: ho-0006
+split: holdout
+scenario: |
+  【ネイルスクール 講座・費用一覧ページ 仕様】
+  ・ネイルスクールを複数の校舎で運営し、各校舎のサイトに講座と費用の一覧ページを設ける。
+  ・一覧ページで、講座ごとに「今だけ授業料50％割引！！」と表示し、「通常授業料701,800円（税込）」「割引額350,900円（税込）」「授業料350,900円（税込）」を並べて表示する。
+as_of: 2023-10-06
+expected:
+  provisions:
+    - law_id: 337AC0000000134
+      path: art5/para1/item2
+      level: must
+  issues:
+    - keihyo-price-double
+    - keihyo-price-discount-rate
+  # issues_text:
+  #   - 比較対照価格とする「通常授業料」の提供実績
+  #   - 「50％割引」の算出の基礎となる価格
+source:
+  kind: case
+  url: https://www.caa.go.jp/notice/entry/040387/
+# facts: 処分で認定された事実（出典: source.url）
+#   - 「通常授業料」は、各校舎で対象講座について最近相当期間にわたって提供された実績のないものだった。

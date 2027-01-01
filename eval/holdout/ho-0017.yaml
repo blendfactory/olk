@@ -1,0 +1,31 @@
+id: ho-0017
+split: holdout
+scenario: |
+  【配送業務 外部委託 仕様】
+  ・商品の梱包と配送を外部の物流会社に委託する。
+  ・注文が入ると、注文者の氏名、配送先住所、電話番号、注文商品を物流会社の倉庫管理システムに連携する。
+  ・物流会社は、連携された情報を配送ラベルの作成と配送状況の問い合わせ対応に使う。
+  ・物流会社との契約は年1回更新する。
+as_of: 2026-12-31
+expected:
+  provisions:
+    - law_id: 415AC0000000057
+      path: art25/para1
+      level: must
+    - law_id: 415AC0000000057
+      path: art27/para5/item1
+      level: should
+    - law_id: 415AC0000000057
+      path: art23/para1
+      level: should
+  issues:
+    - appi-management-contractor
+    - appi-third-party-entrustment
+  # issues_text:
+  #   - 配送を任せる物流会社での情報の管理状況の確認と監督
+  #   - 配送のための情報連携が第三者への提供に当たらない範囲
+source:
+  kind: manual
+  url: https://www.ppc.go.jp/personalinfo/legal/guidelines_tsusoku/
+  # ガイドライン（通則編）3-4-4 委託先の監督（法第25条関係）PDF p.54-55、3-6-3 第三者に該当しない場合（法第27条第5項・第6項関係）委託 PDF p.82-83。PDF: https://www.ppc.go.jp/files/pdf/260614_guidelines01.pdf
+# rationale: art25/para1 — 注文者の氏名・住所等の取扱いを物流会社に委託するため、委託先の選定、契約、取扱状況の把握など、必要かつ適切な監督を行う必要がある。

@@ -1,0 +1,34 @@
+id: ho-0009
+split: holdout
+scenario: |
+  【ダイエット食品 定期購入 広告・申込み導線 仕様】
+  ・ダイエット食品を自社サイトで販売し、ランディングページからチャット形式の申込みページに誘導して定期購入を受け付ける。
+  ・広告に「肥満患者専用 脂肪吸引級の体重激減ができる “コレ”さえ飲めば 1週間で－10kgは確実なんです！」「どれだけ食べても、太らない体が勝手に手に入るんです！」と表示する。
+  ・チャットの申込みページに最終確認欄を設け、初回価格と、2回目を受け取らずに解約する場合のキャンセル料を表示する。
+as_of: 2024-08-15
+expected:
+  provisions:
+    - law_id: 351AC0000000057
+      path: art12/para1
+      level: must
+    - law_id: 351AC0000000057
+      path: art12_6/para1
+      level: must
+    - law_id: 351AC0000000057
+      path: art12_6/para2
+      level: must
+  issues:
+    - tokusho-mail-exaggeration
+    - tokusho-mail-final-confirmation
+    - tokusho-mail-final-misleading
+  # issues_text:
+  #   - 痩身効果についての広告表示
+  #   - 最終確認欄における初回引渡時期の表示
+  #   - 最終確認欄におけるキャンセル料の表示内容
+source:
+  kind: case
+  url: https://www.caa.go.jp/notice/entry/041431/
+# facts: 処分で認定された事実（出典: source.url）
+#   - 効果の表示について、期間内に裏付けとなる合理的な根拠を示す資料が提出されなかった。
+#   - 最終確認欄に、定期購入契約における商品の初回引渡時期が表示されていなかった。
+#   - 最終確認欄のキャンセル料は9,480円と表示されていたが、実際に請求される額は9,980円だった。

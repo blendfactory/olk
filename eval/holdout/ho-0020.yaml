@@ -1,0 +1,25 @@
+id: ho-0020
+split: holdout
+scenario: |
+  【会員データ移行 仕様】
+  ・提携するポイントサービスの会員が、提携先の画面で移行を申し込むと、提携先から氏名、メールアドレス、電話番号、ポイント残高の提供を受ける。
+  ・受け取った情報を自社の会員データベースに登録し、移行した会員に登録完了メールを送る。
+  ・受け取った日時、提携先の名称、件数を移行ログに保存する。
+as_of: 2026-12-31
+expected:
+  provisions:
+    - law_id: 415AC0000000057
+      path: art30/para1
+      level: must
+    - law_id: 415AC0000000057
+      path: art30/para3
+      level: should
+  issues:
+    - appi-third-party-records
+  # issues_text:
+  #   - 提携先から会員情報の提供を受ける際の確認と記録
+source:
+  kind: manual
+  url: https://www.ppc.go.jp/personalinfo/legal/guidelines_tsusoku/
+  # ガイドライン（通則編）3-6-5 第三者提供を受ける際の確認等（法第30条関係）PDF p.91-93。PDF: https://www.ppc.go.jp/files/pdf/260614_guidelines01.pdf
+# rationale: art30/para1 — 提携先から会員情報の提供を受けて自社のデータベースに登録するため、提供元の氏名・名称や、提供元が適法に取得した経緯などの確認を行う必要がある。

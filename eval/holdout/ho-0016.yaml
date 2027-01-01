@@ -1,0 +1,30 @@
+id: ho-0016
+split: holdout
+scenario: |
+  【会員データ活用 仕様】
+  ・会員の氏名、住所、年代、購買カテゴリを、提携する通販事業者にリストとして提供し、提携先が自社商品のカタログ送付に使う。
+  ・プライバシーポリシーに、提携先への提供を行うこと、提供する項目、提供の方法、提供の停止を求める方法を掲載する。
+  ・マイページに「提携先への情報提供を停止する」ボタンを設け、停止の申し出を受け付ける。
+as_of: 2026-12-31
+expected:
+  provisions:
+    - law_id: 415AC0000000057
+      path: art27/para2
+      level: must
+    - law_id: 415AC0000000057
+      path: art27/para3
+      level: should
+    - law_id: 415AC0000000057
+      path: art29/para1
+      level: should
+  issues:
+    - appi-third-party-optout
+    - appi-third-party-records
+  # issues_text:
+  #   - 本人の求めで停止することを条件に同意なく提携先へ提供する仕組みの要件
+  #   - 提携先に情報を渡したことの記録
+source:
+  kind: manual
+  url: https://www.ppc.go.jp/personalinfo/legal/guidelines_tsusoku/
+  # ガイドライン（通則編）3-6-2 オプトアウトによる第三者提供（法第27条第2項～第4項関係）PDF p.74-81、3-6-4 第三者提供に係る記録の作成等（法第29条関係）PDF p.89-90。PDF: https://www.ppc.go.jp/files/pdf/260614_guidelines01.pdf
+# rationale: art27/para2 — 本人の求めに応じて停止することを条件に、同意を前提としない形で会員情報を提携先に提供する設計のため、通知・公表事項や個人情報保護委員会への届出などの要件を満たすかを検討する必要がある。

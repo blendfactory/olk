@@ -1,0 +1,21 @@
+id: ho-0005
+split: holdout
+scenario: |
+  【日用品 自社ECサイト 価格表示 仕様】
+  ・ハンドソープの詰め替え用などの日用品を、自社ECサイトで販売する。
+  ・特売セールの対象商品について、商品ページに「特別価格：498円（税込）」「通常価格：612円（税込）」を並べて表示する。
+as_of: 2025-02-26
+expected:
+  provisions:
+    - law_id: 337AC0000000134
+      path: art5/para1/item2
+      level: must
+  issues:
+    - keihyo-price-double
+  # issues_text:
+  #   - 比較対照価格とする「通常価格」の販売実績
+source:
+  kind: case
+  url: https://www.caa.go.jp/notice/entry/044261/
+# facts: 処分で認定された事実（出典: source.url）
+#   - 「通常価格」は、自社サイトで対象商品について最近相当期間にわたって販売された実績のないものだった。

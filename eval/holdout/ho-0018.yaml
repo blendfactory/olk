@@ -1,0 +1,22 @@
+id: ho-0018
+split: holdout
+scenario: |
+  【グループ共通会員基盤 仕様】
+  ・グループ会社3社が運営するECサイト、旅行予約サイト、ポイントアプリの会員情報を、共通の会員基盤にまとめる。
+  ・会員基盤には、氏名、連絡先、各サービスの利用履歴、ポイント残高を保存し、グループ各社がそれぞれのサービスの案内やポイント付与に使う。
+  ・会員登録画面とプライバシーポリシーに、会員情報の取扱いについての説明を掲載する。
+as_of: 2026-12-31
+expected:
+  provisions:
+    - law_id: 415AC0000000057
+      path: art27/para5/item3
+      level: must
+  issues:
+    - appi-third-party-entrustment
+  # issues_text:
+  #   - グループ会社間で会員情報を共同で使う場合に本人へ知らせる事項
+source:
+  kind: manual
+  url: https://www.ppc.go.jp/personalinfo/legal/guidelines_tsusoku/
+  # ガイドライン（通則編）3-6-3 第三者に該当しない場合（法第27条第5項・第6項関係）共同利用 PDF p.84-86。PDF: https://www.ppc.go.jp/files/pdf/260614_guidelines01.pdf
+# rationale: art27/para5/item3 — グループ会社間で会員情報を共同して利用するため、共同利用である旨、項目、範囲、利用目的、管理責任者などをあらかじめ本人に通知し、又は本人が容易に知り得る状態に置く必要がある。

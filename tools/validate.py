@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """OLK 論点カタログの検証。
 
-使い方: python tools/validate.py [--issues DIR] [--cases DIR] [--law-dir DIR]
-                               [--cache-dir DIR] [--asof YYYY-MM-DD] [--offline]
+使い方: python tools/validate.py [--issues DIR] [--cases DIR] [--holdout DIR]
+                               [--law-dir DIR] [--cache-dir DIR]
+                               [--asof YYYY-MM-DD] [--offline]
 
 確認すること:
   - 全 YAML（論点・評価データ）がパースできる
@@ -13,7 +14,8 @@
   - provisions の role が primary / related / exception、sources の kind が guideline / qa
   - law_id/path が e-Gov 法令 API v2 の本文に存在する
     （--law-dir 未指定時は現行本文を取得してキャッシュする。--offline でこの確認を省略）
-  - 評価データの expected.issues が論点 id になっている
+  - 評価データの expected.issues が論点 id になっている（空でもよい）
+  - 評価データの余分な split 項目は無視する
 """
 import argparse
 import json
@@ -117,6 +119,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--issues", default="issues")
     ap.add_argument("--cases", default="eval/cases")
+    ap.add_argument("--holdout", default="eval/holdout")
     ap.add_argument("--law-dir", default=None, help="法令 JSON のディレクトリ。未指定なら e-Gov から取得する")
     ap.add_argument("--cache-dir", default=".cache/egov")
     ap.add_argument("--asof", default=None, help="省略時は現行本文を取得する")
@@ -124,6 +127,7 @@ def main():
     a = ap.parse_args()
     a.issues = resolve_path(a.issues)
     a.cases = resolve_path(a.cases)
+    a.holdout = resolve_path(a.holdout)
     if a.law_dir:
         a.law_dir = resolve_path(a.law_dir)
     a.cache_dir = resolve_path(a.cache_dir)
@@ -222,11 +226,13 @@ def main():
             check_path(iid, str(pv.get("law_id")), str(pv.get("path")))
 
     ncases = 0
-    if os.path.isdir(a.cases):
-        for fn in sorted(os.listdir(a.cases)):
+    for cases_dir in (a.cases, a.holdout):
+        if not os.path.isdir(cases_dir):
+            continue
+        for fn in sorted(os.listdir(cases_dir)):
             if not fn.endswith(".yaml"):
                 continue
-            p = os.path.join(a.cases, fn)
+            p = os.path.join(cases_dir, fn)
             try:
                 with open(p, encoding="utf-8") as fh:
                     c = yaml.safe_load(fh)
@@ -234,9 +240,10 @@ def main():
                 errors.append(f"{p}: YAML パースエラー: {e}")
                 continue
             ncases += 1
-            for pv in c.get("expected", {}).get("provisions", []):
+            expected = c.get("expected") or {}
+            for pv in expected.get("provisions") or []:
                 check_path(fn, str(pv.get("law_id")), str(pv.get("path")))
-            for x in c.get("expected", {}).get("issues", []):
+            for x in expected.get("issues") or []:
                 if x not in issues:
                     errors.append(f"{fn}: expected.issues の {x!r} が論点 id ではない")
 

@@ -1,0 +1,22 @@
+id: ho-0007
+split: holdout
+scenario: |
+  【パソコン 自社ECサイト キャンペーン 仕様】
+  ・自社ブランドのパソコンを自社ECサイトで販売する。
+  ・サイト上のキャンペーン告知に「決算特別感謝祭 期間限定 10/3（月）10:59迄 今なら対象機種をご購入で最大10,000円分相当還元！」と表示する。
+  ・あわせて「さらに追加で大幅還元！『超還元プログラム』を適用で最大20,000円分相当」と表示し、ポイントや商品券で還元する。
+as_of: 2022-09-05
+expected:
+  provisions:
+    - law_id: 337AC0000000134
+      path: art5/para1/item2
+      level: must
+  issues:
+    - keihyo-price-limited-period
+  # issues_text:
+  #   - 期間限定の還元表示と期限後の還元条件
+source:
+  kind: case
+  url: https://www.caa.go.jp/notice/entry/041492/
+# facts: 処分で認定された事実（出典: source.url）
+#   - 表示した期限の後に購入した場合も、期限内と同じ条件を満たせば、期限内と同額又はそれ以上の金額相当のポイントや商品券が提供されるものだった。

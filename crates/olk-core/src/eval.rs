@@ -14,12 +14,20 @@ struct EvalCaseFile {
     scenario: String,
     as_of: Option<String>,
     expected: Expected,
+    /// Optional split label such as `holdout`. Ignored by scoring.
+    #[serde(default)]
+    #[allow(dead_code)]
+    split: Option<String>,
 }
 
 #[derive(Clone, Debug, Deserialize)]
 struct Expected {
     #[serde(default)]
     provisions: Vec<ExpectedProvision>,
+    /// Catalogue links are optional. Holdout cases may leave this empty.
+    #[serde(default)]
+    #[allow(dead_code)]
+    issues: Vec<String>,
 }
 
 #[derive(Clone, Debug, Deserialize)]
@@ -155,4 +163,29 @@ fn load_cases(dir: &Path) -> Result<Vec<EvalCaseFile>> {
         cases.push(case);
     }
     Ok(cases)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::EvalCaseFile;
+
+    #[test]
+    fn holdout_yaml_accepts_split_and_empty_issues() {
+        let yaml = r#"
+id: ho-0001
+split: holdout
+scenario: demo
+as_of: 2024-01-01
+expected:
+  provisions:
+    - law_id: 337AC0000000134
+      path: art5/para1/item1
+      level: must
+  issues: []
+"#;
+        let case: EvalCaseFile = serde_yaml::from_str(yaml).unwrap();
+        assert_eq!(case.id, "ho-0001");
+        assert_eq!(case.split.as_deref(), Some("holdout"));
+        assert!(case.expected.issues.is_empty());
+    }
 }

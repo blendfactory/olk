@@ -1,0 +1,28 @@
+id: ho-0015
+split: holdout
+scenario: |
+  【提携サービス連携 仕様】
+  ・会員向けアプリに、提携する保険代理店の保険商品を紹介するバナーを表示する。
+  ・バナーから申し込んだ会員について、氏名、生年月日、メールアドレス、アプリの利用状況を提携先に連携する。
+  ・提携先は、連携された情報を使って会員に保険商品の見積もりと案内を行う。
+  ・連携は日次のファイル連携で行い、連携した日時と件数をシステムログに残す。
+as_of: 2026-12-31
+expected:
+  provisions:
+    - law_id: 415AC0000000057
+      path: art27/para1
+      level: must
+    - law_id: 415AC0000000057
+      path: art29/para1
+      level: should
+  issues:
+    - appi-third-party-consent
+    - appi-third-party-records
+  # issues_text:
+  #   - 提携先に会員の情報を渡す場合の本人の同意
+  #   - 提携先に情報を渡したことの記録
+source:
+  kind: manual
+  url: https://www.ppc.go.jp/personalinfo/legal/guidelines_tsusoku/
+  # ガイドライン（通則編）3-6-1 第三者提供の制限の原則（法第27条第1項関係）PDF p.71-73、3-6-4 第三者提供に係る記録の作成等（法第29条関係）PDF p.89-90。PDF: https://www.ppc.go.jp/files/pdf/260614_guidelines01.pdf
+# rationale: art27/para1 — 会員の情報を提携先が自らの保険商品の案内に使うために渡すため、委託や共同利用に当たらない第三者提供として、あらかじめ本人の同意を得ているかを検討する必要がある。

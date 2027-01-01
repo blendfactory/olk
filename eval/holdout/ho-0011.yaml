@@ -1,0 +1,34 @@
+id: ho-0011
+split: holdout
+scenario: |
+  【水回り修理サービス 運用ルール】
+  ・トイレや洗面所などの水回りの修理を、ウェブサイトで「洗面所のつまり・水漏れ解決」「通常1,700円→150円（税込）～」と案内し、電話の問い合わせを受け付ける。
+  ・問い合わせの後、担当者が折り返し電話をして訪問の日程を決め、客の自宅を訪問して調査し、その場で修理の契約をする。
+  ・契約後の解約や返金の申し出は、担当者が電話で受け付ける。
+as_of: 2024-12-01
+expected:
+  provisions:
+    - law_id: 351AC0000000057
+      path: art3/para1
+      level: must
+    - law_id: 351AC0000000057
+      path: art3_2/para2
+      level: must
+    - law_id: 351AC0000000057
+      path: art7/para1/item1
+      level: must
+  issues:
+    - tokusho-door-identity
+    - tokusho-door-refusal
+    - tokusho-door-refund
+  # issues_text:
+  #   - 勧誘に先立つ事業者名の明示
+  #   - 契約しない意思を示した相手への勧誘継続
+  #   - 契約解除後の返金への対応
+source:
+  kind: case
+  url: https://www.caa.go.jp/notice/entry/045875/
+# facts: 処分で認定された事実（出典: source.url）
+#   - 勧誘に先立って、役務提供事業者の氏名を明らかにしていなかった。
+#   - 「修理は他の業者に依頼するので帰ってもらっていいですか」と契約しない意思を示した相手に、引き続き勧誘していた。
+#   - クーリング・オフにより受領した金銭の全額を返還する義務があったにもかかわらず、「全額返金はできない」などと告げ、一部しか返還していなかった。
