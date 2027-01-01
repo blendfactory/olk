@@ -3,6 +3,7 @@ name = "olk-source-egov"
 version.workspace = true
 edition.workspace = true
 publish.workspace = true
+license.workspace = true
 description = "e-Gov Laws API Version 2 adapter for Open Legal Knowledge"
 
 [dependencies]

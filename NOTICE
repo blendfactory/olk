@@ -1,0 +1,18 @@
+Open Legal Knowledge
+Copyright 2027 Open Legal Knowledge contributors
+
+This product includes software licensed under the Apache License, Version 2.0.
+See LICENSE for the license text.
+
+The issue catalogue in issues/ and the evaluation data in eval/ are licensed
+separately under Creative Commons Attribution 4.0 International. See
+issues/LICENSE and eval/LICENSE.
+
+Those datasets were created and adapted from published materials of the
+Consumer Affairs Agency, the Personal Information Protection Commission, and
+other cited sources under the Public Data License 1.0. Each file's sources or
+source.url field identifies the source. The datasets are not official
+publications of those agencies.
+
+This repository does not include e-Gov statute text or other retrieved law
+source bytes. Those materials are fetched at sync time and stored locally.

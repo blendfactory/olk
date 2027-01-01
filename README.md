@@ -145,17 +145,31 @@ jurisdiction profiles, research, and the roadmap are indexed in
 6. Validate the pipeline with deterministic fixtures.
 7. Add a stable read API or versioned data-pack interface.
 
+## License
+
+The source code is licensed under the Apache License, Version 2.0. See
+[LICENSE](LICENSE) and [NOTICE](NOTICE).
+
+The issue catalogue in [`issues/`](issues/) and the evaluation data in
+[`eval/`](eval/) are licensed under Creative Commons Attribution 4.0
+International. See [`issues/LICENSE`](issues/LICENSE) and
+[`eval/LICENSE`](eval/LICENSE).
+
+Those datasets were created and adapted from published materials of the
+Consumer Affairs Agency, the Personal Information Protection Commission, and
+other cited sources. Each file's `sources` or `source.url` field identifies the
+source. The datasets are not official publications.
+
+This repository does not include e-Gov statute text. Law data is fetched at
+sync time and stored locally.
+
 ## Open decisions
 
-- Code license (MIT, Apache-2.0, dual license, or another option).
 - A machine-readable vocabulary for dataset licenses and reuse restrictions.
 - Long-term original-material storage and persistence. The minimal search path
   uses SQLite; see ADR 0008.
 - The common interchange schema and relationship to standards such as
   Akoma Ntoso.
-
-Until a code license is selected, no license grant should be inferred from the
-repository being publicly visible.
 
 ## Disclaimer
 

@@ -3,6 +3,7 @@ name = "olk-cli"
 version.workspace = true
 edition.workspace = true
 publish.workspace = true
+license.workspace = true
 description = "Command-line interface for Open Legal Knowledge"
 
 [[bin]]

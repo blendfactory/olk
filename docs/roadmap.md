@@ -14,7 +14,9 @@ release dates.
 - Define the documentation and ADR process.
 - Decide the boundary of the jurisdiction-neutral core.
 - Establish provenance and legal-data safety requirements.
-- Select code and documentation licenses.
+- Code is licensed under Apache-2.0. The `issues/` and `eval/` datasets are
+  licensed under CC BY 4.0. Documentation licensing follows the repository
+  license section.
 
 ## Phase 2: Source and domain research
 

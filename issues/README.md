@@ -55,7 +55,9 @@ python tools/validate.py
 
 ## 利用条件
 
-このディレクトリのデータの利用条件（ライセンス）は未決。
+このディレクトリのデータは Creative Commons Attribution 4.0 International（CC BY 4.0）で提供する。全文は [LICENSE](LICENSE) を見る。
+
+出典: 消費者庁・個人情報保護委員会等の公表資料（公共データ利用規約 PDL1.0）をもとに作成・加工。各ファイルの sources/source.url が出典。要約・言い換え・論点への整理を含む。公式発表ではない。
 
 ## 注意
 

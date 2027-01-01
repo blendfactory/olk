@@ -3,6 +3,7 @@ name = "olk-core"
 version.workspace = true
 edition.workspace = true
 publish.workspace = true
+license.workspace = true
 description = "Jurisdiction-neutral storage, search, and evaluation for Open Legal Knowledge"
 
 [dependencies]
