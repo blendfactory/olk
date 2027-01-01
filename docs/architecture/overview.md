@@ -173,7 +173,9 @@ provides only extensible evidence-role and provenance structures.
 ## Open architecture questions
 
 - The common schema and its relationship to existing standards.
-- Original-material storage and persistence.
+- Long-term original-material storage and persistence. The minimal search
+  implementation uses SQLite, as recorded in
+  [ADR 0008](../adr/0008-use-sqlite-for-minimal-provision-search.md).
 - Language-tag and source-language-label standards.
 - Detailed applicability-scope representation and jurisdiction extensions.
 - Identifier and profile-resolution mechanisms for jurisdiction and spatial

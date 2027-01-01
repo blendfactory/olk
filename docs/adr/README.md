@@ -26,6 +26,9 @@ decisions, their context, considered alternatives, and consequences.
 - [ADR 0007: Use Source-Role Evidence Chains for Japanese
   Legislation](0007-use-source-role-evidence-chains-for-japanese-legislation.md)
   — Accepted.
+- [ADR 0008: Use SQLite for Minimal Provision
+  Search](0008-use-sqlite-for-minimal-provision-search.md)
+  — Accepted for the minimal search implementation.
 
 ## Statuses
 
