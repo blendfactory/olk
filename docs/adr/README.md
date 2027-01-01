@@ -29,6 +29,8 @@ decisions, their context, considered alternatives, and consequences.
 - [ADR 0008: Use SQLite for Minimal Provision
   Search](0008-use-sqlite-for-minimal-provision-search.md)
   — Accepted for the minimal search implementation.
+- [ADR 0009: Add Local Semantic Retrieval](0009-add-local-semantic-retrieval.md)
+  — Accepted for the minimal search implementation.
 
 ## Statuses
 
