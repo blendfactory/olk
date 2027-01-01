@@ -6,7 +6,9 @@ use std::fs;
 use std::path::Path;
 
 const MATCH_THRESHOLD: f32 = 0.36;
-const PARENT_CHILD_FACTOR: f32 = 0.85;
+/// A child is expanded only when its own trigger score reaches this value.
+/// A parent match alone is not enough.
+pub const CHILD_OWN_THRESHOLD: f32 = 0.36;
 
 #[derive(Clone, Debug, Deserialize)]
 pub struct IssueProvision {
@@ -52,14 +54,12 @@ impl IssueCatalog {
             }
         }
         for issue in &self.issues {
-            if let Some(parent) = &issue.parent {
-                let parent_score = *scores.get(parent).unwrap_or(&0.0);
-                if parent_score >= MATCH_THRESHOLD {
-                    let boosted = (parent_score * PARENT_CHILD_FACTOR)
-                        .max(*scores.get(&issue.id).unwrap_or(&0.0));
-                    scores.insert(issue.id.clone(), boosted);
-                    matched_ids.insert(issue.id.clone());
-                }
+            if issue.parent.is_none() {
+                continue;
+            }
+            let own = *scores.get(&issue.id).unwrap_or(&0.0);
+            if own >= CHILD_OWN_THRESHOLD {
+                matched_ids.insert(issue.id.clone());
             }
         }
         let mut matches: Vec<IssueMatch> = matched_ids
@@ -149,7 +149,37 @@ pub fn role_weight(role: &str) -> f32 {
 
 #[cfg(test)]
 mod tests {
-    use super::{score_issue, IssueRecord};
+    use super::{score_issue, IssueCatalog, IssueRecord};
+
+    #[test]
+    fn parent_match_does_not_expand_unrelated_child() {
+        let parent = IssueRecord {
+            id: "parent".into(),
+            title: "parent".into(),
+            summary: String::new(),
+            triggers: vec!["自宅を訪問して販売する".into()],
+            provisions: vec![],
+            parent: None,
+        };
+        let child = IssueRecord {
+            id: "child".into(),
+            title: "child".into(),
+            summary: String::new(),
+            triggers: vec!["抽選で当たる確率を表示する".into()],
+            provisions: vec![],
+            parent: Some("parent".into()),
+        };
+        let catalog = IssueCatalog {
+            issues: vec![parent, child],
+        };
+        let matched: Vec<_> = catalog
+            .match_query("自宅を訪問して販売する営業をする")
+            .into_iter()
+            .map(|m| m.issue_id)
+            .collect();
+        assert!(matched.contains(&"parent".to_string()));
+        assert!(!matched.contains(&"child".to_string()));
+    }
 
     #[test]
     fn exact_trigger_containment_scores_one() {

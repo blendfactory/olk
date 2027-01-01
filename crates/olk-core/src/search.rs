@@ -10,6 +10,8 @@ use std::collections::{HashMap, HashSet};
 const ISSUE_VECTOR_TOP: usize = 12;
 const PROVISION_VECTOR_TOP: usize = 80;
 const FTS_TOP: usize = 80;
+/// Maximum provisions expanded from one matched issue.
+pub const ISSUE_EXPAND_CAP: usize = 2;
 
 #[derive(Clone, Debug)]
 pub struct SearchOptions {
@@ -170,7 +172,14 @@ fn expand_issue(
     let Some(issue) = catalog.get(issue_id) else {
         return;
     };
-    for provision in &issue.provisions {
+    let mut provisions: Vec<_> = issue.provisions.iter().collect();
+    provisions.sort_by(|a, b| {
+        role_weight(&b.role)
+            .partial_cmp(&role_weight(&a.role))
+            .unwrap_or(std::cmp::Ordering::Equal)
+            .then_with(|| a.path.cmp(&b.path))
+    });
+    for provision in provisions.into_iter().take(ISSUE_EXPAND_CAP) {
         let key = (provision.law_id.clone(), provision.path.clone());
         if !by_key.contains_key(&key) {
             continue;

@@ -92,6 +92,9 @@ score(d) = Σ 1 / (60 + rank_i(d))
 ```
 
 Issue expansion uses the same provision links and role ordering as ADR 0008.
+A matched issue expands at most two provisions, preferring `primary` over
+`related` and `exception`. A child issue is expanded only when its own trigger
+score meets the match threshold. A parent match alone does not expand children.
 `--no-fts`, `--no-issues`, and `--no-vector` disable each signal so ablations
 can be measured. `--no-issues` disables trigger matching only. Vector issue
 matching is part of `--no-vector`.
