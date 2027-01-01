@@ -86,16 +86,18 @@ required.
 
 OLK now includes a minimal local search path: e-Gov ingest, SQLite storage,
 provision search, local semantic retrieval, and evaluation. The broader domain
-model, public API, MCP server, and CI are not implemented yet. See
+model, public API, and MCP server are not implemented yet. See
 [ADR 0008](docs/adr/0008-use-sqlite-for-minimal-provision-search.md) and
 [ADR 0009](docs/adr/0009-add-local-semantic-retrieval.md).
 
-## Continuous integration
+## Local CI
 
-GitHub Actions runs `cargo fmt --check`, `cargo clippy`, `cargo test`, and
-`tools/validate.py` on push and pull request. A separate job syncs the
-reference laws, evaluates the development and holdout sets, and writes
-aggregate recall to the job summary. Evaluation numbers are reported only.
+Run `tools/ci.sh` before pushing to `main`. It checks `cargo fmt --check`,
+`cargo clippy --workspace --all-targets -- -D warnings`, `cargo test`, and
+`tools/validate.py`, then syncs the reference laws and prints aggregate recall
+for the development set, holdout v1, and holdout v2. Holdout v2 prints
+aggregates only. Evaluation numbers are reported and do not fail the script.
+Pass `--skip-eval` to omit the sync and evaluation steps.
 
 ## Build, sync, search, and evaluate
 

@@ -4,6 +4,10 @@
 
 OLKの検索が、仕様書からどれだけ根拠条文を見落とさずに返せるか（mustの再現率＝見落とし率）を測るための評価データ。
 
+## ローカル CI
+
+`tools/ci.sh` は開発セット、holdout v1、holdout v2 の must/should を @10 と @30 で集計する。holdout v2 は集計値だけを出し、個別の見落としは出さない。数値は報告用で、下がっても CI は失敗しない。重い sync と eval は `tools/ci.sh --skip-eval` で省略できる。変更はローカル CI を通してから `main` に入れる。
+
 ## 分割
 
 - `eval/cases/`: 開発セット。設計判断に使ってよい。
