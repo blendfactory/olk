@@ -1,0 +1,22 @@
+id: tokusho-door-purchase-delivery-notice
+title: 物品の引渡しの拒絶に関する告知
+summary: 訪問購入で相手方から直接物品の引渡しを受けるときは、クーリング・オフ期間中は物品の引渡しを拒むことができる旨を告げなければならない。
+triggers:
+- 品物を受け取るときに、しばらくの間は渡さなくてよいことを伝える
+- その場で品物を持ち帰る前に説明をする
+- 品物を後日渡す約束をした相手に説明する
+provisions:
+- law_id: 351AC0000000057
+  path: art58_9/para1
+  role: primary
+sources:
+- kind: guideline
+  title: 特定商取引に関する法律等の施行について（通達）
+  url: https://www.caa.go.jp/policies/policy/consumer_transaction/specified_commercial_transactions/assets/consumer_transaction_cms101_2401119_01.pdf
+  page: 110
+  section: 第58条の9関係
+- kind: guideline
+  title: 特定商取引法ガイド 訪問購入
+  url: https://www.no-trouble.caa.go.jp/what/doortodoorpurchases/
+  section: 訪問購入に対する規制 5．物品の引渡しの拒絶に関する告知（法第58条の9）
+parent: tokusho-door-purchase

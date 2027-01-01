@@ -1,0 +1,22 @@
+id: tokusho-door-purchase-identity
+title: 訪問購入における氏名等の明示
+summary: 訪問購入をしようとするときは、勧誘に先立って購入業者名、勧誘目的であること、物品の種類を明らかにしなければならない。
+triggers:
+- 訪問の最初に会社名と買い取りの用件を伝える
+- 不用品の引き取りと称して訪問する
+- 何を買い取りに来たのかを最初に告げる
+provisions:
+- law_id: 351AC0000000057
+  path: art58_5/para1
+  role: primary
+sources:
+- kind: guideline
+  title: 特定商取引に関する法律等の施行について（通達）
+  url: https://www.caa.go.jp/policies/policy/consumer_transaction/specified_commercial_transactions/assets/consumer_transaction_cms101_2401119_01.pdf
+  page: 106
+  section: 第58条の5関係
+- kind: guideline
+  title: 特定商取引法ガイド 訪問購入
+  url: https://www.no-trouble.caa.go.jp/what/doortodoorpurchases/
+  section: 訪問購入に対する規制 1．事業者の氏名等の明示（法第58条の5）
+parent: tokusho-door-purchase

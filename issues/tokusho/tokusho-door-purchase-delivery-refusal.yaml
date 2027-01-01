@@ -1,0 +1,25 @@
+id: tokusho-door-purchase-delivery-refusal
+title: 訪問購入における物品の引渡しの拒絶
+summary: 訪問購入の契約の相手方は、クーリング・オフ期間中は、引渡しの期日の定めがあっても、物品の引渡しを拒むことができる。
+triggers:
+- 契約後しばらくの間は品物を渡さずに手元に置いておく
+- 後日引き取りに来る約束をしていても品物を渡さない
+- 品物を渡す日を決めた後で渡したくないと言われる
+provisions:
+- law_id: 351AC0000000057
+  path: art58_15/para1
+  role: primary
+- law_id: 351AC0000000057
+  path: art58_9/para1
+  role: related
+sources:
+- kind: guideline
+  title: 特定商取引に関する法律等の施行について（通達）
+  url: https://www.caa.go.jp/policies/policy/consumer_transaction/specified_commercial_transactions/assets/consumer_transaction_cms101_2401119_01.pdf
+  page: 118
+  section: 第58条の15関係
+- kind: guideline
+  title: 特定商取引法ガイド 訪問購入
+  url: https://www.no-trouble.caa.go.jp/what/doortodoorpurchases/
+  section: 訪問購入に対する規制 11．物品の引渡しの拒絶（第58条の15）
+parent: tokusho-door-purchase

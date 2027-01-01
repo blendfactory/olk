@@ -1,0 +1,28 @@
+id: tokusho-business-prohibited-acts
+title: 業務提供誘引販売取引における適合性等の指示対象行為
+summary: 判断力の不足に乗じた契約、知識・経験・財産の状況に照らして不適当な勧誘などは、省令で定める指示対象行為として行政処分の対象になる。
+triggers:
+- 判断力が十分でない若者や高齢者に契約させる
+- 収入に見合わない高額な機材を買わせる
+- 学生に借金をさせて契約させる
+provisions:
+- law_id: 351AC0000000057
+  path: art56/para1/item4
+  role: primary
+- law_id: 351M50000400089
+  path: art128/para1/item2
+  role: related
+- law_id: 351M50000400089
+  path: art128/para1/item3
+  role: related
+sources:
+- kind: guideline
+  title: 特定商取引に関する法律等の施行について（通達）
+  url: https://www.caa.go.jp/policies/policy/consumer_transaction/specified_commercial_transactions/assets/consumer_transaction_cms101_2401119_01.pdf
+  page: 101
+  section: 第56条関係
+- kind: guideline
+  title: 特定商取引法ガイド 業務提供誘引販売取引
+  url: https://www.no-trouble.caa.go.jp/what/businessopportunity/
+  section: 業務提供誘引販売取引に対する規制 7．行政処分・罰則
+parent: tokusho-business-opportunity

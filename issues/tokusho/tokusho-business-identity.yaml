@@ -1,0 +1,22 @@
+id: tokusho-business-identity
+title: 業務提供誘引販売取引における氏名等の明示
+summary: 業務提供誘引販売取引をしようとするときは、勧誘に先立って事業者名、勧誘目的であること、商品等の種類を明らかにしなければならない。
+triggers:
+- 勧誘の前に会社名と用件を伝える
+- 仕事の紹介と称して話を始める
+- 何の商品や機材を扱う話かを最初に告げる
+provisions:
+- law_id: 351AC0000000057
+  path: art51_2/para1
+  role: primary
+sources:
+- kind: guideline
+  title: 特定商取引に関する法律等の施行について（通達）
+  url: https://www.caa.go.jp/policies/policy/consumer_transaction/specified_commercial_transactions/assets/consumer_transaction_cms101_2401119_01.pdf
+  page: 95
+  section: 第51条の2関係
+- kind: guideline
+  title: 特定商取引法ガイド 業務提供誘引販売取引
+  url: https://www.no-trouble.caa.go.jp/what/businessopportunity/
+  section: 業務提供誘引販売取引に対する規制 1．氏名等の明示（法第51条の2）
+parent: tokusho-business-opportunity

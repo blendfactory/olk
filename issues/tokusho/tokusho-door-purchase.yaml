@@ -1,0 +1,17 @@
+id: tokusho-door-purchase
+title: 訪問購入
+summary: 事業者が消費者の自宅などを訪問して物品を買い取る取引における勧誘・書面・禁止行為・引渡しに関する論点。
+triggers:
+- 自宅を訪問して不用品を買い取る
+- 出張買取のサービスを行う
+provisions: []
+sources:
+- kind: guideline
+  title: 特定商取引に関する法律等の施行について（通達）
+  url: https://www.caa.go.jp/policies/policy/consumer_transaction/specified_commercial_transactions/assets/consumer_transaction_cms101_2401119_01.pdf
+  page: 103
+  section: 第5章の2（訪問購入）関係
+- kind: guideline
+  title: 特定商取引法ガイド 訪問購入
+  url: https://www.no-trouble.caa.go.jp/what/doortodoorpurchases/
+  section: 訪問購入に対する規制

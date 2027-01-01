@@ -1,0 +1,28 @@
+id: tokusho-continuous-rescission
+title: 特定継続的役務提供における不実告知等による意思表示の取消し
+summary: 特定継続的役務提供の勧誘で不実のことを告げられたり、故意に事実を告げられなかったりして誤認し、それによって申込みや承諾をした相手は、その意思表示を取り消すことができる。
+triggers:
+- 事実と違う効果の説明を信じて契約した相手から取消しを求められる
+- 説明されなかった条件が後で分かって取り消したいと言われる
+- 取消しを求める期限を確認する
+provisions:
+- law_id: 351AC0000000057
+  path: art49_2/para1
+  role: primary
+- law_id: 351AC0000000057
+  path: art44/para1
+  role: related
+- law_id: 351AC0000000057
+  path: art44/para2
+  role: related
+sources:
+- kind: guideline
+  title: 特定商取引に関する法律等の施行について（通達）
+  url: https://www.caa.go.jp/policies/policy/consumer_transaction/specified_commercial_transactions/assets/consumer_transaction_cms101_2401119_01.pdf
+  page: 93
+  section: 第49条の2関係
+- kind: guideline
+  title: 特定商取引法ガイド 特定継続的役務提供
+  url: https://www.no-trouble.caa.go.jp/what/continuousservices/
+  section: 特定継続的役務提供に対する規制 8．契約の申込み又はその承諾の意思表示の取消し（法第49条の2）
+parent: tokusho-continuous-services

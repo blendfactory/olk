@@ -1,0 +1,22 @@
+id: tokusho-continuous-refund
+title: 特定継続的役務提供における債務の履行拒否・遅延
+summary: 特定継続的役務提供等契約に基づく債務や、解除によって生じる返金などの債務の履行を拒否したり、不当に遅らせたりすることは行政処分の対象になる。
+triggers:
+- 解約した利用者に返金しない
+- 返金の手続きを何か月も引き延ばす
+- 契約したサービスを提供しない
+provisions:
+- law_id: 351AC0000000057
+  path: art46/para1/item1
+  role: primary
+sources:
+- kind: guideline
+  title: 特定商取引に関する法律等の施行について（通達）
+  url: https://www.caa.go.jp/policies/policy/consumer_transaction/specified_commercial_transactions/assets/consumer_transaction_cms101_2401119_01.pdf
+  page: 89
+  section: 第46条関係
+- kind: guideline
+  title: 特定商取引法ガイド 特定継続的役務提供
+  url: https://www.no-trouble.caa.go.jp/what/continuousservices/
+  section: 特定継続的役務提供に対する規制 5．行政処分・罰則
+parent: tokusho-continuous-services

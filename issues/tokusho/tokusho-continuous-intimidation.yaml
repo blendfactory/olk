@@ -1,0 +1,22 @@
+id: tokusho-continuous-intimidation
+title: 特定継続的役務提供における威迫・困惑
+summary: 特定継続的役務提供で契約させたり、解除を妨げたりするために、相手を脅して困らせてはならない。
+triggers:
+- 長時間引き留めて契約させる
+- 大声で責め立てて契約を迫る
+- 解約を申し出た相手を脅してあきらめさせる
+provisions:
+- law_id: 351AC0000000057
+  path: art44/para3
+  role: primary
+sources:
+- kind: guideline
+  title: 特定商取引に関する法律等の施行について（通達）
+  url: https://www.caa.go.jp/policies/policy/consumer_transaction/specified_commercial_transactions/assets/consumer_transaction_cms101_2401119_01.pdf
+  page: 86
+  section: 第44条関係
+- kind: guideline
+  title: 特定商取引法ガイド 特定継続的役務提供
+  url: https://www.no-trouble.caa.go.jp/what/continuousservices/
+  section: 特定継続的役務提供に対する規制 3．禁止行為（法第44条）
+parent: tokusho-continuous-services

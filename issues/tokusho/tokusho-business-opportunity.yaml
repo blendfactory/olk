@@ -1,0 +1,17 @@
+id: tokusho-business-opportunity
+title: 業務提供誘引販売取引
+summary: 「仕事を提供するので収入が得られる」と誘引し、仕事に必要だとして商品などを買わせ金銭負担を負わせる取引における明示・禁止行為・解約に関する論点。
+triggers:
+- 在宅ワークを紹介すると言って仕事に使う機材を販売する
+- 収入が得られる仕事を口実に教材や商品を買ってもらう
+provisions: []
+sources:
+- kind: guideline
+  title: 特定商取引に関する法律等の施行について（通達）
+  url: https://www.caa.go.jp/policies/policy/consumer_transaction/specified_commercial_transactions/assets/consumer_transaction_cms101_2401119_01.pdf
+  page: 93
+  section: 第5章（業務提供誘引販売取引）関係
+- kind: guideline
+  title: 特定商取引法ガイド 業務提供誘引販売取引
+  url: https://www.no-trouble.caa.go.jp/what/businessopportunity/
+  section: 業務提供誘引販売取引に対する規制

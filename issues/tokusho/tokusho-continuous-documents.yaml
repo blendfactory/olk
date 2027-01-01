@@ -1,0 +1,32 @@
+id: tokusho-continuous-documents
+title: 特定継続的役務提供における書面の交付
+summary: 特定継続的役務提供等契約を締結しようとするときは契約までに概要書面を、締結したときは遅滞なく契約内容を明らかにする書面を交付しなければならない。
+triggers:
+- 契約前にコースの概要を書いた書面を渡す
+- 契約後に契約内容を書いた書面を渡す
+- 契約書面に途中解約のことを書く
+- 電子データで契約書面を渡す
+provisions:
+- law_id: 351AC0000000057
+  path: art42/para1
+  role: primary
+- law_id: 351AC0000000057
+  path: art42/para2
+  role: primary
+- law_id: 351AC0000000057
+  path: art42/para3
+  role: related
+- law_id: 351AC0000000057
+  path: art42/para4
+  role: related
+sources:
+- kind: guideline
+  title: 特定商取引に関する法律等の施行について（通達）
+  url: https://www.caa.go.jp/policies/policy/consumer_transaction/specified_commercial_transactions/assets/consumer_transaction_cms101_2401119_01.pdf
+  page: 84
+  section: 第42条関係
+- kind: guideline
+  title: 特定商取引法ガイド 特定継続的役務提供
+  url: https://www.no-trouble.caa.go.jp/what/continuousservices/
+  section: 特定継続的役務提供に対する規制 1．書面の交付（法第42条）
+parent: tokusho-continuous-services

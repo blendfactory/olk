@@ -1,0 +1,28 @@
+id: tokusho-multilevel-cooling-off
+title: 連鎖販売取引におけるクーリング・オフ
+summary: 連鎖販売加入者は、契約書面を受け取った日（商品の最初の引渡しが後ならその日）から20日以内であれば、書面や電磁的記録で契約を解除できる。
+triggers:
+- 会員になった後しばらくの間は無条件でやめられる
+- 退会の連絡を書面やメールで受け付ける
+- 契約書面に解約できる期間のことを書く
+provisions:
+- law_id: 351AC0000000057
+  path: art40/para1
+  role: primary
+- law_id: 351AC0000000057
+  path: art40/para2
+  role: related
+- law_id: 351AC0000000057
+  path: art40/para3
+  role: related
+sources:
+- kind: guideline
+  title: 特定商取引に関する法律等の施行について（通達）
+  url: https://www.caa.go.jp/policies/policy/consumer_transaction/specified_commercial_transactions/assets/consumer_transaction_cms101_2401119_01.pdf
+  page: 75
+  section: 第40条関係
+- kind: guideline
+  title: 特定商取引法ガイド 連鎖販売取引
+  url: https://www.no-trouble.caa.go.jp/what/multilevelmarketing/
+  section: 連鎖販売取引に対する規制 8．契約の解除（クーリング・オフ制度）（法第40条）
+parent: tokusho-multilevel

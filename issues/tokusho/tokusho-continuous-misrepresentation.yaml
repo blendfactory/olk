@@ -1,0 +1,22 @@
+id: tokusho-continuous-misrepresentation
+title: 特定継続的役務提供における不実告知
+summary: 特定継続的役務提供の勧誘等で、役務の内容や効果、料金、提供期間、解除に関する事項などについて事実と違うことを告げてはならない。
+triggers:
+- 実際と違う効果を説明して契約させる
+- 途中でやめられるのに「やめられない」と伝える
+- 料金や期間を実際と違えて説明する
+provisions:
+- law_id: 351AC0000000057
+  path: art44/para1
+  role: primary
+sources:
+- kind: guideline
+  title: 特定商取引に関する法律等の施行について（通達）
+  url: https://www.caa.go.jp/policies/policy/consumer_transaction/specified_commercial_transactions/assets/consumer_transaction_cms101_2401119_01.pdf
+  page: 86
+  section: 第44条関係
+- kind: guideline
+  title: 特定商取引法ガイド 特定継続的役務提供
+  url: https://www.no-trouble.caa.go.jp/what/continuousservices/
+  section: 特定継続的役務提供に対する規制 3．禁止行為（法第44条）
+parent: tokusho-continuous-services

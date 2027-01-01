@@ -1,0 +1,25 @@
+id: tokusho-continuous-document-inspection
+title: 前払取引における書類の備付け及び閲覧
+summary: 特定継続的役務提供に係る前払取引を行うときは、業務や財産の状況を記載した書類を事務所に備え置き、相手方からの閲覧等の求めに応じなければならない。
+triggers:
+- 前払いで料金を受け取る事業の財務状況の書類を備え置く
+- 利用者から会社の状況を示す書類を見せてほしいと言われる
+- 閲覧を求められたときの手数料を決める
+provisions:
+- law_id: 351AC0000000057
+  path: art45/para1
+  role: primary
+- law_id: 351AC0000000057
+  path: art45/para2
+  role: related
+sources:
+- kind: guideline
+  title: 特定商取引に関する法律等の施行について（通達）
+  url: https://www.caa.go.jp/policies/policy/consumer_transaction/specified_commercial_transactions/assets/consumer_transaction_cms101_2401119_01.pdf
+  page: 89
+  section: 第45条関係
+- kind: guideline
+  title: 特定商取引法ガイド 特定継続的役務提供
+  url: https://www.no-trouble.caa.go.jp/what/continuousservices/
+  section: 特定継続的役務提供に対する規制 4．書類の閲覧等（法第45条）
+parent: tokusho-continuous-services

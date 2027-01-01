@@ -1,0 +1,22 @@
+id: tokusho-door-purchase-unsolicited
+title: 訪問購入における不招請勧誘の禁止
+summary: 訪問購入では、勧誘の要請をしていない相手に、営業所等以外の場所で勧誘したり、勧誘を受ける意思の有無を確認したりしてはならない。
+triggers:
+- 頼まれていない家を突然訪ねて買い取りを持ちかける
+- 飛び込みで訪問して査定を勧める
+- 勧誘してよいかを訪問先で尋ねる
+provisions:
+- law_id: 351AC0000000057
+  path: art58_6/para1
+  role: primary
+sources:
+- kind: guideline
+  title: 特定商取引に関する法律等の施行について（通達）
+  url: https://www.caa.go.jp/policies/policy/consumer_transaction/specified_commercial_transactions/assets/consumer_transaction_cms101_2401119_01.pdf
+  page: 107
+  section: 第58条の6関係
+- kind: guideline
+  title: 特定商取引法ガイド 訪問購入
+  url: https://www.no-trouble.caa.go.jp/what/doortodoorpurchases/
+  section: 訪問購入に対する規制 2．不招請勧誘の禁止（法第58条の6第1項）
+parent: tokusho-door-purchase

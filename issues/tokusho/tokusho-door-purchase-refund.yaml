@@ -1,0 +1,22 @@
+id: tokusho-door-purchase-refund
+title: 訪問購入における債務の履行拒否・遅延
+summary: 訪問購入の契約に基づく債務や、解除によって生じる物品の返還などの債務の履行を拒否したり、不当に遅らせたりすることは行政処分の対象になる。
+triggers:
+- 解約した相手に品物を返さない
+- 買い取り代金を支払わない
+- 品物の返還を何か月も引き延ばす
+provisions:
+- law_id: 351AC0000000057
+  path: art58_12/para1/item1
+  role: primary
+sources:
+- kind: guideline
+  title: 特定商取引に関する法律等の施行について（通達）
+  url: https://www.caa.go.jp/policies/policy/consumer_transaction/specified_commercial_transactions/assets/consumer_transaction_cms101_2401119_01.pdf
+  page: 115
+  section: 第58条の12関係
+- kind: guideline
+  title: 特定商取引法ガイド 訪問購入
+  url: https://www.no-trouble.caa.go.jp/what/doortodoorpurchases/
+  section: 訪問購入に対する規制 9．行政処分・罰則
+parent: tokusho-door-purchase

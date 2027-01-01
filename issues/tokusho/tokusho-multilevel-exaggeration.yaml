@@ -1,0 +1,22 @@
+id: tokusho-multilevel-exaggeration
+title: 連鎖販売取引の誇大広告等
+summary: 連鎖販売取引の広告で、商品の性能、特定負担、特定利益などについて、著しく事実に相違する、又は実際より著しく優良・有利と誤認させる表示をしてはならない。
+triggers:
+- 誰でも簡単に高収入になると広告でうたう
+- 初期費用を実際より少なく見せる広告を出す
+- 根拠のない効果を会員募集の広告に書く
+provisions:
+- law_id: 351AC0000000057
+  path: art36/para1
+  role: primary
+sources:
+- kind: guideline
+  title: 特定商取引に関する法律等の施行について（通達）
+  url: https://www.caa.go.jp/policies/policy/consumer_transaction/specified_commercial_transactions/assets/consumer_transaction_cms101_2401119_01.pdf
+  page: 71
+  section: 第36条関係
+- kind: guideline
+  title: 特定商取引法ガイド 連鎖販売取引
+  url: https://www.no-trouble.caa.go.jp/what/multilevelmarketing/
+  section: 連鎖販売取引に対する規制 4．誇大広告等の禁止（法第36条）
+parent: tokusho-multilevel

@@ -1,0 +1,22 @@
+id: tokusho-business-intimidation
+title: 業務提供誘引販売取引における威迫・困惑
+summary: 業務提供誘引販売取引で契約させたり、解除を妨げたりするために、相手を脅して困らせてはならない。
+triggers:
+- 大声で責め立てて契約させる
+- 解約を申し出た相手を脅してあきらめさせる
+- 帰りたいと言っている相手を引き留める
+provisions:
+- law_id: 351AC0000000057
+  path: art52/para2
+  role: primary
+sources:
+- kind: guideline
+  title: 特定商取引に関する法律等の施行について（通達）
+  url: https://www.caa.go.jp/policies/policy/consumer_transaction/specified_commercial_transactions/assets/consumer_transaction_cms101_2401119_01.pdf
+  page: 96
+  section: 第52条関係
+- kind: guideline
+  title: 特定商取引法ガイド 業務提供誘引販売取引
+  url: https://www.no-trouble.caa.go.jp/what/businessopportunity/
+  section: 業務提供誘引販売取引に対する規制 2．禁止行為（法第52条）
+parent: tokusho-business-opportunity

@@ -1,0 +1,22 @@
+id: tokusho-telemarketing-refund
+title: 電話勧誘販売における債務の履行拒否・遅延
+summary: 電話勧誘販売の契約に基づく債務や、解除によって生じる返金などの債務の履行を拒否したり、不当に遅らせたりすることは行政処分の対象になる。
+triggers:
+- 解約の申出があっても代金を返さない
+- 返金を何か月も待たせる
+- 契約した商品を届けない
+provisions:
+- law_id: 351AC0000000057
+  path: art22/para1/item1
+  role: primary
+sources:
+- kind: guideline
+  title: 特定商取引に関する法律等の施行について（通達）
+  url: https://www.caa.go.jp/policies/policy/consumer_transaction/specified_commercial_transactions/assets/consumer_transaction_cms101_2401119_01.pdf
+  page: 49
+  section: 第22条関係
+- kind: guideline
+  title: 特定商取引法ガイド 電話勧誘販売
+  url: https://www.no-trouble.caa.go.jp/what/telemarketing/
+  section: 電話勧誘販売に対する規制 6．行政処分・罰則
+parent: tokusho-telemarketing

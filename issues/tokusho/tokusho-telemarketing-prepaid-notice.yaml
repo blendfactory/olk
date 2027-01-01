@@ -1,0 +1,25 @@
+id: tokusho-telemarketing-prepaid-notice
+title: 前払式電話勧誘販売における承諾等の通知
+summary: 商品の引渡し等より前に代金を受け取る電話勧誘販売で、郵便等により申込みを受けて代金を受け取ったときは、承諾したかどうかなどを記載した書面を通知しなければならない。
+triggers:
+- 電話で勧めた商品の代金を先に振り込んでもらう
+- 入金後に注文を受けたことを書面で知らせる
+- 先に代金を受け取った注文について承諾したかを知らせる
+provisions:
+- law_id: 351AC0000000057
+  path: art20/para1
+  role: primary
+- law_id: 351AC0000000057
+  path: art20/para2
+  role: related
+sources:
+- kind: guideline
+  title: 特定商取引に関する法律等の施行について（通達）
+  url: https://www.caa.go.jp/policies/policy/consumer_transaction/specified_commercial_transactions/assets/consumer_transaction_cms101_2401119_01.pdf
+  page: 47
+  section: 第20条関係
+- kind: guideline
+  title: 特定商取引法ガイド 電話勧誘販売
+  url: https://www.no-trouble.caa.go.jp/what/telemarketing/
+  section: 電話勧誘販売に対する規制 4．前払式電話勧誘販売における承諾等の通知（法第20条）
+parent: tokusho-telemarketing

@@ -1,0 +1,22 @@
+id: tokusho-business-assertion
+title: 業務提供誘引販売取引における利益が確実であるとの断定的判断の提供
+summary: 業務提供誘引販売取引で、利益が確実に得られると誤解させるような断定的な説明をして勧誘してはならない。
+triggers:
+- 「必ず稼げる」と説明する
+- 収入の見込みを確実なものとして示す
+- 成功例だけを示して誰でも儲かると言う
+provisions:
+- law_id: 351AC0000000057
+  path: art56/para1/item2
+  role: primary
+sources:
+- kind: guideline
+  title: 特定商取引に関する法律等の施行について（通達）
+  url: https://www.caa.go.jp/policies/policy/consumer_transaction/specified_commercial_transactions/assets/consumer_transaction_cms101_2401119_01.pdf
+  page: 101
+  section: 第56条関係
+- kind: guideline
+  title: 特定商取引法ガイド 業務提供誘引販売取引
+  url: https://www.no-trouble.caa.go.jp/what/businessopportunity/
+  section: 業務提供誘引販売取引に対する規制 7．行政処分・罰則
+parent: tokusho-business-opportunity

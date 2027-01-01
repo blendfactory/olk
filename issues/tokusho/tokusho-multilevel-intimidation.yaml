@@ -1,0 +1,22 @@
+id: tokusho-multilevel-intimidation
+title: 連鎖販売取引における威迫・困惑
+summary: 連鎖販売取引で契約させたり、解除を妨げたりするために、相手を脅して困らせてはならない。
+triggers:
+- 大声で責め立てて会員契約をさせる
+- 解約を申し出た会員を脅してあきらめさせる
+- 大勢で取り囲んで契約を迫る
+provisions:
+- law_id: 351AC0000000057
+  path: art34/para3
+  role: primary
+sources:
+- kind: guideline
+  title: 特定商取引に関する法律等の施行について（通達）
+  url: https://www.caa.go.jp/policies/policy/consumer_transaction/specified_commercial_transactions/assets/consumer_transaction_cms101_2401119_01.pdf
+  page: 68
+  section: 第34条関係
+- kind: guideline
+  title: 特定商取引法ガイド 連鎖販売取引
+  url: https://www.no-trouble.caa.go.jp/what/multilevelmarketing/
+  section: 連鎖販売取引に対する規制 2．禁止行為（法第34条）
+parent: tokusho-multilevel

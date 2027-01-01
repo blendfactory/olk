@@ -1,0 +1,28 @@
+id: tokusho-door-rescission
+title: 訪問販売における不実告知等による意思表示の取消し
+summary: 訪問販売の勧誘で不実のことを告げられたり、故意に事実を告げられなかったりして誤認し、それによって申込みや承諾をした相手は、その意思表示を取り消すことができる。
+triggers:
+- 事実と違う説明を信じて契約した相手から取消しを求められる
+- 説明されなかった事実が後で分かって契約を取り消したいと言われる
+- 取消しを求める期限を確認する
+provisions:
+- law_id: 351AC0000000057
+  path: art9_3/para1
+  role: primary
+- law_id: 351AC0000000057
+  path: art6/para1
+  role: related
+- law_id: 351AC0000000057
+  path: art6/para2
+  role: related
+sources:
+- kind: guideline
+  title: 特定商取引に関する法律等の施行について（通達）
+  url: https://www.caa.go.jp/policies/policy/consumer_transaction/specified_commercial_transactions/assets/consumer_transaction_cms101_2401119_01.pdf
+  page: 20
+  section: 第9条の3関係
+- kind: guideline
+  title: 特定商取引法ガイド 訪問販売
+  url: https://www.no-trouble.caa.go.jp/what/doortodoorsales/
+  section: 訪問販売に対する規制 8．契約の申込み又はその承諾の意思表示の取消し（法第9条の3）
+parent: tokusho-door-to-door

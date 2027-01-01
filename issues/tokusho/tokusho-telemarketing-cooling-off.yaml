@@ -1,0 +1,28 @@
+id: tokusho-telemarketing-cooling-off
+title: 電話勧誘販売におけるクーリング・オフ
+summary: 電話勧誘販売で申込みや契約をした相手は、法定書面を受け取った日から8日以内であれば、書面や電磁的記録で無条件に申込みの撤回や契約の解除ができる。
+triggers:
+- 電話で契約した後しばらくの間は無条件でやめられる
+- 電話で勧めた契約の解約を書面やメールで受け付ける
+- 解約されたら受け取った代金を返す
+provisions:
+- law_id: 351AC0000000057
+  path: art24/para1
+  role: primary
+- law_id: 351AC0000000057
+  path: art24/para2
+  role: related
+- law_id: 351AC0000000057
+  path: art24/para3
+  role: related
+sources:
+- kind: guideline
+  title: 特定商取引に関する法律等の施行について（通達）
+  url: https://www.caa.go.jp/policies/policy/consumer_transaction/specified_commercial_transactions/assets/consumer_transaction_cms101_2401119_01.pdf
+  page: 50
+  section: 第24条関係
+- kind: guideline
+  title: 特定商取引法ガイド 電話勧誘販売
+  url: https://www.no-trouble.caa.go.jp/what/telemarketing/
+  section: 電話勧誘販売に対する規制 7．契約の申込みの撤回又は契約の解除（クーリング・オフ制度）（法第24条）
+parent: tokusho-telemarketing

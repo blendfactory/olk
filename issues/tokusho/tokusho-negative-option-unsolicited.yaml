@@ -1,0 +1,22 @@
+id: tokusho-negative-option-unsolicited
+title: 注文していない相手への商品の送付
+summary: 売買契約の申込みや締結をしていない相手に、申込みをさせる目的で商品を送付した場合、事業者はその商品の返還を請求できない。
+triggers:
+- 注文していない人に商品を送り、代金を請求する
+- 申し込んでいない商品が一方的に届く
+- 送り付けた商品を処分されたとして代金を求める
+provisions:
+- law_id: 351AC0000000057
+  path: art59/para1
+  role: primary
+sources:
+- kind: guideline
+  title: 特定商取引に関する法律等の施行について（通達）
+  url: https://www.caa.go.jp/policies/policy/consumer_transaction/specified_commercial_transactions/assets/consumer_transaction_cms101_2401119_01.pdf
+  page: 123
+  section: 第59条、第59条の2関係
+- kind: qa
+  title: 売買契約に基づかないで送付された商品に関するQ＆A
+  url: https://www.no-trouble.caa.go.jp/qa/negativeoption.html
+  section: Q2・Q3
+parent: tokusho-negative-option

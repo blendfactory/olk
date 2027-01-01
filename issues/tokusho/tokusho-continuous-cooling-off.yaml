@@ -1,0 +1,28 @@
+id: tokusho-continuous-cooling-off
+title: 特定継続的役務提供におけるクーリング・オフ
+summary: 特定継続的役務提供等契約の相手方は、契約書面を受け取った日から8日以内であれば、書面や電磁的記録で契約を解除でき、関連商品の販売契約も解除できる場合がある。
+triggers:
+- コース契約の後しばらくの間は無条件でやめられる
+- 解約の連絡を書面やメールで受け付ける
+- コースと一緒に買った商品も返したいと言われる
+provisions:
+- law_id: 351AC0000000057
+  path: art48/para1
+  role: primary
+- law_id: 351AC0000000057
+  path: art48/para2
+  role: related
+- law_id: 351AC0000000057
+  path: art48/para3
+  role: related
+sources:
+- kind: guideline
+  title: 特定商取引に関する法律等の施行について（通達）
+  url: https://www.caa.go.jp/policies/policy/consumer_transaction/specified_commercial_transactions/assets/consumer_transaction_cms101_2401119_01.pdf
+  page: 89
+  section: 第48条関係
+- kind: guideline
+  title: 特定商取引法ガイド 特定継続的役務提供
+  url: https://www.no-trouble.caa.go.jp/what/continuousservices/
+  section: 特定継続的役務提供に対する規制 6．契約の解除（クーリング・オフ制度）（法第48条）
+parent: tokusho-continuous-services

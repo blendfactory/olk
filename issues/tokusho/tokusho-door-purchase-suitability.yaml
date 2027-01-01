@@ -1,0 +1,31 @@
+id: tokusho-door-purchase-suitability
+title: 訪問購入における適合性・迷惑勧誘等の指示対象行為
+summary: 迷惑を覚えさせる仕方での勧誘、判断力の不足に乗じた契約、知識・経験に照らして不適当な勧誘などは、省令で定める指示対象行為として行政処分の対象になる。
+triggers:
+- 夜遅い時間や早朝に訪問する
+- 判断力が十分でない高齢者から品物を買い取る
+- 長時間にわたって勧誘を続ける
+provisions:
+- law_id: 351AC0000000057
+  path: art58_12/para1/item4
+  role: primary
+- law_id: 351M50000400089
+  path: art146/para1/item1
+  role: related
+- law_id: 351M50000400089
+  path: art146/para1/item2
+  role: related
+- law_id: 351M50000400089
+  path: art146/para1/item3
+  role: related
+sources:
+- kind: guideline
+  title: 特定商取引に関する法律等の施行について（通達）
+  url: https://www.caa.go.jp/policies/policy/consumer_transaction/specified_commercial_transactions/assets/consumer_transaction_cms101_2401119_01.pdf
+  page: 115
+  section: 第58条の12関係
+- kind: guideline
+  title: 特定商取引法ガイド 訪問購入
+  url: https://www.no-trouble.caa.go.jp/what/doortodoorpurchases/
+  section: 訪問購入に対する規制 9．行政処分・罰則
+parent: tokusho-door-purchase

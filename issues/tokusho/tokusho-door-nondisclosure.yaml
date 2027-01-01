@@ -1,0 +1,29 @@
+id: tokusho-door-nondisclosure
+title: 訪問販売における故意の事実の不告知
+summary: 訪問販売の勧誘で、商品の性能、価格、支払条件、引渡時期、撤回・解除に関する事項などについて、相手の不利益になる事実をわざと告げないことは禁止される。
+triggers:
+- 大事な条件を説明しないまま契約させる
+- 不利になる事情を黙って勧誘する
+- 解約できることを説明せずに解約をあきらめる
+- 必要な数量より多く売るために不要であることを言わない
+provisions:
+- law_id: 351AC0000000057
+  path: art6/para2
+  role: primary
+- law_id: 351AC0000000057
+  path: art7/para1/item2
+  role: related
+- law_id: 351AC0000000057
+  path: art7/para1/item3
+  role: related
+sources:
+- kind: guideline
+  title: 特定商取引に関する法律等の施行について（通達）
+  url: https://www.caa.go.jp/policies/policy/consumer_transaction/specified_commercial_transactions/assets/consumer_transaction_cms101_2401119_01.pdf
+  page: 13
+  section: 第6条関係 (2)
+- kind: guideline
+  title: 特定商取引法ガイド 訪問販売
+  url: https://www.no-trouble.caa.go.jp/what/doortodoorsales/
+  section: 訪問販売に対する規制 4．禁止行為（法第6条）
+parent: tokusho-door-to-door

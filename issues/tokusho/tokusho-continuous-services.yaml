@@ -1,0 +1,17 @@
+id: tokusho-continuous-services
+title: 特定継続的役務提供
+summary: エステや語学教室など、長期・継続的な役務の提供と高額の対価を約する取引における書面・広告・禁止行為・解約に関する論点。
+triggers:
+- 長期間のエステや教室のコースを販売する
+- 継続的なサービスを前払いで契約してもらう
+provisions: []
+sources:
+- kind: guideline
+  title: 特定商取引に関する法律等の施行について（通達）
+  url: https://www.caa.go.jp/policies/policy/consumer_transaction/specified_commercial_transactions/assets/consumer_transaction_cms101_2401119_01.pdf
+  page: 81
+  section: 第4章（特定継続的役務提供）関係
+- kind: guideline
+  title: 特定商取引法ガイド 特定継続的役務提供
+  url: https://www.no-trouble.caa.go.jp/what/continuousservices/
+  section: 特定継続的役務提供に対する規制

@@ -1,0 +1,32 @@
+id: tokusho-telemarketing-suitability
+title: 電話勧誘販売における適合性・迷惑勧誘等の指示対象行為
+summary: 迷惑を覚えさせる仕方での勧誘、判断力の不足に乗じた契約、知識・経験・財産の状況に照らして不適当な勧誘などは、省令で定める指示対象行為として行政処分の対象になる。
+triggers:
+- 夜遅い時間や早朝に電話をかける
+- 判断力が十分でない高齢者に電話で契約させる
+- 収入に見合わない高額な契約を電話で勧める
+- 長時間にわたって電話で勧誘を続ける
+provisions:
+- law_id: 351AC0000000057
+  path: art22/para1/item5
+  role: primary
+- law_id: 351M50000400089
+  path: art64/para1/item1
+  role: related
+- law_id: 351M50000400089
+  path: art64/para1/item2
+  role: related
+- law_id: 351M50000400089
+  path: art64/para1/item3
+  role: related
+sources:
+- kind: guideline
+  title: 特定商取引に関する法律等の施行について（通達）
+  url: https://www.caa.go.jp/policies/policy/consumer_transaction/specified_commercial_transactions/assets/consumer_transaction_cms101_2401119_01.pdf
+  page: 49
+  section: 第22条関係
+- kind: guideline
+  title: 特定商取引法ガイド 電話勧誘販売
+  url: https://www.no-trouble.caa.go.jp/what/telemarketing/
+  section: 電話勧誘販売に対する規制 6．行政処分・罰則
+parent: tokusho-telemarketing

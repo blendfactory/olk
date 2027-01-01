@@ -1,0 +1,25 @@
+id: tokusho-door-purchase-intimidation
+title: 訪問購入における威迫・困惑
+summary: 訪問購入で契約させたり、撤回・解除を妨げたりするため、また物品の引渡しを受けるために、相手を脅して困らせてはならない。
+triggers:
+- 大声で責め立てて品物を売らせる
+- 帰りそうにせず居座って契約させる
+- 品物を渡すように脅す
+provisions:
+- law_id: 351AC0000000057
+  path: art58_10/para3
+  role: primary
+- law_id: 351AC0000000057
+  path: art58_10/para5
+  role: related
+sources:
+- kind: guideline
+  title: 特定商取引に関する法律等の施行について（通達）
+  url: https://www.caa.go.jp/policies/policy/consumer_transaction/specified_commercial_transactions/assets/consumer_transaction_cms101_2401119_01.pdf
+  page: 111
+  section: 第58条の10関係
+- kind: guideline
+  title: 特定商取引法ガイド 訪問購入
+  url: https://www.no-trouble.caa.go.jp/what/doortodoorpurchases/
+  section: 訪問購入に対する規制 6．禁止行為（法第58条の10）
+parent: tokusho-door-purchase

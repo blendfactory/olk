@@ -1,0 +1,28 @@
+id: tokusho-telemarketing-rescission
+title: 電話勧誘販売における不実告知等による意思表示の取消し
+summary: 電話勧誘販売の勧誘で不実のことを告げられたり、故意に事実を告げられなかったりして誤認し、それによって申込みや承諾をした相手は、その意思表示を取り消すことができる。
+triggers:
+- 電話での事実と違う説明を信じて契約した相手から取消しを求められる
+- 電話で説明されなかった事実が後で分かって取り消したいと言われる
+- 取消しを求める期限を確認する
+provisions:
+- law_id: 351AC0000000057
+  path: art24_3/para1
+  role: primary
+- law_id: 351AC0000000057
+  path: art21/para1
+  role: related
+- law_id: 351AC0000000057
+  path: art21/para2
+  role: related
+sources:
+- kind: guideline
+  title: 特定商取引に関する法律等の施行について（通達）
+  url: https://www.caa.go.jp/policies/policy/consumer_transaction/specified_commercial_transactions/assets/consumer_transaction_cms101_2401119_01.pdf
+  page: 52
+  section: 第24条の3関係
+- kind: guideline
+  title: 特定商取引法ガイド 電話勧誘販売
+  url: https://www.no-trouble.caa.go.jp/what/telemarketing/
+  section: 電話勧誘販売に対する規制 9．契約の申込み又はその承諾の意思表示の取消し（法第24条の3）
+parent: tokusho-telemarketing

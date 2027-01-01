@@ -1,0 +1,28 @@
+id: tokusho-door-purchase-cooling-off
+title: 訪問購入におけるクーリング・オフ
+summary: 訪問購入で申込みや契約をした相手は、法定書面を受け取った日から8日以内であれば、書面や電磁的記録で申込みの撤回や契約の解除ができ、解除は原則として第三者にも対抗できる。
+triggers:
+- 品物を売った後しばらくの間は無条件で契約をやめられる
+- 解約の連絡を書面やメールで受け付ける
+- 解約されたら品物を返す
+provisions:
+- law_id: 351AC0000000057
+  path: art58_14/para1
+  role: primary
+- law_id: 351AC0000000057
+  path: art58_14/para2
+  role: related
+- law_id: 351AC0000000057
+  path: art58_14/para3
+  role: related
+sources:
+- kind: guideline
+  title: 特定商取引に関する法律等の施行について（通達）
+  url: https://www.caa.go.jp/policies/policy/consumer_transaction/specified_commercial_transactions/assets/consumer_transaction_cms101_2401119_01.pdf
+  page: 116
+  section: 第58条の14関係
+- kind: guideline
+  title: 特定商取引法ガイド 訪問購入
+  url: https://www.no-trouble.caa.go.jp/what/doortodoorpurchases/
+  section: 訪問購入に対する規制 10．契約の申込みの撤回又は契約の解除（クーリング・オフ制度）（第58条の14）
+parent: tokusho-door-purchase

@@ -1,0 +1,22 @@
+id: tokusho-business-refund
+title: 業務提供誘引販売取引における債務の履行拒否・遅延
+summary: 業務提供誘引販売契約に基づく債務や、解除によって生じる返金などの債務の履行を拒否したり、不当に遅らせたりすることは行政処分の対象になる。
+triggers:
+- 解約した相手に返金しない
+- 返金の手続きを何か月も引き延ばす
+- 約束した仕事を提供しない
+provisions:
+- law_id: 351AC0000000057
+  path: art56/para1/item1
+  role: primary
+sources:
+- kind: guideline
+  title: 特定商取引に関する法律等の施行について（通達）
+  url: https://www.caa.go.jp/policies/policy/consumer_transaction/specified_commercial_transactions/assets/consumer_transaction_cms101_2401119_01.pdf
+  page: 101
+  section: 第56条関係
+- kind: guideline
+  title: 特定商取引法ガイド 業務提供誘引販売取引
+  url: https://www.no-trouble.caa.go.jp/what/businessopportunity/
+  section: 業務提供誘引販売取引に対する規制 7．行政処分・罰則
+parent: tokusho-business-opportunity

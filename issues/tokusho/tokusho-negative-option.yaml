@@ -1,0 +1,17 @@
+id: tokusho-negative-option
+title: ネガティブオプション（売買契約に基づかないで送付された商品）
+summary: 注文していないのに一方的に送り付けられた商品の取扱いに関する論点。
+triggers:
+- 注文していない人に商品を送る
+- 身に覚えのない荷物が届く
+provisions: []
+sources:
+- kind: guideline
+  title: 特定商取引に関する法律等の施行について（通達）
+  url: https://www.caa.go.jp/policies/policy/consumer_transaction/specified_commercial_transactions/assets/consumer_transaction_cms101_2401119_01.pdf
+  page: 123
+  section: 第59条、第59条の2関係
+- kind: qa
+  title: 売買契約に基づかないで送付された商品に関するQ＆A
+  url: https://www.no-trouble.caa.go.jp/qa/negativeoption.html
+  section: Q2・Q3

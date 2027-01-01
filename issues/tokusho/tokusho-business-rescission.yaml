@@ -1,0 +1,25 @@
+id: tokusho-business-rescission
+title: 業務提供誘引販売取引における不実告知等による意思表示の取消し
+summary: 業務提供誘引販売契約の勧誘で不実のことを告げられたり、故意に事実を告げられなかったりして誤認し、それによって申込みや承諾をした相手は、その意思表示を取り消すことができる。
+triggers:
+- 事実と違う収入の説明を信じて契約した相手から取消しを求められる
+- 説明されなかった条件が後で分かって取り消したいと言われる
+- 取消しを求める期限を確認する
+provisions:
+- law_id: 351AC0000000057
+  path: art58_2/para1
+  role: primary
+- law_id: 351AC0000000057
+  path: art52/para1
+  role: related
+sources:
+- kind: guideline
+  title: 特定商取引に関する法律等の施行について（通達）
+  url: https://www.caa.go.jp/policies/policy/consumer_transaction/specified_commercial_transactions/assets/consumer_transaction_cms101_2401119_01.pdf
+  page: 102
+  section: 第58条の2関係
+- kind: guideline
+  title: 特定商取引法ガイド 業務提供誘引販売取引
+  url: https://www.no-trouble.caa.go.jp/what/businessopportunity/
+  section: 業務提供誘引販売取引に対する規制 9．契約の申込み又はその承諾の意思表示の取消し（法第58条の2）
+parent: tokusho-business-opportunity

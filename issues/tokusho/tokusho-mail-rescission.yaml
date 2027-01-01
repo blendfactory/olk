@@ -1,0 +1,28 @@
+id: tokusho-mail-rescission
+title: 最終確認画面等の不実表示等による意思表示の取消し
+summary: 最終確認画面等で不実の表示や必要な表示の欠落、誤認させる表示があったために誤認して申し込んだ相手は、その申込みの意思表示を取り消すことができる。
+triggers:
+- 確認画面に条件が表示されていなかったとして申込みの取消しを求められる
+- 申込みボタンだと分からない表示で注文した相手から取消しを求められる
+- 1回だけの購入だと思い込んで申し込んだと言われる
+provisions:
+- law_id: 351AC0000000057
+  path: art15_4/para1
+  role: primary
+- law_id: 351AC0000000057
+  path: art12_6/para1
+  role: related
+- law_id: 351AC0000000057
+  path: art12_6/para2
+  role: related
+sources:
+- kind: guideline
+  title: 特定商取引に関する法律等の施行について（通達）
+  url: https://www.caa.go.jp/policies/policy/consumer_transaction/specified_commercial_transactions/assets/consumer_transaction_cms101_2401119_01.pdf
+  page: 44
+  section: 第15条の4関係
+- kind: guideline
+  title: 特定商取引法ガイド 通信販売
+  url: https://www.no-trouble.caa.go.jp/what/mailorder/
+  section: 通信販売に対する規制 12．契約の申込みの意思表示の取消し（法第15条の4）
+parent: tokusho-mail-order

@@ -1,0 +1,22 @@
+id: tokusho-door-purchase-misrepresentation
+title: 訪問購入における不実告知
+summary: 訪問購入の勧誘等で、物品の種類、購入価格、撤回・解除や引渡しの拒絶に関する事項などについて事実と違うことを告げてはならない。
+triggers:
+- 買い取り価格を実際と違えて伝える
+- 解約できないと事実と違う説明をする
+- 品物を返してもらえないと言う
+provisions:
+- law_id: 351AC0000000057
+  path: art58_10/para1
+  role: primary
+sources:
+- kind: guideline
+  title: 特定商取引に関する法律等の施行について（通達）
+  url: https://www.caa.go.jp/policies/policy/consumer_transaction/specified_commercial_transactions/assets/consumer_transaction_cms101_2401119_01.pdf
+  page: 111
+  section: 第58条の10関係
+- kind: guideline
+  title: 特定商取引法ガイド 訪問購入
+  url: https://www.no-trouble.caa.go.jp/what/doortodoorpurchases/
+  section: 訪問購入に対する規制 6．禁止行為（法第58条の10）
+parent: tokusho-door-purchase

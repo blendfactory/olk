@@ -1,0 +1,25 @@
+id: tokusho-door-purchase-damages-limit
+title: 訪問購入の契約解除等に伴う損害賠償等の額の制限
+summary: 訪問購入の契約が解除された場合などに、購入業者が請求できる損害賠償や違約金の額には上限がある。
+triggers:
+- 解約した相手に請求する違約金を決める
+- 品物が引き渡されなかったときの請求額を決める
+- 解約時の精算額を契約書に書く
+provisions:
+- law_id: 351AC0000000057
+  path: art58_16/para1
+  role: primary
+- law_id: 351AC0000000057
+  path: art58_16/para2
+  role: related
+sources:
+- kind: guideline
+  title: 特定商取引に関する法律等の施行について（通達）
+  url: https://www.caa.go.jp/policies/policy/consumer_transaction/specified_commercial_transactions/assets/consumer_transaction_cms101_2401119_01.pdf
+  page: 119
+  section: 第58条の16関係
+- kind: guideline
+  title: 特定商取引法ガイド 訪問購入
+  url: https://www.no-trouble.caa.go.jp/what/doortodoorpurchases/
+  section: 訪問購入に対する規制 12．契約を解除した場合の損害賠償等の額の制限（法第58条の16）
+parent: tokusho-door-purchase

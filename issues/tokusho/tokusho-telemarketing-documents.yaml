@@ -1,0 +1,28 @@
+id: tokusho-telemarketing-documents
+title: 電話勧誘販売における書面の交付
+summary: 電話勧誘販売で郵便等により申込みを受けたときや契約を締結したときは、法定の事項を記載した書面を交付しなければならない。
+triggers:
+- 電話で勧めた相手に申込書や契約書を郵送する
+- 契約書面に解約できる期間のことを書く
+- 電話で契約した相手に契約内容の書面を渡す
+provisions:
+- law_id: 351AC0000000057
+  path: art18/para1
+  role: primary
+- law_id: 351AC0000000057
+  path: art19/para1
+  role: primary
+- law_id: 351AC0000000057
+  path: art18/para2
+  role: related
+sources:
+- kind: guideline
+  title: 特定商取引に関する法律等の施行について（通達）
+  url: https://www.caa.go.jp/policies/policy/consumer_transaction/specified_commercial_transactions/assets/consumer_transaction_cms101_2401119_01.pdf
+  page: 46
+  section: 第18条、第19条関係
+- kind: guideline
+  title: 特定商取引法ガイド 電話勧誘販売
+  url: https://www.no-trouble.caa.go.jp/what/telemarketing/
+  section: 電話勧誘販売に対する規制 3．書面の交付（法第18条、法第19条）
+parent: tokusho-telemarketing

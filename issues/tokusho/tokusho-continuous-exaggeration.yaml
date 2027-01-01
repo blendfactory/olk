@@ -1,0 +1,22 @@
+id: tokusho-continuous-exaggeration
+title: 特定継続的役務提供の誇大広告等
+summary: 特定継続的役務提供の広告で、役務の内容や効果などについて、著しく事実に相違する、又は実際より著しく優良・有利と誤認させる表示をしてはならない。
+triggers:
+- 根拠のない効果をコースの広告でうたう
+- 料金や解約条件を実際より有利に見せる
+- 誰でも必ず上達すると広告に書く
+provisions:
+- law_id: 351AC0000000057
+  path: art43/para1
+  role: primary
+sources:
+- kind: guideline
+  title: 特定商取引に関する法律等の施行について（通達）
+  url: https://www.caa.go.jp/policies/policy/consumer_transaction/specified_commercial_transactions/assets/consumer_transaction_cms101_2401119_01.pdf
+  page: 86
+  section: 第43条関係
+- kind: guideline
+  title: 特定商取引法ガイド 特定継続的役務提供
+  url: https://www.no-trouble.caa.go.jp/what/continuousservices/
+  section: 特定継続的役務提供に対する規制 2．誇大広告等の禁止（法第43条）
+parent: tokusho-continuous-services

@@ -1,0 +1,22 @@
+id: tokusho-business-nuisance
+title: 業務提供誘引販売取引で契約しない意思を示した相手への迷惑な勧誘
+summary: 業務提供誘引販売契約を結ばない意思を示している相手に、迷惑を覚えさせるような仕方で勧誘してはならない。
+triggers:
+- 断っているのに長時間説明を続ける
+- 断った相手に何度も連絡して勧誘する
+- 帰りたいと言っている相手を引き留める
+provisions:
+- law_id: 351AC0000000057
+  path: art56/para1/item3
+  role: primary
+sources:
+- kind: guideline
+  title: 特定商取引に関する法律等の施行について（通達）
+  url: https://www.caa.go.jp/policies/policy/consumer_transaction/specified_commercial_transactions/assets/consumer_transaction_cms101_2401119_01.pdf
+  page: 101
+  section: 第56条関係
+- kind: guideline
+  title: 特定商取引法ガイド 業務提供誘引販売取引
+  url: https://www.no-trouble.caa.go.jp/what/businessopportunity/
+  section: 業務提供誘引販売取引に対する規制 7．行政処分・罰則
+parent: tokusho-business-opportunity

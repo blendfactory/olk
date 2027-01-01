@@ -1,0 +1,28 @@
+id: tokusho-mail-statutory-return
+title: 通信販売における返品（申込みの撤回・解除）
+summary: 返品についての特約を広告に表示していない場合、購入者は商品を受け取った日から8日以内であれば、送料を負担して申込みの撤回や契約の解除ができる。
+triggers:
+- 返品の条件を広告に書いていない場合の返品を受け付ける
+- 商品到着後しばらくの間の返品に応じる
+- 返品時の送料を購入者に負担してもらう
+provisions:
+- law_id: 351AC0000000057
+  path: art15_3/para1
+  role: primary
+- law_id: 351AC0000000057
+  path: art15_3/para2
+  role: related
+- law_id: 351AC0000000057
+  path: art11/para1/item5
+  role: related
+sources:
+- kind: guideline
+  title: 特定商取引に関する法律等の施行について（通達）
+  url: https://www.caa.go.jp/policies/policy/consumer_transaction/specified_commercial_transactions/assets/consumer_transaction_cms101_2401119_01.pdf
+  page: 43
+  section: 第15条の3関係
+- kind: guideline
+  title: 特定商取引法ガイド 通信販売
+  url: https://www.no-trouble.caa.go.jp/what/mailorder/
+  section: 通信販売に対する規制 11．契約の申込みの撤回又は契約の解除（法第15条の3）
+parent: tokusho-mail-order

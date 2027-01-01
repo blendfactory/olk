@@ -1,0 +1,28 @@
+id: tokusho-mail-fax-ads
+title: 承諾のないファクシミリ広告
+summary: あらかじめ承諾を得ていない相手に、通信販売のファクシミリ広告を送ってはならない。送る場合は受信しない旨を伝えられる事項の表示などが必要になる。
+triggers:
+- 取引先にFAXで商品案内を送る
+- FAXでの案内を受け取るかどうか事前に確認する
+- FAXの案内に送信停止の連絡先を書く
+provisions:
+- law_id: 351AC0000000057
+  path: art12_5/para1
+  role: primary
+- law_id: 351AC0000000057
+  path: art12_5/para2
+  role: related
+- law_id: 351AC0000000057
+  path: art12_5/para4
+  role: related
+sources:
+- kind: guideline
+  title: 特定商取引に関する法律等の施行について（通達）
+  url: https://www.caa.go.jp/policies/policy/consumer_transaction/specified_commercial_transactions/assets/consumer_transaction_cms101_2401119_01.pdf
+  page: 36
+  section: 第12条の5関係
+- kind: guideline
+  title: 特定商取引法ガイド 通信販売
+  url: https://www.no-trouble.caa.go.jp/what/mailorder/
+  section: 通信販売に対する規制 4．未承諾者に対するファクシミリ広告の提供の禁止（法第12条の5）
+parent: tokusho-mail-order

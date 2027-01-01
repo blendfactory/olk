@@ -1,0 +1,22 @@
+id: tokusho-business-luring
+title: 業務提供誘引販売取引における目的を隠した誘い出し
+summary: 勧誘目的であることを告げずに誘い出した相手に、公衆の出入りしない場所で業務提供誘引販売契約の締結について勧誘してはならない。
+triggers:
+- 仕事の説明会だと言わずに事務所に呼び出す
+- 別の目的だと言って誘い出す
+- 人目のない部屋で契約を勧める
+provisions:
+- law_id: 351AC0000000057
+  path: art52/para3
+  role: primary
+sources:
+- kind: guideline
+  title: 特定商取引に関する法律等の施行について（通達）
+  url: https://www.caa.go.jp/policies/policy/consumer_transaction/specified_commercial_transactions/assets/consumer_transaction_cms101_2401119_01.pdf
+  page: 96
+  section: 第52条関係
+- kind: guideline
+  title: 特定商取引法ガイド 業務提供誘引販売取引
+  url: https://www.no-trouble.caa.go.jp/what/businessopportunity/
+  section: 業務提供誘引販売取引に対する規制 2．禁止行為（法第52条）
+parent: tokusho-business-opportunity

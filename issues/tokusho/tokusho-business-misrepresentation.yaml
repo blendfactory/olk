@@ -1,0 +1,23 @@
+id: tokusho-business-misrepresentation
+title: 業務提供誘引販売取引における不実告知・故意の不告知
+summary: 業務提供誘引販売取引の勧誘等で、商品の性能、特定負担、契約の解除、業務提供利益などに関する事項について、事実と違うことを告げたり、わざと事実を告げなかったりしてはならない。
+triggers:
+- 実際より多く稼げるように収入の話をする
+- 初期費用や購入条件を実際と違えて説明する
+- 仕事の量や報酬の条件を説明しない
+- やめられる契約なのに「やめられない」と伝える
+provisions:
+- law_id: 351AC0000000057
+  path: art52/para1
+  role: primary
+sources:
+- kind: guideline
+  title: 特定商取引に関する法律等の施行について（通達）
+  url: https://www.caa.go.jp/policies/policy/consumer_transaction/specified_commercial_transactions/assets/consumer_transaction_cms101_2401119_01.pdf
+  page: 96
+  section: 第52条関係
+- kind: guideline
+  title: 特定商取引法ガイド 業務提供誘引販売取引
+  url: https://www.no-trouble.caa.go.jp/what/businessopportunity/
+  section: 業務提供誘引販売取引に対する規制 2．禁止行為（法第52条）
+parent: tokusho-business-opportunity

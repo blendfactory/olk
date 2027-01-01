@@ -1,0 +1,28 @@
+id: tokusho-business-cooling-off
+title: 業務提供誘引販売契約のクーリング・オフ
+summary: 業務提供誘引販売契約の相手方は、契約書面を受け取った日から20日以内であれば、書面や電磁的記録で契約を解除できる。
+triggers:
+- 契約した後しばらくの間は無条件でやめられる
+- 解約の連絡を書面やメールで受け付ける
+- 契約書面に解約できる期間のことを書く
+provisions:
+- law_id: 351AC0000000057
+  path: art58/para1
+  role: primary
+- law_id: 351AC0000000057
+  path: art58/para2
+  role: related
+- law_id: 351AC0000000057
+  path: art58/para3
+  role: related
+sources:
+- kind: guideline
+  title: 特定商取引に関する法律等の施行について（通達）
+  url: https://www.caa.go.jp/policies/policy/consumer_transaction/specified_commercial_transactions/assets/consumer_transaction_cms101_2401119_01.pdf
+  page: 102
+  section: 第58条関係
+- kind: guideline
+  title: 特定商取引法ガイド 業務提供誘引販売取引
+  url: https://www.no-trouble.caa.go.jp/what/businessopportunity/
+  section: 業務提供誘引販売取引に対する規制 8．契約の解除（クーリング・オフ制度）（法第58条）
+parent: tokusho-business-opportunity

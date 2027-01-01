@@ -1,0 +1,22 @@
+id: tokusho-telemarketing-misrepresentation
+title: 電話勧誘販売における不実告知
+summary: 電話勧誘販売の勧誘等で、商品の性能、価格、支払条件、撤回・解除に関する事項などについて事実と違うことを告げてはならない。
+triggers:
+- 電話で実際と違う性能や効果を説明する
+- やめられる契約なのに「やめられない」と電話で伝える
+- 実際より安い価格を電話で告げる
+provisions:
+- law_id: 351AC0000000057
+  path: art21/para1
+  role: primary
+sources:
+- kind: guideline
+  title: 特定商取引に関する法律等の施行について（通達）
+  url: https://www.caa.go.jp/policies/policy/consumer_transaction/specified_commercial_transactions/assets/consumer_transaction_cms101_2401119_01.pdf
+  page: 48
+  section: 第21条関係
+- kind: guideline
+  title: 特定商取引法ガイド 電話勧誘販売
+  url: https://www.no-trouble.caa.go.jp/what/telemarketing/
+  section: 電話勧誘販売に対する規制 5．禁止行為（法第21条）
+parent: tokusho-telemarketing

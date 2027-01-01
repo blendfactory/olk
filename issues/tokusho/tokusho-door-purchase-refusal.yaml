@@ -1,0 +1,25 @@
+id: tokusho-door-purchase-refusal
+title: 訪問購入における勧誘を受ける意思の確認と再勧誘の禁止
+summary: 訪問購入では、勧誘に先立って勧誘を受ける意思があることを確認しなければならず、契約しない意思を示した相手に勧誘してはならない。
+triggers:
+- 査定の話を聞く意思があるか先に確かめる
+- 「売りません」と言われた後も話を続ける
+- 断られた相手に日を改めて訪問する
+provisions:
+- law_id: 351AC0000000057
+  path: art58_6/para2
+  role: primary
+- law_id: 351AC0000000057
+  path: art58_6/para3
+  role: primary
+sources:
+- kind: guideline
+  title: 特定商取引に関する法律等の施行について（通達）
+  url: https://www.caa.go.jp/policies/policy/consumer_transaction/specified_commercial_transactions/assets/consumer_transaction_cms101_2401119_01.pdf
+  page: 107
+  section: 第58条の6関係
+- kind: guideline
+  title: 特定商取引法ガイド 訪問購入
+  url: https://www.no-trouble.caa.go.jp/what/doortodoorpurchases/
+  section: 訪問購入に対する規制 3．再勧誘の禁止等（法第58条の6第2項、第3項）
+parent: tokusho-door-purchase

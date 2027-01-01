@@ -1,0 +1,28 @@
+id: tokusho-continuous-midterm-cancel
+title: 特定継続的役務提供契約の中途解約
+summary: クーリング・オフ期間の経過後も、相手方は将来に向かって契約を解除できる。事業者が請求できる損害賠償等の額には上限があり、関連商品の販売契約も解除できる場合がある。
+triggers:
+- 利用者がコースを途中でやめたいと言ってくる
+- 途中解約のときに請求する金額を決める
+- 解約時に精算する残額を計算する
+provisions:
+- law_id: 351AC0000000057
+  path: art49/para1
+  role: primary
+- law_id: 351AC0000000057
+  path: art49/para2
+  role: related
+- law_id: 351AC0000000057
+  path: art49/para5
+  role: related
+sources:
+- kind: guideline
+  title: 特定商取引に関する法律等の施行について（通達）
+  url: https://www.caa.go.jp/policies/policy/consumer_transaction/specified_commercial_transactions/assets/consumer_transaction_cms101_2401119_01.pdf
+  page: 91
+  section: 第49条関係
+- kind: guideline
+  title: 特定商取引法ガイド 特定継続的役務提供
+  url: https://www.no-trouble.caa.go.jp/what/continuousservices/
+  section: 特定継続的役務提供に対する規制 7．中途解約（法第49条）
+parent: tokusho-continuous-services

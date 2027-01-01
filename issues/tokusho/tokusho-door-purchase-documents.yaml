@@ -1,0 +1,28 @@
+id: tokusho-door-purchase-documents
+title: 訪問購入における書面の交付
+summary: 訪問購入で申込みを受けたときや契約を締結したときは、法定の事項を記載した書面を交付しなければならない。
+triggers:
+- 買い取りの申込書や契約書を渡す
+- 契約書に解約できる期間のことを書く
+- 電子データで契約書面を渡す
+provisions:
+- law_id: 351AC0000000057
+  path: art58_7/para1
+  role: primary
+- law_id: 351AC0000000057
+  path: art58_8/para1
+  role: primary
+- law_id: 351AC0000000057
+  path: art58_7/para2
+  role: related
+sources:
+- kind: guideline
+  title: 特定商取引に関する法律等の施行について（通達）
+  url: https://www.caa.go.jp/policies/policy/consumer_transaction/specified_commercial_transactions/assets/consumer_transaction_cms101_2401119_01.pdf
+  page: 108
+  section: 第58条の7、第58条の8関係
+- kind: guideline
+  title: 特定商取引法ガイド 訪問購入
+  url: https://www.no-trouble.caa.go.jp/what/doortodoorpurchases/
+  section: 訪問購入に対する規制 4．書面の交付（法第58条の7、法第58条の8）
+parent: tokusho-door-purchase

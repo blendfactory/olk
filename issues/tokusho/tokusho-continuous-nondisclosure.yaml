@@ -1,0 +1,28 @@
+id: tokusho-continuous-nondisclosure
+title: 特定継続的役務提供における故意の事実の不告知
+summary: 特定継続的役務提供の勧誘で、役務の内容や効果、料金、提供期間、解除に関する事項などについて、相手の不利益になる事実をわざと告げないことは禁止される。
+triggers:
+- 追加で必要な商品や費用を説明しない
+- 途中でやめられることを説明しない
+- 不利になる条件を黙って勧誘する
+provisions:
+- law_id: 351AC0000000057
+  path: art44/para2
+  role: primary
+- law_id: 351AC0000000057
+  path: art46/para1/item2
+  role: related
+- law_id: 351AC0000000057
+  path: art46/para1/item3
+  role: related
+sources:
+- kind: guideline
+  title: 特定商取引に関する法律等の施行について（通達）
+  url: https://www.caa.go.jp/policies/policy/consumer_transaction/specified_commercial_transactions/assets/consumer_transaction_cms101_2401119_01.pdf
+  page: 86
+  section: 第44条関係
+- kind: guideline
+  title: 特定商取引法ガイド 特定継続的役務提供
+  url: https://www.no-trouble.caa.go.jp/what/continuousservices/
+  section: 特定継続的役務提供に対する規制 3．禁止行為（法第44条）
+parent: tokusho-continuous-services

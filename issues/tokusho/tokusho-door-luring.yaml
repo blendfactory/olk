@@ -1,0 +1,22 @@
+id: tokusho-door-luring
+title: 訪問販売における目的を隠した誘い出し
+summary: 勧誘目的であることを告げずに呼び止めて同行させるなどの方法で誘い出した相手に、公衆の出入りしない場所で勧誘してはならない。
+triggers:
+- 街頭で声をかけて事務所や喫茶店に連れて行く
+- 別の用件だと言って部屋に招き入れる
+- アンケートや無料体験と称して人目のない場所に誘う
+provisions:
+- law_id: 351AC0000000057
+  path: art6/para4
+  role: primary
+sources:
+- kind: guideline
+  title: 特定商取引に関する法律等の施行について（通達）
+  url: https://www.caa.go.jp/policies/policy/consumer_transaction/specified_commercial_transactions/assets/consumer_transaction_cms101_2401119_01.pdf
+  page: 14
+  section: 第6条関係 (4)
+- kind: guideline
+  title: 特定商取引法ガイド 訪問販売
+  url: https://www.no-trouble.caa.go.jp/what/doortodoorsales/
+  section: 訪問販売に対する規制 4．禁止行為（法第6条）
+parent: tokusho-door-to-door

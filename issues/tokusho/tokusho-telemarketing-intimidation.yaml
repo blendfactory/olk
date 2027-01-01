@@ -1,0 +1,22 @@
+id: tokusho-telemarketing-intimidation
+title: 電話勧誘販売における威迫・困惑
+summary: 電話勧誘販売で契約させたり、撤回・解除を妨げたりするために、相手を脅して困らせてはならない。
+triggers:
+- 電話で大声で責め立てて契約させる
+- 電話で脅すような言い方をして解約をあきらめさせる
+- 何度も電話をかけて怖がらせる
+provisions:
+- law_id: 351AC0000000057
+  path: art21/para3
+  role: primary
+sources:
+- kind: guideline
+  title: 特定商取引に関する法律等の施行について（通達）
+  url: https://www.caa.go.jp/policies/policy/consumer_transaction/specified_commercial_transactions/assets/consumer_transaction_cms101_2401119_01.pdf
+  page: 48
+  section: 第21条関係
+- kind: guideline
+  title: 特定商取引法ガイド 電話勧誘販売
+  url: https://www.no-trouble.caa.go.jp/what/telemarketing/
+  section: 電話勧誘販売に対する規制 5．禁止行為（法第21条）
+parent: tokusho-telemarketing

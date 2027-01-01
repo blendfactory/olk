@@ -1,0 +1,25 @@
+id: tokusho-multilevel-misrepresentation
+title: 連鎖販売取引における不実告知
+summary: 連鎖販売取引の勧誘等で、商品の性能、特定負担、契約の解除、特定利益などに関する事項について事実と違うことを告げてはならない。
+triggers:
+- 実際より多く稼げるように収入の話をする
+- やめられる契約なのに「やめられない」と伝える
+- 初期費用や購入条件を実際と違えて説明する
+provisions:
+- law_id: 351AC0000000057
+  path: art34/para1
+  role: primary
+- law_id: 351AC0000000057
+  path: art34/para2
+  role: related
+sources:
+- kind: guideline
+  title: 特定商取引に関する法律等の施行について（通達）
+  url: https://www.caa.go.jp/policies/policy/consumer_transaction/specified_commercial_transactions/assets/consumer_transaction_cms101_2401119_01.pdf
+  page: 68
+  section: 第34条関係
+- kind: guideline
+  title: 特定商取引法ガイド 連鎖販売取引
+  url: https://www.no-trouble.caa.go.jp/what/multilevelmarketing/
+  section: 連鎖販売取引に対する規制 2．禁止行為（法第34条）
+parent: tokusho-multilevel

@@ -1,0 +1,22 @@
+id: tokusho-door-purchase-delivery-misrepresentation
+title: 物品の引渡しを受けるための不実告知・不告知
+summary: 訪問購入で物品の引渡しを受けるために、引渡時期など引渡しに関する重要な事項について、事実と違うことを告げたり、わざと事実を告げなかったりしてはならない。
+triggers:
+- 品物を預かるだけだと言って持ち帰る
+- 後で返すと言って品物を受け取る
+- 品物を渡さなくてよいことを説明せずに持ち帰る
+provisions:
+- law_id: 351AC0000000057
+  path: art58_10/para4
+  role: primary
+sources:
+- kind: guideline
+  title: 特定商取引に関する法律等の施行について（通達）
+  url: https://www.caa.go.jp/policies/policy/consumer_transaction/specified_commercial_transactions/assets/consumer_transaction_cms101_2401119_01.pdf
+  page: 111
+  section: 第58条の10関係
+- kind: guideline
+  title: 特定商取引法ガイド 訪問購入
+  url: https://www.no-trouble.caa.go.jp/what/doortodoorpurchases/
+  section: 訪問購入に対する規制 6．禁止行為（法第58条の10）
+parent: tokusho-door-purchase

@@ -1,0 +1,22 @@
+id: tokusho-multilevel-ad-items
+title: 連鎖販売取引の広告の表示事項
+summary: 連鎖販売取引について広告をするときは、商品や役務の種類、特定負担に関する事項、特定利益について広告するときはその計算方法などを表示しなければならない。
+triggers:
+- 会員募集の広告に必要な費用を載せる
+- 報酬の見込みを広告に載せるときは計算の仕方も書く
+- 扱う商品やサービスの種類を募集広告に書く
+provisions:
+- law_id: 351AC0000000057
+  path: art35/para1
+  role: primary
+sources:
+- kind: guideline
+  title: 特定商取引に関する法律等の施行について（通達）
+  url: https://www.caa.go.jp/policies/policy/consumer_transaction/specified_commercial_transactions/assets/consumer_transaction_cms101_2401119_01.pdf
+  page: 70
+  section: 第35条関係
+- kind: guideline
+  title: 特定商取引法ガイド 連鎖販売取引
+  url: https://www.no-trouble.caa.go.jp/what/multilevelmarketing/
+  section: 連鎖販売取引に対する規制 3．広告の表示（法第35条）
+parent: tokusho-multilevel

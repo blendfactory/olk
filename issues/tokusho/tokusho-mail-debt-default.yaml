@@ -1,0 +1,22 @@
+id: tokusho-mail-debt-default
+title: 通信販売の契約解除に伴う債務不履行
+summary: 通信販売の契約に基づく債務や、解除によって生じる返金などの債務の履行を拒否したり、不当に遅らせたりすることは行政処分の対象になる。
+triggers:
+- 解約した相手への返金を引き延ばす
+- 注文を受けたのに商品を発送しない
+- 問い合わせても返金の手続きが進まない
+provisions:
+- law_id: 351AC0000000057
+  path: art14/para1/item1
+  role: primary
+sources:
+- kind: guideline
+  title: 特定商取引に関する法律等の施行について（通達）
+  url: https://www.caa.go.jp/policies/policy/consumer_transaction/specified_commercial_transactions/assets/consumer_transaction_cms101_2401119_01.pdf
+  page: 42
+  section: 第14条関係
+- kind: guideline
+  title: 特定商取引法ガイド 通信販売
+  url: https://www.no-trouble.caa.go.jp/what/mailorder/
+  section: 通信販売に対する規制 8．契約解除に伴う債務不履行の禁止（法第14条）
+parent: tokusho-mail-order

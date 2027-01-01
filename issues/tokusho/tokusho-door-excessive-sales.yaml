@@ -1,0 +1,34 @@
+id: tokusho-door-excessive-sales
+title: 訪問販売における過量販売
+summary: 日常生活で通常必要な分量を著しく超える商品などを正当な理由なく勧めることは行政処分の対象になり、相手は契約から1年以内なら申込みの撤回や解除ができる。
+triggers:
+- 一人で使い切れない量の商品を勧める
+- 同じ商品を何度も重ねて契約させる
+- 必要以上の回数や期間のサービスを契約させる
+- 大量に契約した後でやめたいと言われる
+provisions:
+- law_id: 351AC0000000057
+  path: art9_2/para1
+  role: primary
+- law_id: 351AC0000000057
+  path: art7/para1/item4
+  role: related
+- law_id: 351AC0000000057
+  path: art9_2/para2
+  role: related
+sources:
+- kind: guideline
+  title: 特定商取引に関する法律等の施行について（通達）
+  url: https://www.caa.go.jp/policies/policy/consumer_transaction/specified_commercial_transactions/assets/consumer_transaction_cms101_2401119_01.pdf
+  page: 19
+  section: 第9条の2関係
+- kind: guideline
+  title: 特定商取引に関する法律等の施行について（通達）
+  url: https://www.caa.go.jp/policies/policy/consumer_transaction/specified_commercial_transactions/assets/consumer_transaction_cms101_2401119_01.pdf
+  page: 15
+  section: 第7条関係 (3)
+- kind: guideline
+  title: 特定商取引法ガイド 訪問販売
+  url: https://www.no-trouble.caa.go.jp/what/doortodoorsales/
+  section: 訪問販売に対する規制 7．過量販売契約の申込みの撤回又は契約の解除（法第9条の2）
+parent: tokusho-door-to-door

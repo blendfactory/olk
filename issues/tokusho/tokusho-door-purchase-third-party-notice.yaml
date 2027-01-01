@@ -1,0 +1,30 @@
+id: tokusho-door-purchase-third-party-notice
+title: 第三者へ物品を引き渡したときの通知
+summary: 訪問購入で物品の引渡しを受けた後に第三者へその物品を引き渡したときは、契約の相手方にその旨などを通知し、引渡しを受ける第三者にも解除された旨等を通知しなければならない。
+triggers:
+- 買い取った品物を別の業者に転売する
+- 転売したことを元の持ち主に知らせる
+- 転売先に解約される可能性があることを伝える
+provisions:
+- law_id: 351AC0000000057
+  path: art58_11/para1
+  role: primary
+- law_id: 351AC0000000057
+  path: art58_11_2/para1
+  role: primary
+sources:
+- kind: guideline
+  title: 特定商取引に関する法律等の施行について（通達）
+  url: https://www.caa.go.jp/policies/policy/consumer_transaction/specified_commercial_transactions/assets/consumer_transaction_cms101_2401119_01.pdf
+  page: 114
+  section: 第58条の11関係
+- kind: guideline
+  title: 特定商取引に関する法律等の施行について（通達）
+  url: https://www.caa.go.jp/policies/policy/consumer_transaction/specified_commercial_transactions/assets/consumer_transaction_cms101_2401119_01.pdf
+  page: 115
+  section: 第58条の11の2関係
+- kind: guideline
+  title: 特定商取引法ガイド 訪問購入
+  url: https://www.no-trouble.caa.go.jp/what/doortodoorpurchases/
+  section: 訪問購入に対する規制 7．第三者への物品の引渡しについての契約の相手方に対する通知（法第58条の11）
+parent: tokusho-door-purchase

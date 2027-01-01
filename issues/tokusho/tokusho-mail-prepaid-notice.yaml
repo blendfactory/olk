@@ -1,0 +1,25 @@
+id: tokusho-mail-prepaid-notice
+title: 前払式通信販売の承諾等の通知
+summary: 商品の引渡し等より前に代金を受け取る通信販売で、郵便等により申込みを受けて代金を受け取ったときは、承諾したかどうかなどを記載した書面を遅滞なく通知しなければならない。
+triggers:
+- 振込で先に代金をもらってから商品を送る
+- 注文を受けたことを申込者に書面で知らせる
+- 入金後に注文を受けた旨のメールを送る
+provisions:
+- law_id: 351AC0000000057
+  path: art13/para1
+  role: primary
+- law_id: 351AC0000000057
+  path: art13/para2
+  role: related
+sources:
+- kind: guideline
+  title: 特定商取引に関する法律等の施行について（通達）
+  url: https://www.caa.go.jp/policies/policy/consumer_transaction/specified_commercial_transactions/assets/consumer_transaction_cms101_2401119_01.pdf
+  page: 40
+  section: 第13条関係
+- kind: guideline
+  title: 特定商取引法ガイド 通信販売
+  url: https://www.no-trouble.caa.go.jp/what/mailorder/
+  section: 通信販売に対する規制 6．前払式通信販売の承諾等の通知（法第13条）
+parent: tokusho-mail-order
