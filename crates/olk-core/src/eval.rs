@@ -46,6 +46,9 @@ pub struct EvalOptions {
     pub vector_enabled: bool,
     pub issue_expand_cap: Option<usize>,
     pub child_own_threshold: Option<f32>,
+    pub graph_enabled: bool,
+    pub graph_top_n: usize,
+    pub graph_decay: f32,
 }
 
 #[derive(Clone, Debug, Serialize)]
@@ -98,6 +101,9 @@ pub fn run_eval(
                 issue_expand_cap: options.issue_expand_cap,
                 child_own_threshold: options.child_own_threshold,
                 law_ids: None,
+                graph_enabled: options.graph_enabled,
+                graph_top_n: options.graph_top_n,
+                graph_decay: options.graph_decay,
             },
         )?;
         let retrieved: Vec<(String, String)> = response

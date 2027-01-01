@@ -96,8 +96,8 @@ server. The broader domain model and public API are not implemented yet. See
 Run `tools/ci.sh` before pushing to `main`. It checks `cargo fmt --check`,
 `cargo clippy --workspace --all-targets -- -D warnings`, `cargo test`, and
 `tools/validate.py`, then syncs the reference laws and prints aggregate recall
-for the development set, holdout v1, and holdout v2. Holdout v2 prints
-aggregates only. Evaluation numbers are reported and do not fail the script.
+for the development set, holdout v1, holdout v2, and holdout v3. Holdout v2
+and holdout v3 print aggregates only. Evaluation numbers are reported and do not fail the script.
 Pass `--skip-eval` to omit the sync and evaluation steps.
 
 ## Build, sync, search, and evaluate
@@ -123,7 +123,8 @@ Search combines FTS, issue triggers, and vectors unless `--no-fts`,
 `--no-issues`, or `--no-vector` is set. `olk sync --model` selects the
 embedding model; search uses the model recorded in the database.
 `--issue-expand-cap` and `--child-own-threshold` are optional ranking
-controls and are off by default. `--json` prints machine-readable
+controls and are off by default. `--graph` adds provisions cited by, or
+citing, the top hits. Reference-graph expansion is off by default. `--json` prints machine-readable
 output. Search results are cited provision candidates, not determinations of
 legality.
 

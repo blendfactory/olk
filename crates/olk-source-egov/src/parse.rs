@@ -17,6 +17,7 @@ pub fn parse_law_xml(fetched: &FetchedLaw) -> Result<IngestBatch> {
     let meta = read_metadata(root, &fetched.law_id)?;
     let law_node = find_law_node(root).ok_or_else(|| Error::msg("Law element not found"))?;
     let provisions = extract_provisions(law_node, &meta.law_id, &meta.revision_id)?;
+    let references = crate::refs::extract_references(&provisions);
 
     Ok(IngestBatch {
         source: SourceDocument {
@@ -42,6 +43,7 @@ pub fn parse_law_xml(fetched: &FetchedLaw) -> Result<IngestBatch> {
             as_of: fetched.as_of.clone(),
         },
         provisions,
+        references,
     })
 }
 

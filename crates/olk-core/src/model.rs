@@ -43,6 +43,25 @@ pub struct IngestBatch {
     pub source: SourceDocument,
     pub revision: LawRevision,
     pub provisions: Vec<ProvisionRecord>,
+    #[serde(default)]
+    pub references: Vec<ReferenceEdge>,
+}
+
+#[derive(Clone, Debug, Serialize, Deserialize)]
+pub struct ReferenceEdge {
+    pub law_id: String,
+    pub law_revision_id: String,
+    pub from_path: String,
+    pub to_path: String,
+    pub kind: String,
+}
+
+#[derive(Clone, Debug, Serialize, Deserialize)]
+pub struct ReferenceEvidence {
+    pub law_id: String,
+    pub path: String,
+    pub kind: String,
+    pub direction: String,
 }
 
 #[derive(Clone, Debug, Serialize, Deserialize)]
@@ -59,6 +78,8 @@ pub struct SearchHit {
     pub source_updated_at: Option<String>,
     pub content_sha256: String,
     pub score: f32,
+    #[serde(default)]
+    pub referenced_from: Vec<ReferenceEvidence>,
 }
 
 #[derive(Clone, Debug, Serialize, Deserialize)]

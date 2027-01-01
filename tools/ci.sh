@@ -80,6 +80,7 @@ splits = [
     ("dev", "eval/cases"),
     ("holdout v1", "eval/holdout"),
     ("holdout v2", "eval/holdout-v2"),
+    ("holdout v3", "eval/holdout-v3"),
 ]
 print("| split | top-k | must | should |")
 print("| --- | ---: | ---: | ---: |")

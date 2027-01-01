@@ -5,6 +5,7 @@
 
 pub mod fetch;
 pub mod parse;
+pub mod refs;
 
 pub use fetch::{fetch_law, FetchOptions, FetchedLaw, SOURCE_ID};
 pub use parse::{parse_law_xml, PARSER_VERSION};

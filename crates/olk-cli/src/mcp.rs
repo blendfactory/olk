@@ -103,6 +103,9 @@ impl OlkMcp {
                 issue_expand_cap: None,
                 child_own_threshold: None,
                 law_ids: params.law_ids,
+                graph_enabled: false,
+                graph_top_n: 10,
+                graph_decay: 0.5,
             },
         )
         .map_err(|e| e.to_string())?;
@@ -122,6 +125,7 @@ impl OlkMcp {
                     "law_revision_id": hit.law_revision_id,
                     "content_sha256": hit.content_sha256,
                     "snippet": hit.snippet,
+                    "referenced_from": hit.referenced_from,
                 })
             })
             .collect();

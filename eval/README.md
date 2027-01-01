@@ -6,13 +6,14 @@ OLKの検索が、仕様書からどれだけ根拠条文を見落とさずに�
 
 ## ローカル CI
 
-`tools/ci.sh` は開発セット、holdout v1、holdout v2 の must/should を @10 と @30 で集計する。holdout v2 は集計値だけを出し、個別の見落としは出さない。数値は報告用で、下がっても CI は失敗しない。重い sync と eval は `tools/ci.sh --skip-eval` で省略できる。変更はローカル CI を通してから `main` に入れる。
+`tools/ci.sh` は開発セット、holdout v1、holdout v2、holdout v3 の must/should を @10 と @30 で集計する。holdout v2 と holdout v3 は集計値だけを出し、個別の見落としは出さない。数値は報告用で、下がっても CI は失敗しない。重い sync と eval は `tools/ci.sh --skip-eval` で省略できる。変更はローカル CI を通してから `main` に入れる。
 
 ## 分割
 
 - `eval/cases/`: 開発セット。設計判断に使ってよい。
 - `eval/holdout/`: ホールドアウトセット。調整には使わない。この結果を見て `issues/` のトリガーを直してはならない。
-- `eval/holdout-v2/`: 第2ホールドアウト。チューニングや原因分析には使わない。改善の最終判定には集計値だけを使う。
+- `eval/holdout-v2/`: 第2ホールドアウト。チューニングや原因分析には使わない。集計を複数回見たため、最終判定には使わない。
+- `eval/holdout-v3/`: 第3ホールドアウト。最終判定専用。集計値のみを使い、個別の見落としは見ない。チューニングや原因分析には使わない。
 
 ホールドアウトの各ファイルは開発セットと同じスキーマに、先頭の `split: holdout` を足したもの。`expected.issues` が空のケースもある。
 

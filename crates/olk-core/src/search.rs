@@ -28,6 +28,12 @@ pub struct SearchOptions {
     pub child_own_threshold: Option<f32>,
     /// When set, keep only provisions from these law identifiers.
     pub law_ids: Option<Vec<String>>,
+    /// Expand top candidates through the provision reference graph.
+    pub graph_enabled: bool,
+    /// Number of top fused candidates whose references are expanded.
+    pub graph_top_n: usize,
+    /// Score multiplier applied to a referenced or referencing provision.
+    pub graph_decay: f32,
 }
 
 pub fn search(
@@ -135,7 +141,19 @@ pub fn search(
         );
     }
 
-    let fused = rrf_fuse(&lists, RRF_K);
+    let mut fused = rrf_fuse(&lists, RRF_K);
+    let mut referenced_from: HashMap<(String, String), Vec<crate::model::ReferenceEvidence>> =
+        HashMap::new();
+    if options.graph_enabled {
+        fused = expand_graph(
+            store,
+            &by_key,
+            fused,
+            options.graph_top_n,
+            options.graph_decay,
+            &mut referenced_from,
+        )?;
+    }
     let mut hits = Vec::new();
     for (idx, (key, score)) in fused.into_iter().take(options.top_k.max(1)).enumerate() {
         let Some(provision) = by_key.get(&key) else {
@@ -159,6 +177,7 @@ pub fn search(
             source_updated_at: provision.source_updated_at.clone(),
             content_sha256: provision.content_sha256.clone(),
             score,
+            referenced_from: referenced_from.remove(&key).unwrap_or_default(),
         });
     }
 
@@ -206,6 +225,112 @@ fn expand_issue(
             .or_default()
             .insert(issue_id.to_string());
     }
+}
+
+fn expand_graph(
+    store: &Store,
+    by_key: &HashMap<(String, String), &StoredProvision>,
+    fused: Vec<((String, String), f32)>,
+    top_n: usize,
+    decay: f32,
+    referenced_from: &mut HashMap<(String, String), Vec<crate::model::ReferenceEvidence>>,
+) -> Result<Vec<((String, String), f32)>> {
+    let mut scores: HashMap<(String, String), f32> = fused.iter().cloned().collect();
+    let seeds: Vec<_> = fused.iter().take(top_n.max(1)).cloned().collect();
+    let mut edges_by_revision: HashMap<(String, String), Vec<crate::model::ReferenceEdge>> =
+        HashMap::new();
+    for (key, seed_score) in seeds {
+        let Some(provision) = by_key.get(&key) else {
+            continue;
+        };
+        let rev = (provision.law_id.clone(), provision.law_revision_id.clone());
+        if !edges_by_revision.contains_key(&rev) {
+            edges_by_revision.insert(rev.clone(), store.load_reference_edges(&rev.0, &rev.1)?);
+        }
+        let Some(edges) = edges_by_revision.get(&rev) else {
+            continue;
+        };
+        for edge in edges {
+            let outgoing = path_matches(&edge.from_path, &key.1);
+            let incoming = path_matches(&edge.to_path, &key.1);
+            if !outgoing && !incoming {
+                continue;
+            }
+            let target_path = if outgoing {
+                &edge.to_path
+            } else {
+                &edge.from_path
+            };
+            for resolved in resolve_paths(target_path, by_key, &key.0) {
+                let target = (key.0.clone(), resolved);
+                if target == key {
+                    continue;
+                }
+                let decayed = seed_score * decay;
+                scores
+                    .entry(target.clone())
+                    .and_modify(|score| *score = score.max(decayed))
+                    .or_insert(decayed);
+                referenced_from
+                    .entry(target)
+                    .or_default()
+                    .push(crate::model::ReferenceEvidence {
+                        law_id: key.0.clone(),
+                        path: key.1.clone(),
+                        kind: edge.kind.clone(),
+                        direction: if outgoing {
+                            "cites".to_string()
+                        } else {
+                            "cited_by".to_string()
+                        },
+                    });
+            }
+        }
+    }
+    let mut ranked: Vec<_> = scores.into_iter().collect();
+    ranked.sort_by(|a, b| {
+        b.1.partial_cmp(&a.1)
+            .unwrap_or(std::cmp::Ordering::Equal)
+            .then_with(|| a.0.cmp(&b.0))
+    });
+    Ok(ranked)
+}
+
+fn path_matches(edge_path: &str, hit_path: &str) -> bool {
+    hit_path == edge_path || hit_path.starts_with(&format!("{edge_path}/"))
+}
+
+fn resolve_paths(
+    path: &str,
+    by_key: &HashMap<(String, String), &StoredProvision>,
+    law_id: &str,
+) -> Vec<String> {
+    let mut out = Vec::new();
+    if by_key.contains_key(&(law_id.to_string(), path.to_string())) {
+        out.push(path.to_string());
+    }
+    let prefix = format!("{path}/");
+    for (key_law, key_path) in by_key.keys() {
+        if key_law == law_id
+            && key_path.starts_with(&prefix)
+            && !key_path[prefix.len()..].contains('/')
+        {
+            // Prefer paragraph children of an article-only citation.
+            if path.matches('/').count() == 0 {
+                out.push(key_path.clone());
+            }
+        }
+    }
+    if out.is_empty() {
+        for (key_law, key_path) in by_key.keys() {
+            if key_law == law_id && key_path.starts_with(&prefix) {
+                out.push(key_path.clone());
+            }
+        }
+    }
+    out.sort();
+    out.dedup();
+    out
 }
 
 fn dedup_keys(keys: Vec<(String, String)>) -> Vec<(String, String)> {

@@ -121,6 +121,15 @@ impl Store {
                 text_sha256 TEXT NOT NULL,
                 embedding BLOB NOT NULL
             );
+
+            CREATE TABLE IF NOT EXISTS provision_edges (
+                law_id TEXT NOT NULL,
+                law_revision_id TEXT NOT NULL,
+                from_path TEXT NOT NULL,
+                to_path TEXT NOT NULL,
+                kind TEXT NOT NULL,
+                PRIMARY KEY (law_id, law_revision_id, from_path, to_path, kind)
+            );
             "#,
         )?;
         Ok(())
@@ -151,6 +160,10 @@ impl Store {
         )?;
         tx.execute(
             "DELETE FROM provisions WHERE law_id = ?1 AND law_revision_id = ?2",
+            params![batch.revision.law_id, batch.revision.law_revision_id],
+        )?;
+        tx.execute(
+            "DELETE FROM provision_edges WHERE law_id = ?1 AND law_revision_id = ?2",
             params![batch.revision.law_id, batch.revision.law_revision_id],
         )?;
 
@@ -216,8 +229,48 @@ impl Store {
                 ],
             )?;
         }
+        for edge in &batch.references {
+            tx.execute(
+                "INSERT OR IGNORE INTO provision_edges
+                 (law_id, law_revision_id, from_path, to_path, kind)
+                 VALUES (?1, ?2, ?3, ?4, ?5)",
+                params![
+                    edge.law_id,
+                    edge.law_revision_id,
+                    edge.from_path,
+                    edge.to_path,
+                    edge.kind
+                ],
+            )?;
+        }
         tx.commit()?;
         Ok(())
+    }
+
+    pub fn load_reference_edges(
+        &self,
+        law_id: &str,
+        law_revision_id: &str,
+    ) -> Result<Vec<crate::model::ReferenceEdge>> {
+        let mut stmt = self.conn.prepare(
+            "SELECT law_id, law_revision_id, from_path, to_path, kind
+             FROM provision_edges
+             WHERE law_id = ?1 AND law_revision_id = ?2",
+        )?;
+        let rows = stmt.query_map(params![law_id, law_revision_id], |row| {
+            Ok(crate::model::ReferenceEdge {
+                law_id: row.get(0)?,
+                law_revision_id: row.get(1)?,
+                from_path: row.get(2)?,
+                to_path: row.get(3)?,
+                kind: row.get(4)?,
+            })
+        })?;
+        let mut out = Vec::new();
+        for row in rows {
+            out.push(row?);
+        }
+        Ok(out)
     }
 
     pub fn latest_revision_id(&self, law_id: &str, as_of: Option<&str>) -> Result<Option<String>> {

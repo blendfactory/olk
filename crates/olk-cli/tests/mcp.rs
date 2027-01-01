@@ -184,6 +184,7 @@ fn seed_store(db: &Path) {
                 jurisdiction: "JP".into(),
                 reuse_policy: "PDL-1.0".into(),
             },
+            references: vec![],
             revision: LawRevision {
                 law_id: "351AC0000000057".into(),
                 law_revision_id: "351AC0000000057_fixture".into(),

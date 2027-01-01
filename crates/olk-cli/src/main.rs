@@ -66,6 +66,18 @@ enum Command {
         /// Require a child issue's own trigger score. Unset keeps parent expansion.
         #[arg(long)]
         child_own_threshold: Option<f32>,
+        /// Expand top hits through the provision reference graph.
+        #[arg(long)]
+        graph: bool,
+        /// Disable reference-graph expansion.
+        #[arg(long)]
+        no_graph: bool,
+        /// Number of top hits whose references are expanded.
+        #[arg(long, default_value_t = 10)]
+        graph_top_n: usize,
+        /// Score multiplier for a referenced or referencing provision.
+        #[arg(long, default_value_t = 0.5)]
+        graph_decay: f32,
     },
     /// Show a stored law or one provision path.
     Show {
@@ -96,6 +108,18 @@ enum Command {
         /// Require a child issue's own trigger score. Unset keeps parent expansion.
         #[arg(long)]
         child_own_threshold: Option<f32>,
+        /// Expand top hits through the provision reference graph.
+        #[arg(long)]
+        graph: bool,
+        /// Disable reference-graph expansion.
+        #[arg(long)]
+        no_graph: bool,
+        /// Number of top hits whose references are expanded.
+        #[arg(long, default_value_t = 10)]
+        graph_top_n: usize,
+        /// Score multiplier for a referenced or referencing provision.
+        #[arg(long, default_value_t = 0.5)]
+        graph_decay: f32,
     },
     /// Serve search, show, and get_issue over MCP on stdio.
     Mcp,
@@ -119,6 +143,10 @@ fn main() -> Result<()> {
             no_vector,
             issue_expand_cap,
             child_own_threshold,
+            graph,
+            no_graph,
+            graph_top_n,
+            graph_decay,
         } => search_cmd(
             &cli,
             query,
@@ -133,6 +161,11 @@ fn main() -> Result<()> {
             RankingFlags {
                 issue_expand_cap,
                 child_own_threshold,
+            },
+            GraphFlags {
+                enabled: graph && !no_graph,
+                top_n: graph_top_n,
+                decay: graph_decay,
             },
         ),
         Command::Show {
@@ -150,6 +183,10 @@ fn main() -> Result<()> {
             no_vector,
             issue_expand_cap,
             child_own_threshold,
+            graph,
+            no_graph,
+            graph_top_n,
+            graph_decay,
         } => eval_cmd(
             &cli,
             cases,
@@ -163,6 +200,11 @@ fn main() -> Result<()> {
             RankingFlags {
                 issue_expand_cap,
                 child_own_threshold,
+            },
+            GraphFlags {
+                enabled: graph && !no_graph,
+                top_n: graph_top_n,
+                decay: graph_decay,
             },
         ),
         Command::Mcp => {
@@ -187,6 +229,13 @@ struct SignalFlags {
 struct RankingFlags {
     issue_expand_cap: Option<usize>,
     child_own_threshold: Option<f32>,
+}
+
+#[derive(Clone, Copy)]
+struct GraphFlags {
+    enabled: bool,
+    top_n: usize,
+    decay: f32,
 }
 
 fn model_cache_dir(cli: &Cli) -> PathBuf {
@@ -233,6 +282,7 @@ fn sync(cli: &Cli, laws: &str, as_of: Option<&str>, model: &str) -> Result<()> {
     Ok(())
 }
 
+#[allow(clippy::too_many_arguments)]
 fn search_cmd(
     cli: &Cli,
     query: &str,
@@ -241,6 +291,7 @@ fn search_cmd(
     json: bool,
     flags: SignalFlags,
     ranking: RankingFlags,
+    graph: GraphFlags,
 ) -> Result<()> {
     let store = Store::open(&cli.db)?;
     let catalog = load_catalog_if_needed(cli, flags)?;
@@ -259,6 +310,9 @@ fn search_cmd(
             issue_expand_cap: ranking.issue_expand_cap,
             child_own_threshold: ranking.child_own_threshold,
             law_ids: None,
+            graph_enabled: graph.enabled,
+            graph_top_n: graph.top_n,
+            graph_decay: graph.decay,
         },
     )?;
     if json {
@@ -277,6 +331,14 @@ fn search_cmd(
         println!("    {}", hit.snippet);
         if !hit.matched_issue_ids.is_empty() {
             println!("    issues: {}", hit.matched_issue_ids.join(", "));
+        }
+        if !hit.referenced_from.is_empty() {
+            let refs: Vec<String> = hit
+                .referenced_from
+                .iter()
+                .map(|edge| format!("{} {} ({})", edge.direction, edge.path, edge.kind))
+                .collect();
+            println!("    references: {}", refs.join(", "));
         }
         println!(
             "    source: {}  revision: {}",
@@ -320,6 +382,7 @@ fn eval_cmd(
     json: bool,
     flags: SignalFlags,
     ranking: RankingFlags,
+    graph: GraphFlags,
 ) -> Result<()> {
     let store = Store::open(&cli.db)?;
     let catalog = load_catalog_if_needed(cli, flags)?;
@@ -336,6 +399,9 @@ fn eval_cmd(
             vector_enabled: flags.vector,
             issue_expand_cap: ranking.issue_expand_cap,
             child_own_threshold: ranking.child_own_threshold,
+            graph_enabled: graph.enabled,
+            graph_top_n: graph.top_n,
+            graph_decay: graph.decay,
         },
     )?;
     if json {
