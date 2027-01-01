@@ -26,6 +26,8 @@ pub struct SearchOptions {
     /// When set, a child issue is expanded only if its own trigger score meets
     /// this threshold. `None` restores parent-match expansion.
     pub child_own_threshold: Option<f32>,
+    /// When set, keep only provisions from these law identifiers.
+    pub law_ids: Option<Vec<String>>,
 }
 
 pub fn search(
@@ -34,7 +36,10 @@ pub fn search(
     vectors: Option<&VectorRuntime>,
     options: &SearchOptions,
 ) -> Result<SearchResponse> {
-    let corpus = store.load_search_corpus(options.as_of.as_deref())?;
+    let mut corpus = store.load_search_corpus(options.as_of.as_deref())?;
+    if let Some(law_ids) = &options.law_ids {
+        corpus.retain(|provision| law_ids.iter().any(|law_id| law_id == &provision.law_id));
+    }
     let by_id: HashMap<i64, &StoredProvision> = corpus.iter().map(|p| (p.id, p)).collect();
     let by_key: HashMap<(String, String), &StoredProvision> = corpus
         .iter()

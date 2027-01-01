@@ -31,6 +31,8 @@ decisions, their context, considered alternatives, and consequences.
   — Accepted for the minimal search implementation.
 - [ADR 0009: Add Local Semantic Retrieval](0009-add-local-semantic-retrieval.md)
   — Accepted for the minimal search implementation.
+- [ADR 0010: Serve Search over Stdio MCP](0010-serve-search-over-stdio-mcp.md)
+  — Accepted.
 
 ## Statuses
 

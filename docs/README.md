@@ -15,6 +15,7 @@ for Open Legal Knowledge (OLK).
 - [Architecture](architecture/README.md): the current system design.
 - [Architecture decision records](adr/README.md): durable decisions and their
   rationale, including the minimal SQLite search store.
+- [MCP server](mcp.md): stdio tools for search, show, and issue lookup.
 - [Sources](sources/README.md): assessments of legal-information providers and
   datasets.
 - [Jurisdictions](jurisdictions/README.md): jurisdiction-specific legal
